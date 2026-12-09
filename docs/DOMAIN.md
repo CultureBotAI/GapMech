@@ -12,6 +12,11 @@ in the approved title. The mechmaker template at `ae191d3c` omits those quotes.
 The fork-PR workflow closes external pull requests silently. GapMech requires
 human approval to send a contributor a comment or mention.
 
+The pull request scope check uses the corpus validator's `*.yaml` file rule
+and checks both paths of a rename. The empty directory marker can therefore
+ship with scaffold code. The draft registry entry omits maturity until GapMech
+has its first records.
+
 ## What a record is
 
 One record is one knowledge gap.

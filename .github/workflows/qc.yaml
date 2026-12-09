@@ -55,8 +55,8 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          files=$(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[].filename')
-          if ! grep -q "^${RECORDS_DIR}/" <<<"$files"; then
+          files=$(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[] | .filename, (.previous_filename // empty)')
+          if ! grep -q "^${RECORDS_DIR}/.*\.yaml$" <<<"$files"; then
             echo "No records changed; scope check does not apply."
             exit 0
           fi

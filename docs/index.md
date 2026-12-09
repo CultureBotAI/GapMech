@@ -1,6 +1,9 @@
 # GapMech
 
-Curated cross-Mech knowledge gaps, with the snapshot, analysis and browser of gaps recorded natively in each Mech.
+GapMech provides the schema and tools for curating knowledge gaps across the
+X-Mech suite. The phase 1 scaffold has no curated records. To search existing
+discussions and explore the fleet-wide analyses, use the
+[X-Mech knowledge-gap browser](https://culturebotai.github.io/knowledge-gaps/).
 
 GapMech is a **Mech**: a knowledge base where AI agents do most of
 the curation and people review their work. It keeps one record per

@@ -12,7 +12,6 @@ synonyms:
 description: >-
   Curated cross-Mech knowledge gaps, with the snapshot, analysis and browser of gaps recorded natively in each Mech.
 activity_status: active
-maturity: seeded
 homepage_url: https://culturebotai.github.io/GapMech/
 repository: https://github.com/CultureBotAI/GapMech
 schema_url: https://github.com/CultureBotAI/GapMech/blob/main/src/gapmech/schema/gapmech.yaml
