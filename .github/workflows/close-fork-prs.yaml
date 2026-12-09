@@ -1,0 +1,28 @@
+# Close pull requests from forks. Fork runs get no secrets, so agents cannot
+# review them, and fork content is the main way to inject instructions into
+# agent workflows. Contributors push branches to this repository instead;
+# see CONTRIBUTING.md. This never checks out or runs fork code.
+name: Close fork PRs
+
+on:
+  pull_request_target:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+
+concurrency:
+  group: close-fork-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  close:
+    if: github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: gh pr close "$PR" --repo "$REPO"

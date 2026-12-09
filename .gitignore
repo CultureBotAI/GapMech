@@ -6,6 +6,7 @@ __pycache__/
 build/
 dist/
 tmp/
+/.temp/
 *.egg-info/
 .DS_Store
 # Term-validator lock files. uv.lock is committed.
