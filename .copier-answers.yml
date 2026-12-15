@@ -1,0 +1,60 @@
+# Changes here will be overwritten by Copier. Do not edit by hand.
+_commit: 0.2.1-58-gae191d3
+_src_path: gh:monarch-initiative/mechmaker
+author_email: marcinjoachimiak@gmail.com
+author_name: marcin joachimiak
+author_orcid: ''
+causal_graphs: true
+code_license: BSD-3-Clause
+collection: xmech
+copyright_year: '2026'
+data_license: CC-BY-4.0
+deep_research: false
+description: Curated cross-Mech knowledge gaps, with the snapshot, analysis and browser
+    of gaps recorded natively in each Mech.
+domains:
+- other
+extra_ontologies: []
+fleet_name: ''
+full_title: 'GapMech: knowledge gaps across the X-Mech suite'
+github_org: CultureBotAI
+github_user: CultureBotAI
+identity_prefix: ''
+include_claude_hook: true
+include_site: true
+ingests: []
+kind: mech
+koza_ingests: false
+load_targets: []
+mech_name: GapMech
+mech_slug: gapmech
+news_leads: false
+ontologies:
+- GO_BP
+- CHEBI
+- NCBITaxon
+output_formats:
+- yaml
+- json
+- jsonld
+- ttl
+- sqlite
+- sql
+- csv
+python_min: '3.11'
+query_page: false
+record_class: KnowledgeGap
+record_noun: knowledge gap
+records_dir: data/knowledge_gaps
+repo_name: GapMech
+site_accent: indigo
+site_palette: indigo
+site_theme: auto
+tabular_layout: per_class
+taxon_scope: ''
+term_backend: ols
+workflows:
+- sweep
+- docs
+- comment-guard
+- close-fork-prs
