@@ -14,6 +14,30 @@ def schema(monkeypatch):
     monkeypatch.setattr(render, "schema_info", lambda: (slots, values))
 
 
+def test_empty_index_explains_where_to_find_gaps(monkeypatch):
+    monkeypatch.setattr(render, "iter_records", lambda: [])
+    index = render.build()[render.PAGES_DIR / "index.html"]
+    assert "0 knowledge gap records" in index
+    assert "GapMech has no curated records yet." in index
+    assert 'href="https://culturebotai.github.io/knowledge-gaps/"' in index
+    assert 'href="../index.html"' in index
+    for control in ('type="search"', "<table", "No record matches.", "<script>"):
+        assert control not in index
+
+
+def test_populated_index_links_records_and_offers_filter(monkeypatch):
+    example = Path(__file__).parent / "data" / "example_record.yaml"
+    monkeypatch.setattr(render, "iter_records", lambda: [example])
+    pages = render.build()
+    index = pages[render.PAGES_DIR / "index.html"]
+    assert "1 knowledge gap record ·" in index
+    assert 'href="records/example_record.html"' in index
+    assert render.PAGES_DIR / "records/example_record.html" in pages
+    assert 'id="filter" type="search"' in index
+    assert 'class="muted" hidden>No record matches.' in index
+    assert "GapMech has no curated records yet." not in index
+
+
 def test_labels_are_readable():
     assert render.label("horn_status") == "Horn status"
     assert render.label("spdx_id") == "SPDX id"  # a schema title wins

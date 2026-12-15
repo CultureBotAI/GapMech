@@ -2,9 +2,10 @@
 
 GapMech: knowledge gaps across the X-Mech suite.
 
-This repository contains the schema and tools for curating cross-Mech knowledge
-gaps. The phase 1 scaffold has no curated records. The existing fleet snapshot,
-analysis, and search are available in the
+The [GapMech documentation](https://culturebotai.github.io/GapMech/) describes
+the schema and tools for curating cross-Mech knowledge gaps. The
+[GapMech record browser](https://culturebotai.github.io/GapMech/records/) lists
+records curated in this repository. For the fleet snapshot, analysis and search, use the
 [X-Mech knowledge-gap browser](https://culturebotai.github.io/knowledge-gaps/).
 
 GapMech is a Mech: one validated YAML record per knowledge gap, a

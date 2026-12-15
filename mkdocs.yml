@@ -6,7 +6,7 @@
 # LinkML's gen-doc on every build; do not edit them. Edit the other pages in
 # docs/ directly.
 site_name: "GapMech"
-site_description: "Curated cross-Mech knowledge gaps, with the snapshot, analysis and browser of gaps recorded natively in each Mech."
+site_description: "Schema, curation guides and records for documenting knowledge gaps that span the X-Mech suite."
 site_url: https://culturebotai.github.io/GapMech/
 repo_url: https://github.com/CultureBotAI/GapMech
 edit_uri: edit/main/docs/
