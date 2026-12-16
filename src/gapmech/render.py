@@ -42,6 +42,7 @@ import re
 import sys
 from functools import cache
 from pathlib import Path
+from urllib.parse import quote
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup, escape
@@ -452,6 +453,13 @@ def build() -> dict[Path, str]:
            "has_query": has_query_page()}
     out = {PAGES_DIR / "index.html": env.get_template("index.html").render(
         records=records, statuses=sorted(statuses.items()), **ctx)}
+    tree_records = [
+        {"id": r["data"]["id"], "label": r["data"]["name"], "group": "Curation status",
+         "categories": [r["data"].get("status") or "Status unrecorded"],
+         "url": "records/" + quote(r["stem"], safe="") + ".html"}
+        for r in records
+    ]
+    out[PAGES_DIR / "tree.html"] = env.get_template("tree.html").render(records=tree_records)
     tmpl = env.get_template("record.html")
     for r in records:
         body = record_body(r["data"], settings["hidden_sections"], settings["map"])

@@ -23,6 +23,7 @@ knowledge gap, and every record follows the same rules.
 | | |
 |---|---|
 | [Records](records/index.html) | Browse every knowledge gap record |
+| [Curation status tree](records/tree.html) | Browse GapMech records by their recorded review state |
 | [The domain](DOMAIN.md) | What a record is, how records are keyed, what they contain |
 | [Curation](CURATION.md) | How records are written and checked |
 | [Schema](elements/index.md) | Every class, slot and enum, with diagrams |
