@@ -10,8 +10,9 @@ const { chromium } = require("playwright");
 async function check() {
   const root = path.resolve(__dirname, "../..");
   const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "gap-tree-fixture-"));
-  const browser = await chromium.launch({channel: "chrome"});
+  let browser;
   try {
+    browser = await chromium.launch({channel: "chrome"});
     fs.mkdirSync(path.join(scratch, "data/knowledge_gaps"), {recursive: true});
     fs.cpSync(path.join(root, "conf"), path.join(scratch, "conf"), {recursive: true});
     fs.copyFileSync(path.join(root, "tests/data/example_record.yaml"),
@@ -23,8 +24,10 @@ async function check() {
     for (const [base, directory] of [["native", path.join(root, "site/records")],
                                       ["fixture", path.join(scratch, "pages")]]) {
       await page.route("http://" + base + ".test/records/**", async route => {
-        const relative = new URL(route.request().url()).pathname.slice("/records/".length);
-        await route.fulfill({path: path.join(directory, relative || "index.html")});
+        const relative = decodeURIComponent(new URL(route.request().url()).pathname.slice("/records/".length));
+        const file = path.resolve(directory, relative || "index.html");
+        assert.ok(file.startsWith(directory + path.sep));
+        await route.fulfill({path: file});
       });
     }
     await page.goto("http://native.test/records/index.html");
@@ -44,7 +47,7 @@ async function check() {
     assert.equal(await page.locator(".mt-primary-id").innerText(), "gapmech:example");
     console.log("Empty native view and populated curation status → record → Back passed at 320 px.");
   } finally {
-    await browser.close();
+    if (browser) await browser.close();
     fs.rmSync(scratch, {recursive: true, force: true});
   }
 }

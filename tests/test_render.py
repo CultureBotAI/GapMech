@@ -27,7 +27,7 @@ def test_empty_index_explains_where_to_find_gaps(monkeypatch):
         assert control not in index
 
 
-def test_tree_matches_native_record_set(monkeypatch):
+def test_tree_matches_native_record_set(monkeypatch, tmp_path):
     monkeypatch.setattr(render, "iter_records", lambda: [])
     pages = render.build()
     tree = render.PAGES_DIR / "tree.html"
@@ -45,6 +45,15 @@ def test_tree_matches_native_record_set(monkeypatch):
                    "categories": ["DRAFT"], "url": "records/example_record.html"}
     assert render.PAGES_DIR / row["url"] in pages
     assert "0 curated records" not in pages[tree]
+    for name in ("mech-tree.css", "mech-tree.js", "portable-adapter.js", "LICENSE-CODE"):
+        assert pages[render.PAGES_DIR / "mech-tree" / name].encode() == (
+            render.PACKAGE_DIR / "templates" / "mech_tree" / name).read_bytes()
+    unassessed = tmp_path / "no status.yaml"
+    unassessed.write_text("id: gapmech:unassessed\nname: No status\n")
+    monkeypatch.setattr(render, "iter_records", lambda: [unassessed])
+    html = render.build()[tree]
+    assert '"categories": ["Status unrecorded"]' in html
+    assert '"url": "records/no%20status.html"' in html
 
 
 def test_populated_index_links_records_and_offers_filter(monkeypatch):

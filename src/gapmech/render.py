@@ -459,7 +459,10 @@ def build() -> dict[Path, str]:
          "url": "records/" + quote(r["stem"], safe="") + ".html"}
         for r in records
     ]
-    out[PAGES_DIR / "tree.html"] = env.get_template("tree.html").render(records=tree_records)
+    out[PAGES_DIR / "tree.html"] = env.get_template("tree.html").render(records=tree_records, **ctx)
+    for filename in ("mech-tree.js", "mech-tree.css", "portable-adapter.js", "LICENSE-CODE"):
+        source = PACKAGE_DIR / "templates" / "mech_tree" / filename
+        out[PAGES_DIR / "mech-tree" / filename] = source.read_text(encoding="utf-8")
     tmpl = env.get_template("record.html")
     for r in records:
         body = record_body(r["data"], settings["hidden_sections"], settings["map"])

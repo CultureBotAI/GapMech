@@ -6,15 +6,14 @@
 <title>Curation status tree | GapMech</title>
 <link rel="stylesheet" href="style.css">
 {% if records %}
-<!-- Shared viewer and license: https://github.com/CultureBotAI/proteintraitsmech/tree/837b033a5b4e941263944fc7a6e529e8969546ca/.claude/skills/mech-tree/assets
-{% include "mech_tree/LICENSE-CODE" %}
--->
-<style>{% include "mech_tree/mech-tree.css" %}</style>
+<!-- Shared viewer: https://github.com/CultureBotAI/proteintraitsmech/tree/837b033a5b4e941263944fc7a6e529e8969546ca/.claude/skills/mech-tree/assets -->
+<link rel="license" href="mech-tree/LICENSE-CODE">
+<link rel="stylesheet" href="mech-tree/mech-tree.css">
 {% endif %}
 </head>
 <body>
 <header>
-<nav aria-label="GapMech"><a href="../index.html">Documentation</a> · <a href="index.html">Record list</a></nav>
+<nav aria-label="GapMech"><a href="../index.html">Documentation</a> · <a href="index.html">Record list</a> · <a href="{{ repo_url }}">Repository</a>{% if has_query %} · <a href="query.html">Query the records</a>{% endif %}</nav>
 <h1>Curation status tree</h1>
 </header>
 <main>
@@ -23,8 +22,8 @@
 <div id="gap-tree"></div>
 <noscript><p><a href="index.html">Browse all records in the list.</a></p></noscript>
 <script type="application/json" id="gap-records">{{ records|tojson }}</script>
-<script>{% include "mech_tree/mech-tree.js" %}</script>
-<script>{% include "mech_tree/portable-adapter.js" %}</script>
+<script src="mech-tree/mech-tree.js"></script>
+<script src="mech-tree/portable-adapter.js"></script>
 <script>
 const rows = JSON.parse(document.getElementById("gap-records").textContent);
 const adapter = createPortableTree({title: "GapMech records", records: rows});
