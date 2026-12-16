@@ -23,6 +23,10 @@ async function check() {
     const page = await browser.newPage({viewport: {width: 320, height: 800}});
     for (const [base, directory] of [["native", path.join(root, "site/records")],
                                       ["fixture", path.join(scratch, "pages")]]) {
+      for (const name of ["mech-tree.js", "mech-tree.css", "portable-adapter.js", "LICENSE-CODE"]) {
+        assert.deepEqual(fs.readFileSync(path.join(directory, "mech-tree", name)),
+          fs.readFileSync(path.join(root, "src/gapmech/templates/mech_tree", name)), name);
+      }
       await page.route("http://" + base + ".test/records/**", async route => {
         const relative = decodeURIComponent(new URL(route.request().url()).pathname.slice("/records/".length));
         const file = path.resolve(directory, relative || "index.html");
@@ -47,8 +51,11 @@ async function check() {
     assert.equal(await page.locator(".mt-primary-id").innerText(), "gapmech:example");
     console.log("Empty native view and populated curation status → record → Back passed at 320 px.");
   } finally {
-    if (browser) await browser.close();
-    fs.rmSync(scratch, {recursive: true, force: true});
+    try {
+      if (browser) await browser.close();
+    } finally {
+      fs.rmSync(scratch, {recursive: true, force: true});
+    }
   }
 }
 check().catch(error => { console.error(error); process.exitCode = 1; });

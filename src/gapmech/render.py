@@ -462,7 +462,7 @@ def build() -> dict[Path, str]:
     out[PAGES_DIR / "tree.html"] = env.get_template("tree.html").render(records=tree_records, **ctx)
     for filename in ("mech-tree.js", "mech-tree.css", "portable-adapter.js", "LICENSE-CODE"):
         source = PACKAGE_DIR / "templates" / "mech_tree" / filename
-        out[PAGES_DIR / "mech-tree" / filename] = source.read_text(encoding="utf-8")
+        out[PAGES_DIR / "mech-tree" / filename] = source.read_bytes().decode("utf-8")
     tmpl = env.get_template("record.html")
     for r in records:
         body = record_body(r["data"], settings["hidden_sections"], settings["map"])
@@ -485,7 +485,7 @@ def main(argv: list[str] | None = None) -> int:
         p.unlink()
     for p, text in wanted.items():
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(text, encoding="utf-8")
+        p.write_bytes(text.encode("utf-8"))
     print(f"Wrote {len(wanted)} files to {PAGES_DIR.relative_to(REPO_ROOT)}/.")
     if has_query_page():
         from . import query

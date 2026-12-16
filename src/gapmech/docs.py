@@ -131,7 +131,7 @@ def generate() -> None:
         for path, text in render_browser().items():
             out = records / path.relative_to(PAGES_DIR)
             out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(text, encoding="utf-8")
+            out.write_bytes(text.encode("utf-8"))
         if has_query_page():  # the browser's own rule, so the data come only with the page
             from . import query
 
