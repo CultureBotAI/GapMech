@@ -14,6 +14,7 @@
 {%- for s, n in statuses %} · {{ s | badge("status") }} {{ n }}{% endfor %}</p>
 </header>
 <main>
+{% if records %}
 <input id="filter" type="search" placeholder="Filter {{ record_noun }} records" aria-label="Filter">
 <div class="table-wrap">
 <table id="records" class="data">
@@ -29,8 +30,6 @@
 </table>
 </div>
 <p id="none" class="muted" hidden>No record matches.</p>
-</main>
-<footer><p>{{ site.footer }}</p></footer>
 <script>
 const rows = [...document.querySelectorAll("#records tbody tr")];
 document.getElementById("filter").addEventListener("input", e => {
@@ -54,5 +53,11 @@ for (const b of document.querySelectorAll("#records th button")) {
   });
 }
 </script>
+{% else %}
+<p>GapMech has no curated records yet. Explore gaps reported by individual Mechs in the
+<a href="https://culturebotai.github.io/knowledge-gaps/">X-Mech knowledge-gap browser</a>.</p>
+{% endif %}
+</main>
+<footer><p>{{ site.footer }}</p></footer>
 </body>
 </html>

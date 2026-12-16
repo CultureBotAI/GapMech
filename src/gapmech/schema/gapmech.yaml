@@ -2,7 +2,7 @@ id: https://w3id.org/CultureBotAI/gapmech
 name: gapmech
 title: 'GapMech: knowledge gaps across the X-Mech suite'
 description: >-
-  Curated cross-Mech knowledge gaps, with the snapshot, analysis and browser of gaps recorded natively in each Mech.
+  Schema for knowledge gap records curated in GapMech across the X-Mech suite.
 license: CC-BY-4.0
 see_also:
   - https://github.com/CultureBotAI/GapMech
