@@ -1,5 +1,7 @@
 """The record browser's layout rules: labels, links, tables, cards, escaping."""
 
+import json
+import re
 from pathlib import Path
 
 import pytest
@@ -23,6 +25,35 @@ def test_empty_index_explains_where_to_find_gaps(monkeypatch):
     assert 'href="../index.html"' in index
     for control in ('type="search"', "<table", "No record matches.", "<script>"):
         assert control not in index
+
+
+def test_tree_matches_native_record_set(monkeypatch, tmp_path):
+    monkeypatch.setattr(render, "iter_records", lambda: [])
+    pages = render.build()
+    tree = render.PAGES_DIR / "tree.html"
+    assert 'href="tree.html"' in pages[render.PAGES_DIR / "index.html"]
+    assert "0 curated records" in pages[tree]
+    assert 'href="https://culturebotai.github.io/knowledge-gaps/"' in pages[tree]
+    assert "<script" not in pages[tree]
+
+    fixture = Path(__file__).parent / "data" / "example_record.yaml"
+    monkeypatch.setattr(render, "iter_records", lambda: [fixture])
+    pages = render.build()
+    snapshot = re.search(r'<script type="application/json" id="gap-records">(.+?)</script>', pages[tree])
+    row, = json.loads(snapshot.group(1))
+    assert row == {"id": "gapmech:example", "label": "Example knowledge gap", "group": "Curation status",
+                   "categories": ["DRAFT"], "url": "records/example_record.html"}
+    assert render.PAGES_DIR / row["url"] in pages
+    assert "0 curated records" not in pages[tree]
+    for name in ("mech-tree.css", "mech-tree.js", "portable-adapter.js", "LICENSE-CODE"):
+        assert pages[render.PAGES_DIR / "mech-tree" / name].encode() == (
+            render.PACKAGE_DIR / "templates" / "mech_tree" / name).read_bytes()
+    unassessed = tmp_path / "no status.yaml"
+    unassessed.write_text("id: gapmech:unassessed\nname: No status\n")
+    monkeypatch.setattr(render, "iter_records", lambda: [unassessed])
+    html = render.build()[tree]
+    assert '"categories": ["Status unrecorded"]' in html
+    assert '"url": "records/no%20status.html"' in html
 
 
 def test_populated_index_links_records_and_offers_filter(monkeypatch):

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curation status tree | GapMech</title>
+<link rel="stylesheet" href="style.css">
+{% if records %}
+<!-- Shared viewer: https://github.com/CultureBotAI/proteintraitsmech/tree/9352c9602571c3e74a8eecfc0b5a45dbd8f11bc5/.claude/skills/mech-tree/assets -->
+<link rel="license" href="mech-tree/LICENSE-CODE">
+<link rel="stylesheet" href="mech-tree/mech-tree.css">
+{% endif %}
+</head>
+<body>
+<header>
+<nav aria-label="GapMech"><a href="../index.html">Documentation</a> · <a href="index.html">Record list</a> · <a href="{{ repo_url }}">Repository</a>{% if has_query %} · <a href="query.html">Query the records</a>{% endif %}</nav>
+<h1>Curation status tree</h1>
+</header>
+<main>
+{% if records %}
+<p>{{ records|length }} knowledge gap record{{ "" if records|length == 1 else "s" }} grouped by curation status.</p>
+<div id="gap-tree"></div>
+<noscript><p><a href="index.html">Browse all records in the list.</a></p></noscript>
+<script type="application/json" id="gap-records">{{ records|tojson }}</script>
+<script src="mech-tree/mech-tree.js"></script>
+<script src="mech-tree/portable-adapter.js"></script>
+<script>
+const rows = JSON.parse(document.getElementById("gap-records").textContent);
+const adapter = createPortableTree({title: "GapMech records", records: rows});
+adapter.relationshipsNote = "Open the full record for its annotations and references.";
+MechTree.mount(document.getElementById("gap-tree"), adapter);
+</script>
+{% else %}
+<p>GapMech has 0 curated records. Records will appear here under their curation status as they are added.</p>
+<p>Explore questions reported by individual Mechs in the
+<a href="https://culturebotai.github.io/knowledge-gaps/">X-Mech knowledge-gap browser</a>.</p>
+{% endif %}
+</main>
+</body>
+</html>
