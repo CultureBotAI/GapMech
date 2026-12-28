@@ -9,6 +9,10 @@ description: >-
 
 # Review a record
 
+Use [the native review profile](../../../docs/record-review-profile.md) and
+[the common output contract](../../../docs/record-reviews.md) for structured
+findings. A read-only review returns the report without saving a bundle.
+
 Read only. The output is a list of findings, each with a location and a
 reason. Fixes belong to `curate-record`, in a separate step, when asked.
 

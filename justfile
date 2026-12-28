@@ -268,6 +268,10 @@ gen-python:
 
 # ---------------------------------------------------------------- gates
 
+# Verify the published CLAW commit and every governed file over HTTPS.
+vendored-sync:
+    bash scripts/check_vendored_sync.sh --repository gapmech
+
 # The authoritative offline gate. CI runs the same script.
 qc:
     uv run python -m {{slug}}.qc

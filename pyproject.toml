@@ -63,6 +63,15 @@ testpaths = ["tests"]
 pythonpath = ["src", "."]
 
 [tool.ruff]
+# CLAW checks these exact bytes. Local formatting would invalidate the pin.
+extend-exclude = [
+    "scripts/auto_merge_ready_prs.py",
+    "scripts/check_vendored_sync.py",
+    "scripts/chem_formula.py",
+    "scripts/record_review.py",
+    "scripts/validate_id_label_correspondence.py",
+    "scripts/verify_merge_integrity.py",
+]
 line-length = 110
 target-version = "py311"
 

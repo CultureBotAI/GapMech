@@ -21,7 +21,7 @@ EXAMPLE = Path(__file__).parent / "data" / "example_record.yaml"
 # Fleet canon. These files are vendored byte-identical; a changed hash means
 # a local edit. Change them upstream and re-vendor, never here.
 VENDORED_MD5 = {
-    "mech_shared.yaml": "afbf1a48493e88e086294aa5df03b556",
+    "mech_shared.yaml": "fcc5db95893a7e29201f98254c548178",
     "history.yaml": "3742bc2068b637868c48aba406f6569d",
 }
 
