@@ -125,12 +125,11 @@ Project skills live in `.claude/skills/`. Use them.
 This Mech joins the CultureBotAI fleet, governed by
 [culturebotai-claw](https://github.com/CultureBotAI/culturebotai-claw) and
 its [Mech standard](https://github.com/CultureBotAI/culturebotai-claw/blob/main/docs/guides/MECH_STANDARD.md).
-Until it is in claw's `fleet.yaml` and registered as a consumer in
-`vendored_artifacts.json`, fleet audits skip it without a word. Join through
-claw's `onboard-mech` skill. That pins the vendored files and adds the
-vendored-sync check. Adding a consumer re-pins the whole fleet, so coordinate
-it with claw's maintainers.
-
+The admission branch pins the governed files to the CLAW registration
+commit in `scripts/.vendored_canon_ref`. Run `just vendored-sync` to verify
+their content and modes. This check is separate from native scientific
+review. See [the admission tracker](https://github.com/CultureBotAI/culturebotai-claw/issues/1507)
+for the current status of the coordinated rollout.
 
 ## Workflows
 
