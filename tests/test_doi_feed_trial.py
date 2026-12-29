@@ -101,6 +101,13 @@ def test_replay_checks_definition_and_program(tmp_path, monkeypatch):
     assert captured["cwd"] == str(feed.HERE)
     assert captured["env"]["SSH_AUTH_SOCK"] == "/agent"
     assert captured["umask"] == 0o077
+    live.write_bytes((stage / "candidate.plist").read_bytes())
+    following, _ = trial.prepare(feed, tmp_path / "following", "alpha")
+    assert following["WorkingDirectory"] == job["WorkingDirectory"]
+    assert live.read_bytes() == (stage / "candidate.plist").read_bytes()
+    live.write_bytes(plistlib.dumps(dict(job, Nice=5)))
+    with pytest.raises(ValueError, match="changed launch"):
+        trial.prepare(feed, tmp_path / "unexpected", "alpha")
     job["ProgramArguments"][2] = "other.py"
     (stage / "candidate.plist").write_bytes(plistlib.dumps(job))
     with pytest.raises(ValueError, match="Unexpected candidate"):

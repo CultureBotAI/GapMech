@@ -3,6 +3,7 @@
 Read the private December 26 feed runtime and cached CLAW Git revisions.
 Plan by default. An explicit manual transfer stages only the original sources
 in the owner's M5 stores and saves a separate private, read-back receipt.
+The same reader serves as an isolated source receiver (issue 35, 2026-12-29).
 """
 
 import argparse
@@ -13,8 +14,6 @@ import os
 import sys
 import tempfile
 from pathlib import Path
-
-import yaml
 
 BASE = "1cf926eb16d70bfc81e120eb622b16063c4511e9c3d9cb534765a1f67621a91f"
 HELD = ("rnatraitsmech", "gapmech", "scaleupmech")
@@ -36,6 +35,8 @@ def digest(raw):
 
 
 def reviewed(base, current):
+    import yaml
+
     if digest(base) != BASE or digest(current) not in REVIEWED:
         raise ValueError("Unreviewed CLAW manifest. Review changes before transferring sources.")
     held = REVIEWED[digest(current)]
@@ -50,16 +51,8 @@ def reviewed(base, current):
     return held
 
 
-def load_feed(root):
-    # This is a trusted checkout of the private runtime, including its existing dependencies.
-    scripts = root / "scripts/adhoc"
-    for name, expected in RUNTIME.items():
-        if digest((scripts / name).read_bytes()) != expected:
-            raise ValueError(f"Review changed feed code in {name}")
-    sys.path[:0] = [str(scripts), str(root / "src")]
-    import doi_fleet_feed as feed
-    import doi_fleet_sources as sources
-
+def checked_roster(sources):
+    """Independently validate the local registry on each end of a transfer."""
     repo = sources.REGISTRY
     tip = sources.local_tip(repo, sources.CLAW)
     pin = sources.revision(repo, sources.CLAW, sources.FLEET_REV)
@@ -76,12 +69,58 @@ def load_feed(root):
             raise ValueError("CLAW changed during preflight. Replan.")
         return data
 
-    # Supply the checked roster only to this process. Leave both installed scripts untouched.
-    feed.roster = roster
-    return feed, {
+    return roster, {
         "registry": tip, "manifest": digest(current), "held": list(held),
         "reader": digest(Path(__file__).read_bytes()),
     }
+
+
+def receiver_root(state):
+    return state.parent / ("doi-feed-receiver-" + digest(Path(__file__).read_bytes()))
+
+
+def route(feed, sources):
+    # Both private modules build remote commands. Their STORES references
+    # must still point to the original destination, including ancestry checks.
+    feed.roster, policy = checked_roster(sources)
+    if feed.STATE != sources.STATE or feed.STORES != sources.STORES:
+        raise ValueError("Inconsistent feed roots")
+    feed.STATE = sources.STATE = receiver_root(sources.STATE)
+    return feed, policy
+
+
+def load_feed(root):
+    # This is a trusted checkout of the private runtime, including its existing dependencies.
+    scripts = root / "scripts/adhoc"
+    for name, expected in RUNTIME.items():
+        if digest((scripts / name).read_bytes()) != expected:
+            raise ValueError(f"Review changed feed code in {name}")
+    sys.path[:0] = [str(scripts), str(root / "src")]
+    import doi_fleet_feed as feed
+    import doi_fleet_sources as sources
+
+    return route(feed, sources)
+
+
+def receive():
+    """Run the pinned receiver CLI without modifying the inventory's hashed code tree."""
+    if sys.argv[1:2] not in (["status"], ["seed"], ["receive"]):
+        raise ValueError("Unsupported receiver operation")
+    state = Path.home() / "agent-work/GapMech/doi-harvest"
+    filename = "doi_fleet_sources.py"
+    expected = receiver_root(state) / "scripts/adhoc" / filename
+    if expected != Path(__file__).resolve():
+        raise ValueError("Unexpected receiver location or digest")
+    native = state / "scripts/adhoc" / filename
+    if digest(native.read_bytes()) != RUNTIME[filename]:
+        raise ValueError("Review changed receiver runtime")
+    sys.path[:0] = [str(native.parent), str(state / "src")]
+    import doi_fleet_sources as sources
+
+    if Path(sources.__file__).resolve() != native or state != sources.STATE:
+        raise ValueError("Unexpected receiver runtime")
+    sources.roster, _ = checked_roster(sources)
+    sources.main()
 
 
 def save(path, record):
@@ -134,4 +173,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if Path(__file__).name == "doi_fleet_sources.py":
+        receive()
+    else:
+        main()
