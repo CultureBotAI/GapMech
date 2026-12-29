@@ -48,3 +48,6 @@ def test_canary_before_fleet(tmp_path):
     pins["a"] = "c" * 40
     with pytest.raises(ValueError, match="pin changed"):
         feed.run(runtime, policy, tmp_path, "fleet", None)
+    runtime.remote_sources = lambda _, key: {key: "a" * 40}
+    with pytest.raises(ValueError, match="pin changed"):
+        feed.run(runtime, policy, tmp_path, "fleet", None)

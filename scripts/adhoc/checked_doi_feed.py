@@ -78,7 +78,10 @@ def load_feed(root):
 
     # Supply the checked roster only to this process. Leave both installed scripts untouched.
     feed.roster = roster
-    return feed, {"registry": tip, "manifest": digest(current), "held": list(held)}
+    return feed, {
+        "registry": tip, "manifest": digest(current), "held": list(held),
+        "reader": digest(Path(__file__).read_bytes()),
+    }
 
 
 def save(path, record):
@@ -97,8 +100,10 @@ def run(feed, policy, directory, action, member):
         if (prior["policy"] != policy or prior["plan"] or prior["verified"] != 1
                 or len(prior["pins"]) != 1 or not prior["pins"].keys() <= feed.roster().keys()):
             raise ValueError("Run a canary with this roster first")
-        if prior["pins"] != feed.remote_sources("status", next(iter(prior["pins"]))):
-            raise ValueError("Canary pin changed on M5. Replan and rerun canary.")
+        key = next(iter(prior["pins"]))
+        if (prior["pins"] != feed.remote_sources("status", key)
+                or prior["pins"] != feed.refresh(True, key)["pins"]):
+            raise ValueError("Canary pin changed. Replan and rerun canary.")
     result = feed.refresh(action == "plan", member)
     expected = {member} if member else set(feed.roster())
     if set(result["pins"]) != expected or result["verified"] != len(expected):
