@@ -12,6 +12,7 @@ def test_build(tmp_path):
     explorer.build(tmp_path, records=7)
     home = (tmp_path / "index.html").read_text()
     assert "Curated records (7)" in home
+    assert 'href="claims-and-gaps/"' in home
     assert 'href="records/tree.html"' in home and 'href="guide/"' in home
     assert 'class="gap-static-coverage"' in home
     assert "data-worker=\"explorer/search-worker.js\"" in home

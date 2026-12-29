@@ -327,3 +327,7 @@ worktree-clean:
 # To see each change and choose, use mechmaker's sync-mech skill instead.
 update-template:
     uvx copier update --skip-answered
+
+# Summarize explicit claims, discussion changes and review priorities from local receipts.
+claims-and-gaps *args:
+    uv run python -m gapmech.brief "$@"
