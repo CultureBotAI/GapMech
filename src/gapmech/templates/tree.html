@@ -13,7 +13,7 @@
 </head>
 <body>
 <header>
-<nav aria-label="GapMech"><a href="../index.html">Documentation</a> · <a href="index.html">Record list</a> · <a href="{{ repo_url }}">Repository</a>{% if has_query %} · <a href="query.html">Query the records</a>{% endif %}</nav>
+<nav aria-label="GapMech"><a href="../index.html">Gap explorer</a> · <a href="../guide/">Guide</a> · <a href="index.html">Record list</a> · <a href="{{ repo_url }}">Repository</a>{% if has_query %} · <a href="query.html">Query the records</a>{% endif %}</nav>
 <h1>Curation status tree</h1>
 </header>
 <main>
@@ -32,7 +32,8 @@ MechTree.mount(document.getElementById("gap-tree"), adapter);
 </script>
 {% else %}
 <p>GapMech has 0 curated records. Records will appear here under their curation status as they are added.</p>
-<p>Explore questions reported by individual Mechs in the
+<p>Explore the <a href="../#gap-map-title">text embedding map</a> and
+<a href="../#gap-terms-title">Mech terms</a> here, or visit the original
 <a href="https://culturebotai.github.io/knowledge-gaps/">X-Mech knowledge-gap browser</a>.</p>
 {% endif %}
 </main>

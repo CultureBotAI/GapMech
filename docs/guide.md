@@ -1,9 +1,11 @@
-# GapMech
+# GapMech guide { #gapmech }
 
 GapMech provides the schema and tools for curating knowledge gaps across the
-X-Mech suite. The phase 1 scaffold has no curated records. To search existing
-discussions and explore the fleet-wide analyses, use the
-[X-Mech knowledge-gap browser](https://culturebotai.github.io/knowledge-gaps/).
+X-Mech suite. The [gap explorer](index.html) searches discussions in a dated
+snapshot of individual Mechs. Open the [text embedding map](index.html#gap-map-title)
+or [Mech term analysis](index.html#gap-terms-title) to explore that snapshot.
+The [curated registry](records/index.html) and its [counts](corpus.md) cover
+only the records maintained here.
 
 GapMech is a **Mech**: a knowledge base where AI agents do most of
 the curation and people review their work. It keeps one record per

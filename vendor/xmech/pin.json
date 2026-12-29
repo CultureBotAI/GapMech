@@ -1,0 +1,14 @@
+{
+  "repository": "CultureBotAI/CultureBotAI.github.io",
+  "revision": "6fcc87561f6bf6d50ef97cece67854638e29deb9",
+  "sha256": {
+    "_includes/gaps-summary.html": "d673655a68b9e5d62b1fa6200bf096e961638d62bf02933d0e21dd3463888510",
+    "assets/gaps/browser.css": "6a61e637e11287746eb6a38f8fb22528bc0d04599218e596012cb164b9040184",
+    "assets/gaps/browser.js": "ff058bc1dc6ad205526f6fe3d81e2ca1823c2472ee211775f15ef85354eec323",
+    "assets/gaps/embedding-map.js": "dc58c48164cb37c0b07a4cb9ead4843d19090f25693ec5db96c2d39f93d98c67",
+    "assets/gaps/manifest.json": "e1af9aa5bf1d43312e5cd56e2c12457abb6ba7f39699de4c0d15022cf1256e6d",
+    "assets/gaps/search-core.js": "a259535e957c4f7f40e54449545ea87f6da6fda4fe7c84181a989cf97a860220",
+    "assets/gaps/search-worker.js": "8f76add56bd375e4c9adf9e5c828bdcd647ce4c83c121784ebaad6064e41e961",
+    "knowledge-gaps.md": "63b8d0286f01030aa869c6ba11c7c385dbbbb96a35e1ba07fd5ae96c1dde46bf"
+  }
+}
