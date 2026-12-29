@@ -1,0 +1,19 @@
+history_version: 1
+target:
+  kind: infrastructure
+  slug: doi-source-feed
+  path: scripts/adhoc/doi_feed_trial.py
+session:
+  id: 2026-12-29T061545Z-codex-6980dd
+  timestamp: '2026-12-29T06:15:45Z'
+  actors:
+  - type: ai_agent
+    name: codex
+    agent_tool: codex
+events:
+- type: CREATE
+  outcome: changed
+  summary: Prepare a scheduled DOI feed trial with the reviewed source roster
+  details: Reused the pinned daily entry point and source lock. Verified a one-source canary before the
+    fleet comparison and independently read back all destination pins. Kept the installed job and its
+    receipts unchanged. Activation requires a separate decision.

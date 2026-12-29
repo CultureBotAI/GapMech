@@ -34,3 +34,42 @@ Recheck candidate manifests offline with
 Unreviewed digests stop the command before the transfer. These commands
 leave the original launchers, schedules and prior inventory snapshots in
 place. The manual receipt is independent of the scheduled receipt.
+
+## Qualify a scheduled candidate
+
+Use the same Python environment as the existing job. Set `TRIAL` to a new
+absolute directory under private persistent storage and `MEMBER` to a changed
+source identified by the plan above. The candidate copies the two reviewed
+readers, checks the installed job against the private runtime's definition,
+and changes the program file and the two log paths in a separate plist.
+The time, arguments after the script name, interpreter, environment and
+working directory remain the same. No command below installs a job.
+
+```sh
+tool=scripts/adhoc/doi_feed_trial.py
+python -B "$tool" prepare --runtime "$PHASE7" --trial "$TRIAL" --member "$MEMBER"
+python -B "$tool" manual --runtime "$PHASE7" --trial "$TRIAL"
+cat "$TRIAL/canary.json"
+```
+
+Check the destination's stored commit and its ancestry independently. With
+one successful canary, qualify that candidate and invoke the identical
+command once for the reviewed fleet.
+
+```sh
+python -B "$tool" qualify --runtime "$PHASE7" --trial "$TRIAL"
+python -B "$tool" manual --runtime "$PHASE7" --trial "$TRIAL"
+cat "$TRIAL/latest.json"
+```
+
+The manual launcher uses the candidate plist and obtains the login session's
+SSH agent from launchd. Its child calls the private runtime's `scheduled`
+entry point under the existing source lock. The trial has its own marker,
+lock, receipts and logs. The first full run rechecks the canary pin.
+An unreviewed roster or changed private runtime blocks refresh. Keep the
+old job in place pending separate approval. A manual replay cannot test
+launchd's calendar trigger or background access to the source checkout.
+
+Compare the latest pins to the receiver's status and the next completed
+inventory. A receiver-side fast-forward during seeding can change a pin
+without counting as a transfer from the source machine.
