@@ -59,6 +59,20 @@ def check(browser, base, width, folder, scheme):
         assert plot.get_attribute("viewBox") != original
         loc("#gap-map-reset").click()
         assert plot.get_attribute("viewBox") == original
+        # Choose a visible point by hit testing, even when neighbouring markers overlap.
+        loc("#gap-map-plot").scroll_into_view_if_needed()
+        point_id = loc("#gap-map-plot circle").evaluate_all("""nodes => {
+          const pick = nodes.find(n => {
+            const rect = n.getBoundingClientRect();
+            return document.elementFromPoint(rect.x + rect.width/2, rect.y + rect.height/2) === n;
+          });
+          return pick && pick.dataset.gapId;
+        }""")
+        assert point_id
+        loc(f'#gap-map-plot circle[data-gap-id="{point_id}"]').click()
+        loc("#gap-detail-body").get_by_role("link", name="Pinned source record", exact=True).wait_for()
+        assert point_id in page.url
+        loc("#gap-close-detail").click()
         loc('#gap-map-plot circle[tabindex="0"]').first.press("Enter")
         loc("#gap-detail-body").get_by_role("link", name="Pinned source record", exact=True).wait_for()
         assert loc("#gap-detail-title").inner_text().strip()
@@ -71,6 +85,15 @@ def check(browser, base, width, folder, scheme):
             arg=report["default_points"],
         )
         report["term_points"] = points()
+        loc("#gap-term-pairs button").first.click()
+        page.wait_for_function(
+            "n => {const k=document.querySelectorAll('#gap-map-plot circle').length;return k>0 && k<n}",
+            arg=report["term_points"],
+        )
+        report["pair_points"] = points()
+        page.go_back()
+        page.wait_for_function("n => document.querySelectorAll('#gap-map-plot circle').length===n",
+                               arg=report["term_points"])
         loc("#gap-reset").click()
         loc("#gap-query").fill("ggg-nonexistent-query-qqq")
         loc("#gap-query").press("Enter")
@@ -95,10 +118,16 @@ def check(browser, base, width, folder, scheme):
         loc('a[href$="#gap-map-title"]').first.click()
         loc("#gap-map-plot circle").first.wait_for()
         assert page.url.startswith(base) and page.url.endswith("#gap-map-title")
+        page.goto(base + "guide/")
+        page.goto(base + "#download", wait_until="commit")
+        page.wait_for_url(base + "guide/#download")
+        loc("h2#download").wait_for()
         page.goto(urljoin(base, "records/"))
         loc('a[href="tree.html"]').first.wait_for()
         fallback = browser.new_page(java_script_enabled=False, viewport=viewport)
         fallback.goto(base)
+        assert fallback.locator("#gap-load-status").is_hidden()
+        assert fallback.locator("#download").get_attribute("href") == "guide/#download"
         fallback.locator("#gap-static-title").click()
         fallback.locator(".gap-static-coverage a").first.wait_for()
         fallback.close()

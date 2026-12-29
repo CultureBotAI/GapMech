@@ -4,6 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GapMech · Knowledge gaps across the Mechs</title>
+  <script>
+    // Only the former documentation headings moved. Explorer links stay here.
+    const guideHeadings = ["#gapmech", "#explore", "#download", "#what-the-checks-do-not-check", "#contribute-and-cite"];
+    function openGuideHeading() {
+      if (guideHeadings.includes(location.hash)) location.replace("guide/" + location.hash);
+    }
+    window.addEventListener("hashchange", openGuideHeading);
+    openGuideHeading();
+  </script>
+  <noscript><style>#gap-stats-status, #gap-load-status { display: none; }</style></noscript>
   <meta name="description" content="Search discussions across the Mechs, compare terms and explore the text embedding map.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="explorer/browser.css">
@@ -62,6 +72,15 @@
     The coverage summary and source links below work without it.</noscript>
   {{ browser | safe }}
   <footer>
+    <noscript>
+      <nav aria-label="Guide sections">
+        <a id="gapmech" href="guide/#gapmech">GapMech guide</a> ·
+        <a id="explore" href="guide/#explore">Explore</a> ·
+        <a id="download" href="guide/#download">Download</a> ·
+        <a id="what-the-checks-do-not-check" href="guide/#what-the-checks-do-not-check">Validation limits</a> ·
+        <a id="contribute-and-cite" href="guide/#contribute-and-cite">Contribute and cite</a>
+      </nav>
+    </noscript>
     <h2 id="bibliography" tabindex="-1">References and snapshot</h2>
     <p>Open a discussion to see its evidence. See the
       <a href="https://culturebotai.github.io/publications/#bibliography">suite bibliography</a>

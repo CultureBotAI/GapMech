@@ -1,4 +1,4 @@
-# GapMech guide
+# GapMech guide { #gapmech }
 
 GapMech provides the schema and tools for curating knowledge gaps across the
 X-Mech suite. The [gap explorer](index.html) searches discussions in a dated

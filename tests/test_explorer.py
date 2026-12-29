@@ -29,6 +29,8 @@ def test_build(tmp_path):
         json.loads((assets / manifest[key]["url"]).read_bytes()) for key in ("index", "embedding", "terms")
     )
     assert len(index["items"]) == len(embedding["points"]) == manifest["counts"]["items"] > 0
+    assert {row["id"] for row in embedding["points"]} == {row["id"] for row in index["items"]}
+    assert embedding["terms_sha256"] == manifest["terms"]["sha256"]
     assert len(terms["terms"]) > 0 and terms["summary"]["accepted_occurrences"] > 0
     assert (assets / "search-worker.js").read_bytes() == (
         explorer.SOURCE / "assets/gaps/search-worker.js"
