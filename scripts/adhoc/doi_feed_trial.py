@@ -54,7 +54,16 @@ def prepare(feed, trial, member):
     private(feed.HERE)
     live = Path.home() / "Library/LaunchAgents" / (feed.LABEL + ".plist")
     original = plistlib.loads(live.read_bytes())
-    require(original == feed.plist(), "Review changed launch parameters")
+    expected = feed.plist()
+    if original != expected:
+        # A prior qualified release can be the active job. Do not modify
+        # its files or inherit changes to other launch parameters.
+        prior = Path(original["ProgramArguments"][2]).parent
+        private(prior)
+        require(original == definition(expected, prior)
+                and live.read_bytes() == (prior / "candidate.plist").read_bytes()
+                and hashes(prior) == json.loads((prior / "control.json").read_bytes())["source"],
+                "Review changed launch parameters")
     require(member in feed.roster(), "Canary must be in the reviewed roster")
     require(trial.parent.resolve() == trial.parent and trial != feed.HERE, "Invalid trial path")
     trial.mkdir(mode=0o700)

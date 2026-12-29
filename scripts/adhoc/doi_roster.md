@@ -11,8 +11,41 @@ baseline. Including GapMech's own derived references risks double counting.
 Run from a clean GapMech worktree on the source Mac with the trusted private
 December 26 runtime and its existing Python environment. Use the absolute path
 of that checkout for PHASE7. Its two entry points must match the pinned bytes.
-The destination still needs the matching private receiver and its reviewed
+The destination needs the checked receiver described below and its reviewed
 baseline. A failed or changed receiver requires a separate review.
+
+## Stage the matching receiver
+
+Both machines check their own cached registry against exactly the same
+policy. The source builds the remote command independently for enumeration
+and for transfers. Both commands must use the same checksum-named directory.
+Keep the original inventory code untouched. Its code digest covers every
+Python module in its collector directory, including the original receiver.
+
+On the destination, set `READER` to a verified copy of the source's
+`scripts/adhoc/checked_doi_feed.py`. Check its SHA-256 against the source
+before running these commands. A new reader digest needs a new directory.
+
+```sh
+umask 077
+digest=$(shasum -a 256 "$READER" | cut -d ' ' -f 1)
+release="$HOME/agent-work/GapMech/doi-feed-receiver-$digest"
+mkdir "$release" && mkdir -p "$release/scripts/adhoc"
+endpoint="$release/scripts/adhoc/doi_fleet_sources.py"
+cp -n "$READER" "$endpoint" && cmp "$READER" "$endpoint" && chmod 400 "$endpoint"
+```
+
+The remote filename selects receiver mode. The wrapper verifies its own
+digest path and the native receiver pin, then delegates to the native
+command with the reviewed roster. The receiver uses the existing source
+stores and rejects any unreviewed manifest. It cannot invoke the outbound
+peer command. Retain the prior receiver and inventory release.
+
+Run the source-side plan below to check connectivity and both registries.
+Compare the canary pin directly against the destination Git store before
+running the fleet. The active monitoring link must follow the selected
+release, with separate snapshots of earlier receipts. A candidate replay
+does not establish unattended execution.
 
 ```sh
 python -B scripts/adhoc/checked_doi_feed.py --runtime "$PHASE7" plan

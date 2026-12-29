@@ -1,0 +1,22 @@
+history_version: 1
+target:
+  kind: infrastructure
+  slug: doi-feed-receiver
+  path: scripts/adhoc/checked_doi_feed.py
+session:
+  id: 2026-12-29T114312Z-codex-b71160
+  timestamp: '2026-12-29T11:43:12Z'
+  actors:
+  - type: ai_agent
+    name: codex
+    agent_tool: codex
+links:
+  issues:
+  - https://github.com/CultureBotAI/GapMech/issues/35
+events:
+- type: EDIT
+  outcome: changed
+  summary: Check the reviewed DOI roster at both ends of the source feed
+  details: The first unattended run failed at the receiver before seeding. A separate versioned receiver
+    passed the one-member canary and full manual replay. All stored source revisions matched the new receipt.
+    The inventory code and live schedule stayed unchanged during recovery.
