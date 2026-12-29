@@ -57,6 +57,7 @@ markdown_extensions:
 
 nav:
   - Gap explorer: index.html
+  - Claims and gaps: claims-and-gaps.md
   - Guide: guide.md
   - The domain: DOMAIN.md
   - Curation: CURATION.md

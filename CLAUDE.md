@@ -116,6 +116,7 @@ Project skills live in `.claude/skills/`. Use them.
 | `review-record` | audit one record without editing it |
 | `extend-schema` | change the data model and migrate records |
 | `source-queue` | triage the sources that feed curation |
+| `summarize-claims-and-gaps` | compare daily and weekly gaps, claim coverage and evidence priorities |
 | `github-workflows` | turn on, configure, adapt or debug the GitHub workflows |
 | `site-design` | change how the documentation site and record browser look |
 
