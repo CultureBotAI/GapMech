@@ -18,6 +18,8 @@ site/
 docs/elements/
 docs/schema/
 docs/records/
+docs/index.html
+docs/explorer/
 .mkdocs.site.yml
 docs/structure.md
 docs/corpus.md

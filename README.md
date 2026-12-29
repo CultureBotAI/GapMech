@@ -2,11 +2,15 @@
 
 GapMech: knowledge gaps across the X-Mech suite.
 
-The [GapMech documentation](https://culturebotai.github.io/GapMech/) describes
-the schema and tools for curating cross-Mech knowledge gaps. The
-[GapMech record browser](https://culturebotai.github.io/GapMech/records/) lists
-records curated in this repository. For the fleet snapshot, analysis and search, use the
-[X-Mech knowledge-gap browser](https://culturebotai.github.io/knowledge-gaps/).
+The [GapMech explorer](https://culturebotai.github.io/GapMech/) searches a dated
+snapshot of discussions from across the Mechs. Explore the
+[text embedding map](https://culturebotai.github.io/GapMech/#gap-map-title),
+[Mech terms](https://culturebotai.github.io/GapMech/#gap-terms-title) and
+[co-occurrences](https://culturebotai.github.io/GapMech/#gap-pairs-title).
+The [record browser](https://culturebotai.github.io/GapMech/records/) and
+[status tree](https://culturebotai.github.io/GapMech/records/tree.html) count only
+records curated in this repository. See the [guide](https://culturebotai.github.io/GapMech/guide/)
+for the schema and curation tools.
 
 GapMech is a Mech: one validated YAML record per knowledge gap, a
 LinkML schema, ontology-grounded identifiers, cited evidence with verbatim
@@ -44,6 +48,33 @@ just docs-serve     # browse the documentation locally
 
 Run `just docs-build` to write the documentation to `site/`, or use
 `just docs-serve` to preview it locally.
+
+### Refresh the explorer
+
+The [X-Mech browser](https://culturebotai.github.io/knowledge-gaps/) supplies
+the search worker, view, analyses, saved coordinates and source references.
+`vendor/xmech/pin.json` identifies the exact public hub revision and checksums.
+`data.zip` stores only its manifest-listed JSON shards, compressed for an
+offline build. Each source's data licence and revision are in the manifest.
+The build checks every asset before publication. No vectors are recomputed,
+and these discussion items never enter the record registry.
+
+From an installed GapMech checkout with the X-Mech hub cloned beside it,
+set `rev` to a reviewed, full hub commit ID. Start with the dry run.
+
+```sh
+importer=scripts/adhoc/import_gap_explorer_20261228.py
+hub=../CultureBotAI.github.io
+uv run python "$importer" "$hub" "$rev"
+uv run python "$importer" "$hub" "$rev" --write
+uv run python "$importer" "$hub" "$rev" --check
+just qc
+```
+
+Review the change to the pin and upstream sources together. Keep local
+customizations in `src/gapmech/explorer.py` and its template. To check one
+viewport with Chrome, serve the built site at the project path and run
+`uv run --no-project --with playwright python scripts/adhoc/verify_gap_pages_20261228.py http://127.0.0.1:8000/GapMech/ --width 390`.
 
 ## Validation
 

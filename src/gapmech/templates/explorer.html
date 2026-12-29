@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"{% if theme != "auto" %} data-theme="{{ theme }}"{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GapMech · Knowledge gaps across the Mechs</title>
+  <meta name="description" content="Search discussions across the Mechs, compare terms and explore the text embedding map.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="explorer/browser.css">
+  <style>
+    {% include "palette.css" %}
+    :root {
+      color-scheme: {{ "light dark" if theme == "auto" else theme }};
+      --ink: var(--fg); --wash-a: var(--plain-bg); --wash-b: var(--bg);
+      --accent-2: var(--link); --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 1rem/1.55 system-ui, sans-serif; }
+    main, .bar { width: min(100% - 2rem, 74rem); margin: auto; }
+    .masthead { color: var(--on-primary); background: var(--primary); }
+    .bar, .bar nav { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.2rem; }
+    .bar { justify-content: space-between; padding: .65rem 0; }
+    .bar strong { font-size: 1.35rem; }
+    .bar a { color: inherit; padding: .35rem 0; font-weight: 550; font-size: .94rem; }
+    h1 { font-size: clamp(1.65rem, 4vw, 2.35rem); letter-spacing: -.035em; line-height: 1.15; margin: 1.7rem 0 .5rem; }
+    h2 { line-height: 1.25; font-size: 1.35rem; }
+    a { color: var(--link); text-underline-offset: .18em; }
+    :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+    .scope { margin: .5rem 0 1.4rem; color: var(--muted); }
+    .scope strong { color: var(--fg); }
+    .skip { position: absolute; top: -5rem; background: var(--card); padding: .6rem; }
+    .skip:focus { top: .25rem; z-index: 2; }
+    summary { cursor: pointer; }
+    footer { border-top: 1px solid var(--line); padding: 1rem 0 3rem; margin-top: 2rem; overflow-wrap: anywhere; }
+    @media (max-width: 36rem) {
+      .bar nav { gap: .15rem 1rem; }
+      .bar a { font-size: .88rem; }
+      h1 { margin-top: 1rem; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to explorer</a>
+<header class="masthead">
+  <div class="bar">
+    <strong>GapMech</strong>
+    <nav aria-label="GapMech">
+      <a href="records/">Curated records ({{ records }})</a>
+      <a href="records/tree.html">Status tree</a>
+      <a href="guide/">Guide</a>
+      <a href="https://culturebotai.github.io/mechs/">X-Mech</a>
+      <a href="https://github.com/CultureBotAI/GapMech">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+  <h1>Knowledge gaps across the Mechs</h1>
+  <p class="scope"><strong>{{ items }} discussion items</strong> from {{ sources }} Mech catalogues
+    · <a href="#gap-static-title">Snapshot {{ date }}</a>.
+    GapMech tracks its <a href="records/">curated records</a> separately.</p>
+  <noscript>Enable JavaScript for search, term analyses and the text embedding map.
+    The coverage summary and source links below work without it.</noscript>
+  {{ browser | safe }}
+  <footer>
+    <h2 id="bibliography" tabindex="-1">References and snapshot</h2>
+    <p>Open a discussion to see its evidence. See the
+      <a href="https://culturebotai.github.io/publications/#bibliography">suite bibliography</a>
+      for project publications.</p>
+    <p>From the <a href="https://culturebotai.github.io/knowledge-gaps/">X-Mech knowledge-gap browser</a>
+      · <a href="https://github.com/CultureBotAI/CultureBotAI.github.io/tree/{{ revision }}/assets/gaps">pinned source</a>
+      · <a href="explorer/manifest.json">snapshot manifest and licences</a></p>
+  </footer>
+</main>
+</body>
+</html>

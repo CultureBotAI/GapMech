@@ -5,6 +5,8 @@
     python -m <slug>.docs serve      # generate, then serve the site locally
 
 Generated, and not committed:
+  docs/index.html    the cross-Mech knowledge-gap explorer
+  docs/explorer/     its pinned local scripts, styles and data
   docs/elements/     one page per class, slot, enum and type (LinkML gen-doc),
                      in a folder per kind, with class diagrams and the example
                      record inline
@@ -32,7 +34,7 @@ from pathlib import Path
 
 import yaml
 
-from . import export, site
+from . import explorer, export, site
 from .paths import (
     BUILD_DIR,
     MECH_NAME,
@@ -140,6 +142,7 @@ def generate() -> None:
                 raise SystemExit("query page: " + "; ".join(problems))
 
     stats = compute()
+    explorer.build(DOCS, stats["records"])
     rows = "\n".join(
         f"| {k.replace('_', ' ')} | {v} |" for k, v in stats.items() if k not in ("mech", "by_status")
     )

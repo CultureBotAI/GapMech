@@ -6,13 +6,14 @@
 # LinkML's gen-doc on every build; do not edit them. Edit the other pages in
 # docs/ directly.
 site_name: "GapMech"
-site_description: "Schema, curation guides and records for documenting knowledge gaps that span the X-Mech suite."
+site_description: "Search knowledge gaps across the Mechs, explore text embeddings and term analyses, and browse GapMech records."
 site_url: https://culturebotai.github.io/GapMech/
 repo_url: https://github.com/CultureBotAI/GapMech
 edit_uri: edit/main/docs/
 
 theme:
   name: material
+  custom_dir: overrides
   icon:
     logo: material/book-open-page-variant
   palette:
@@ -32,7 +33,6 @@ theme:
         name: Light mode
   features:
     - content.code.copy
-    - navigation.instant
     - navigation.tracking
     - navigation.top
     - search.suggest
@@ -56,7 +56,8 @@ markdown_extensions:
           format: !!python/name:pymdownx.superfences.fence_code_format
 
 nav:
-  - Home: index.md
+  - Gap explorer: index.html
+  - Guide: guide.md
   - The domain: DOMAIN.md
   - Curation: CURATION.md
   - Records: records/index.html
