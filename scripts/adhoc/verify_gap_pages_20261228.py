@@ -64,14 +64,38 @@ def check(browser, base, width, folder, scheme):
         point_id = loc("#gap-map-plot circle").evaluate_all("""nodes => {
           const pick = nodes.find(n => {
             const rect = n.getBoundingClientRect();
-            return document.elementFromPoint(rect.x + rect.width/2, rect.y + rect.height/2) === n;
+            const x = Math.floor(rect.x + rect.width/2);
+            const y = Math.floor(rect.y + rect.height/2);
+            return [-1, 0, 1].every(dx => [-1, 0, 1].every(dy =>
+              document.elementFromPoint(x+dx, y+dy) === n));
           });
           return pick && pick.dataset.gapId;
         }""")
         assert point_id
-        loc(f'#gap-map-plot circle[data-gap-id="{point_id}"]').click()
+        # #26. Exercise a real painted point and its question, not a native title.
+        point = loc(f'#gap-map-plot circle[data-gap-id="{point_id}"]')
+        tip = loc("#gap-map-plot [role=tooltip]")
+        point.hover()
+        tip.wait_for()
+        question = tip.locator("span").text_content()
+        assert question and question in point.get_attribute("aria-label")
+        assert tip.evaluate("""node => {
+          const r=node.getBoundingClientRect();
+          return r.x>=0 && r.y>=0 && r.right<=innerWidth && r.bottom<=innerHeight;
+        }""")
+        capture("hover")
+        page.mouse.move(1, 1)
+        assert tip.is_hidden()
+        point.focus()
+        tip.wait_for()
+        assert tip.locator("span").text_content() == question
+        page.keyboard.press("Escape")
+        assert tip.is_hidden()
+        point.click()
         loc("#gap-detail-body").get_by_role("link", name="Pinned source record", exact=True).wait_for()
         assert point_id in page.url
+        assert loc("#gap-detail-title").text_content() == question
+        report["hover_matches_discussion"] = True
         loc("#gap-close-detail").click()
         loc('#gap-map-plot circle[tabindex="0"]').first.press("Enter")
         loc("#gap-detail-body").get_by_role("link", name="Pinned source record", exact=True).wait_for()
