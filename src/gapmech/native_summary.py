@@ -47,6 +47,7 @@ def movements(db, runs, rows, days):
     if not baseline:
         return {"unavailable": "No comparable baseline on " + target.isoformat()}
     affected = set()
+    events = dict(new=0, opened_or_reclassified=0, resolved=0, removed=0, other_exits=0)
     old = rows.copy()
     for run in reversed(runs):
         if (run["outcome"] != "success" or run["policy"] != now["policy"]
@@ -60,7 +61,16 @@ def movements(db, runs, rows, days):
         ):
             a = json.loads(before) if before else None
             b = json.loads(after) if after else None
-            require(old.get(key) == b and (a or b)["discussion_key"] == key, "Invalid transition")
+            require(old.get(key) == b and (a or b) and all(
+                row["discussion_key"] == key for row in (a, b) if row
+            ), "Invalid transition")
+            require(change == ("added" if not a else "removed" if not b else "changed"),
+                    "Mislabeled transition")
+            if active(b) and not active(a):
+                events["opened_or_reclassified" if a else "new"] += 1
+            if active(a) and not active(b):
+                exit_kind = "resolved" if b and b["status"] == "RESOLVED" else "other_exits"
+                events[exit_kind if b else "removed"] += 1
             if a:
                 old[key] = a
             else:
@@ -74,10 +84,7 @@ def movements(db, runs, rows, days):
     end = {k for k, v in rows.items() if active(v)}
     return {
         "baseline": baseline["id"],
-        "new": len(end - old.keys()),
-        "opened_or_reclassified": len((end - start) & old.keys()),
-        "resolved": sum(rows[k]["status"] == "RESOLVED" for k in (start - end) & rows.keys()),
-        "removed": len(start - rows.keys()),
+        **events,
         "persistent": len((start & end) - affected),
     }
 

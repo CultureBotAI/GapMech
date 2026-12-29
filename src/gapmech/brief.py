@@ -12,7 +12,7 @@ from .trait_summary import traits
 
 def build(args):
     gaps, opened = read_harvest(args.harvest, args.screen)
-    claims = claim_summary(args.index, args.queued)
+    claims = claim_summary(args.index, args.queued, args.coverage)
     claims["as_of"] = args.claims_date.isoformat()
     result = {"gaps": gaps, "claims": claims}
     if args.traits:
@@ -65,18 +65,20 @@ def render(report, public=False):
         "samples. Sharing a Mech or record does not establish that a claim answers a question.", "",
         "## Changes in open discussions", "",
     ]
+    changes = ("new", "opened_or_reclassified", "resolved", "removed", "other_exits")
     for period, delta in g["changes"].items():
         if "unavailable" in delta:
             lines.append(f"- Previous {period} unavailable. {delta['unavailable']}.")
-        elif not any(delta[k] for k in ("new", "opened_or_reclassified", "resolved", "removed")):
+        elif not any(delta[k] for k in changes):
             lines.append(f"- Over the last {period}, {delta['persistent']:,} discussions stayed active "
                          "at every observed checkpoint. No new openings or resolutions were observed "
                          "between the endpoints.")
         else:
-            lines.append(f"- Over the last {period}, {delta['new']} newly observed, "
+            lines.append(f"- Over the last {period}, observed transitions included {delta['new']} new, "
                          f"{delta['opened_or_reclassified']} opened or reclassified, "
-                         f"{delta['resolved']} resolved, {delta['removed']} removed from the index "
-                         f"and {delta['persistent']:,} continuously active at observed checkpoints.")
+                         f"{delta['resolved']} resolved, {delta['removed']} removed from the index and "
+                         f"{delta['other_exits']} other exits. "
+                         f"{delta['persistent']:,} stayed active at every observed checkpoint.")
     lines += ["", "## Evidence and review priorities", "",
               f"The {c['claim_citations']:,} distinct claim citations carry the following native judgments. "
               "An unspecified direction leaves the source judgment unknown.", "",
@@ -160,6 +162,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("harvest", "index", "queued", "traits", "screen", "inventory", "feed"):
         parser.add_argument("--" + arg, type=Path, required=arg in ("harvest", "index", "queued"))
+    parser.add_argument("--coverage", type=Path, required=True, help="Queue-claim-coverage snapshot")
     parser.add_argument("--claims-date", type=date.fromisoformat, required=True)
     parser.add_argument("--trait-record")
     parser.add_argument("--format", choices=["markdown", "json", "public"], default="markdown")

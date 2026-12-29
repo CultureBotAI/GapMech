@@ -21,7 +21,7 @@ with `git worktree list` and inspect ignored files when looking for receipts.
   from today's discussion harvest. Pair it with the native citation snapshot
   named by the corresponding queue-claim-coverage manifest's `index`.
   Check the coverage manifest's queue and ledger against the PDF index.
-  The two snapshot arguments are directories named by their full digest.
+  The three snapshot arguments are directories named by their full digest.
   Never substitute a canary or combine unrelated ledgers.
 - Optional inputs are a TraitMech Git checkout, the full cross-Mech screen
   from the same source pins and policy, and a pair of source and inventory
@@ -36,7 +36,7 @@ Set the variables to verified paths. Omit optional argument pairs as needed.
 
 ```sh
 just claims-and-gaps --harvest "$HARVEST" --index "$PDF_INDEX" \
-  --queued "$QUEUE_INDEX" --claims-date "$CHECKPOINT_DATE" \
+  --queued "$QUEUE_INDEX" --coverage "$COVERAGE" --claims-date "$CHECKPOINT_DATE" \
   --traits "$TRAIT_REPO" --screen "$SCREEN" \
   --feed "$FEED" --inventory "$INVENTORY"
 ```

@@ -23,10 +23,13 @@ def snapshot(directory, required):
     return manifest, tables
 
 
-def claim_summary(index, queue):
+def claim_summary(index, queue, coverage):
     pdf, tables = snapshot(index, {"works.jsonl", "citations.jsonl", "priority.jsonl", "passages.jsonl"})
     native, source = snapshot(queue, {"works.jsonl"})
-    require(pdf["queue"] == native["queue"], "Different acquisition queues")
+    receipt, _ = snapshot(coverage, {"work-coverage.jsonl"})
+    require(pdf["queue"] == native["queue"] == receipt["queue"]
+            and receipt["index"] == queue.name and receipt["ledger_sha256"] == pdf["ledger"],
+            "Claim index or ledger does not match coverage receipt")
     works = {w["doi"]: w for w in tables["works.jsonl"]}
     require(len(works) == len(tables["works.jsonl"]) == pdf["counts"]["verified_pdfs"], "PDF count")
     uses, owners, labels, candidates = {}, {}, defaultdict(set), defaultdict(set)
@@ -41,7 +44,7 @@ def claim_summary(index, queue):
         direction = str(row.get("support") or "unspecified").lower()
         require(direction in {"support", "partial", "refute", "context_only", "unspecified"},
                 "Unrecognized source evidence direction")
-        value = (key, repo, direction, doi)
+        value = (key, repo, direction, doi, row["role"])
         require(uses.setdefault(occ, value) == value, "Conflicting citation at two checkpoints")
         if key is None:
             return
@@ -65,6 +68,8 @@ def claim_summary(index, queue):
     require(len(uses) == len(tables["citations.jsonl"]) == pdf["counts"]["citation_locations"]
             and len(covered) == pdf["counts"]["distinct_claims"], "Invalid PDF claim counts")
     queue_keys = set()
+    require(len({entry["doi"] for entry in source["works.jsonl"]})
+            == len(source["works.jsonl"]) == native["counts"]["works"], "Queue work count mismatch")
     for entry in source["works.jsonl"]:
         for row in entry["occurrences"]:
             require(row["occurrence_key"] not in queue_keys, "Duplicate queued occurrence")
@@ -73,8 +78,10 @@ def claim_summary(index, queue):
     require(len(queue_keys) == native["counts"]["occurrences"]
             and len(queued) == native["counts"]["distinct_claim_keys"], "Invalid native claim counts")
     # Reproduce incremental coverage without exporting any DOI or claim locator.
-    reached, priorities = set(), []
+    reached, priorities, ranked = set(), [], set()
     for position, row in enumerate(tables["priority.jsonl"], 1):
+        require(row["doi"] in candidates and row["doi"] not in ranked, "Unexpected ranked DOI")
+        ranked.add(row["doi"])
         remaining = candidates[row["doi"]] - covered
         gain = len(remaining - reached)
         reached |= remaining
@@ -84,7 +91,8 @@ def claim_summary(index, queue):
     require(len(reached) == pdf["counts"]["potential_claims"]
             and len(priorities) == pdf["counts"]["remaining_priorities"], "Priority total mismatch")
     return {
-        "index": index.name, "queue_index": queue.name, "works": len(works), "pdf_claims": len(covered),
+        "index": index.name, "queue_index": queue.name, "coverage": coverage.name,
+        "works": len(works), "pdf_claims": len(covered),
         "linked_works": linked_works, "linked": len(owners), "queued_only": len(queued - covered),
         "by_source": Counter(
             repo.split("/")[1] for repo in owners.values()

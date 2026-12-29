@@ -13,9 +13,10 @@ from gapmech.native_summary import read_harvest, sha
 from gapmech.trait_summary import collect
 
 
-def save(root, counts, tables):
+def save(root, counts, tables, **extra):
     files = {name: b"".join((json.dumps(x) + "\n").encode() for x in rows) for name, rows in tables.items()}
     data = {"queue": "test", "counts": counts, "outputs": {k: sha(v) for k, v in files.items()}}
+    data.update(extra)
     key = sha((json.dumps(data, sort_keys=True, separators=(",", ":")) + "\n").encode())
     path = root / key
     path.mkdir()
@@ -27,7 +28,7 @@ def save(root, counts, tables):
 
 def indexes(root):
     work = dict(doi="private", object_sha256="test", record_sha256="test", occurrence_count=2)
-    cite = dict(work, claim_key="a" * 64, repository="CultureBotAI/TestMech",
+    cite = dict(work, claim_key="a" * 64, repository="CultureBotAI/TestMech", role="evidence",
                 occurrence_key="1" * 64, support="SUPPORT")
     partial = dict(cite, occurrence_key="2" * 64, support="partial")
     extra = dict(cite, occurrence_key="3" * 64, claim_key="b" * 64, support=None)
@@ -37,20 +38,24 @@ def indexes(root):
                           remaining_priorities=1), {
         "works.jsonl": [work], "citations.jsonl": [cite, partial], "priority.jsonl": [rank],
         "passages.jsonl": [],
-    })
-    queue = save(root, dict(occurrences=2, distinct_claim_keys=2), {
+    }, ledger="ledger")
+    queue = save(root, dict(works=2, occurrences=2, distinct_claim_keys=2), {
         "works.jsonl": [{"doi": "private", "occurrences": [cite]},
                         {"doi": "private2", "occurrences": [extra]}],
     })
-    return pdf, queue
+    receipt = save(root, {}, {"work-coverage.jsonl": []}, index=queue.name, ledger_sha256="ledger")
+    return pdf, queue, receipt
 
 
 def test_distinct_claims_and_tamper(tmp_path):
-    pdf, queue = indexes(tmp_path)
-    report = claim_summary(pdf, queue)
+    pdf, queue, receipt = indexes(tmp_path)
+    report = claim_summary(pdf, queue, receipt)
     assert report["linked"] == 2 and report["pdf_claims"] == report["queued_only"] == 1
     assert report["directions"] == {"support": 1, "partial": 1, "unspecified": 1}
     assert report["claim_citations"] == 3
+    wrong = save(tmp_path, {}, {"work-coverage.jsonl": []}, index=queue.name, ledger_sha256="stale")
+    with pytest.raises(ValueError, match="ledger"):
+        claim_summary(pdf, queue, wrong)
     (pdf / "citations.jsonl").write_bytes(b"")
     with pytest.raises(ValueError, match="digest"):
         snapshot(pdf, {"citations.jsonl"})
@@ -95,7 +100,7 @@ def test_only_explicit_resolution_counts(tmp_path):
     gaps, opened = read_harvest(db)
     assert len(opened) == gaps["active"] == 1
     assert gaps["changes"]["day"] == dict(baseline=1, new=1, opened_or_reclassified=0,
-                                          removed=1, resolved=1, persistent=0)
+                                          removed=1, resolved=1, other_exits=0, persistent=0)
     assert "unavailable" in gaps["changes"]["week"]
     assert db.read_bytes() == before
 
@@ -131,3 +136,26 @@ def test_traits_separate_evidence_from_edges():
     assert result["directions"]["UNSPECIFIED"] == 2 and result["missing_reference"] == 1
     with pytest.raises(ValueError, match="category"):
         collect(dict(doc, trait_category="unexpected private text"), result)
+
+
+def test_resolution_reopening_and_archive_between_weekly_endpoints(tmp_path):
+    db_path = database(tmp_path)
+    with closing(sqlite3.connect(db_path)) as db:
+        closed, opened = json.loads(db.execute(
+            "SELECT rows FROM sources WHERE mech='TestMech'"
+        ).fetchone()[0])
+        archived = dict(opened, status="ARCHIVED")
+        reopened = dict(closed, status="OPEN")
+        before = json.loads(db.execute("SELECT summary FROM runs WHERE id=2").fetchone()[0])
+        before["changes"] = {"changed": 2}
+        db.execute("INSERT INTO runs VALUES (3,'2026-12-08T15:15:00Z','fleet','success',?)",
+                   (json.dumps(before),))
+        db.execute("INSERT INTO run_policies VALUES (3,'policy')")
+        db.execute("UPDATE sources SET rows=? WHERE mech='TestMech'", (json.dumps([reopened, archived]),))
+        for a, b in [(closed, reopened), (opened, archived)]:
+            db.execute("INSERT INTO changes VALUES (3,?,'changed',?,?)",
+                       (a["discussion_key"], json.dumps(a), json.dumps(b)))
+        db.commit()
+    g, _ = read_harvest(db_path)
+    assert g["changes"]["week"] == dict(baseline=1, new=1, opened_or_reclassified=1, resolved=1,
+                                         removed=1, other_exits=1, persistent=0)
