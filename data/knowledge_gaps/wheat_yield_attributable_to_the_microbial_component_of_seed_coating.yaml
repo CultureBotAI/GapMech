@@ -1,6 +1,6 @@
 id: gapmech:2e91491f-59be-4b68-8dc7-6defe4ee97da
 name: Wheat yield attributable to the microbial component of seed coating
-description: How much additional grain yield does the microbial component of SynCom-SASW01 seed coating confer over the same coating alone in drought-stressed field wheat? The published field methods and the Hulunbuir control label disagree, leaving the incremental benefit uncertain.
+description: How does grain yield differ between drought-stressed field wheat receiving the same seed coating with and without the SynCom-SASW01 microbial component? The field methods and the Hulunbuir control label disagree, leaving the direction and size of any microbial contribution uncertain.
 description_evidence:
   - reference: PMID:42513902
     reference_title: Regulatory Mechanisms of Microbial Consortium Inoculant SynCom-SASW01 in Modulating Rhizosphere-Endophytic Interactions and Enhancing Drought Resistance in Wheat.
@@ -43,3 +43,9 @@ curation_history:
     model: gpt-6
     action: EDIT
     description: Proposed for human review after checking the field control discrepancy.
+  - timestamp: '2027-01-01T22:42:13Z'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Rephrased the comparison to allow either direction or no detectable difference after issue 49.
