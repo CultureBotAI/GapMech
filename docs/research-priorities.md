@@ -202,7 +202,7 @@ topics were kept separate when they required different answers.
 
 ProteinTraitsMech was unavailable. AIMech had partial coverage. PathwayMech
 and CMMMech were unsupported. The results describe this harvest only.
-The [review list](https://github.com/CultureBotAI/GapMech/blob/main/curation/research-priorities-2027-01-01.tsv)
+The [review list](research-priorities-2027-01-01.tsv)
 identifies all sixteen selections. The next eight include plant recovery
 after drought, actin reuse and the long-term fitness interpretation of
 bet hedging. Each needs a narrower comparison or an evidence check.

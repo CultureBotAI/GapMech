@@ -24,7 +24,7 @@ ROOTS = {
     "NaturalProductMech": ("data/natural_products",),
     "TraitMech": ("data/traits",),
 }
-DECISIONS = Path("curation/research-priorities-2027-01-01.tsv")
+DECISIONS = Path("docs/research-priorities-2027-01-01.tsv")
 REVIEWED = {
     "CellStructureMech": "7e278cdc19d4a31c731dcc4d8e042231f2930e3b",
     "CommunityMech": "3c5def5c6714c19b3996a9dcbf2078b8fca8c7b7",

@@ -13,6 +13,8 @@ PAGE = Path("docs/research-priorities.md")
 
 
 def test_editorial_selection():
+    local_register = review.DECISIONS.relative_to(PAGE.parent)
+    assert f"[review list]({local_register})" in PAGE.read_text()
     with review.DECISIONS.open(encoding="utf-8") as stream:
         picks = list(csv.DictReader(stream, delimiter="\t"))
     assert [p["priority"] for p in picks] == [str(i) for i in range(1, 9)] + ["next"] * 8
