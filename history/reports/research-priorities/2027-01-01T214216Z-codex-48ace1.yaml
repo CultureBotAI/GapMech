@@ -1,0 +1,21 @@
+history_version: 1
+target:
+  kind: report
+  slug: research-priorities
+  path: docs/research-priorities.md
+session:
+  id: 2027-01-01T214216Z-codex-48ace1
+  timestamp: '2027-01-01T21:42:16Z'
+  actors:
+  - type: ai_agent
+    name: codex
+    agent_tool: codex
+events:
+- type: CREATE
+  outcome: changed
+  summary: Prioritize eight research questions after screening the January 1 harvest.
+  details: Matched 1,055 leads from 995 source records at their pinned revisions and compared the discussion
+    fields with the current branch of each contributing Mech. Reviewed evidence for eight ranked questions,
+    selected eight for further reading and kept the complete work queue private. Filed CommunityMech issue
+    3026 for the field comparator discrepancy. The fleet run was partial. No curated record or approval
+    status changed.
