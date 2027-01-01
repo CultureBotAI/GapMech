@@ -51,6 +51,15 @@ Keep private output in a restricted, ignored directory.
 
 ## Interpret and prioritize
 
+Use [the research question test](../../../docs/CURATION.md). Separate the
+native total, owner issues, automated candidates, remaining leads and curated
+records. Before highlighting a lead, read its pinned text, check the latest
+evidence and name the uncertainty, why it matters, what could change the answer
+and the priority rationale. Include important hard questions. If a task can be
+settled by a lookup or representation change, flag it for the owning repository
+and omit it from scientific rankings. Preserve any separate research question.
+Do not open issues or edit records during a read-only summary.
+
 1. Lead with the input dates, coverage limitations and material changes.
    Removal from an index does not establish resolution. The two windows
    compare observed runs. A policy change can invalidate the comparison.
@@ -63,8 +72,7 @@ Keep private output in a restricted, ignored directory.
    lead, read both pinned discussions. Identify one criterion that would
    resolve both before proposing a shared question. Reserve human acceptance
    and record status changes for the owner.
-4. Prioritize refuting evidence, missing references and the largest groups
-   of persistent gaps. Use priority ranks to look up works in the private
+4. Keep paper acquisition priorities separate. Use priority ranks to look up works in the private
    index's priority.jsonl. Report incremental reach after deduplication.
    Recheck access, holds and prior attempts before recommending acquisition.
 

@@ -21,8 +21,12 @@ reason. Fixes belong to `curate-record`, in a separate step, when asked.
 1. **Machine checks.** `just validate data/knowledge_gaps/<stem>.yaml`. Every
    error is a finding. A clean run proves the citations exist, the quotes are
    exact and the terms are real. It proves nothing else.
-2. **Scope.** Is this one knowledge gap by the rules in `docs/DOMAIN.md`?
-   Is it a duplicate of another record?
+2. **Scope.** Apply [the research question test](../../../docs/CURATION.md).
+   Would a schema change, lookup or source transcription settle it? Flag such
+   tasks for the owning Mech. Check for duplicates by answer and scope. For
+   mixed entries identify the independent scientific uncertainty. Assess
+   clarity, consequence, evidence and tractability with a reasoned priority.
+   Report omissions without requiring every strength or opening issues in a read-only review.
 3. **Quote fit.** For each evidence item, read the snippet against the claim
    it is attached to. A real quote under the wrong claim passes validation and
    is still wrong. This is the check machines cannot do.

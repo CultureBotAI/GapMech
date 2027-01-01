@@ -1,11 +1,14 @@
 """The GapMech homepage uses a checked, self-contained discussion snapshot."""
 
 import json
+import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
 
 from gapmech import explorer
+from gapmech.gap_policy import load_routes
 
 
 def test_build(tmp_path):
@@ -32,6 +35,20 @@ def test_build(tmp_path):
     assert len(index["items"]) == len(embedding["points"]) == manifest["counts"]["items"] > 0
     assert {row["id"] for row in embedding["points"]} == {row["id"] for row in index["items"]}
     assert embedding["terms_sha256"] == manifest["terms"]["sha256"]
+    routes = load_routes()
+    for name, digest in explorer.shards(manifest).items():
+        explorer.verify((assets / name).read_bytes(), digest, name)
+    routed = {r["id"]: r for r in index["items"] if r["id"] in routes}
+    assert len(routed) == len(routes) == 167
+    assert all(r["kind"] == "CURATION_TODO" and r["issue_url"] == routes[uid]["issue"]
+               for uid, r in routed.items())
+    assert {r["discussion_id"] for r in routed.values() if r["issue_url"].endswith("/3175")} == {
+        "guided_by_mreb", "guides_the_elongasome", "flagellum_homology"
+    }
+    if shutil.which("node"):
+        subprocess.run(["node", "--check", assets / "browser.js"], check=True)
+        subprocess.run(["node", Path(__file__).with_name("gap_scope.cjs"), assets], check=True)
+    assert (assets / "browser.js").read_text().count("link('Owner issue', item.issue_url)") == 2
     assert len(terms["terms"]) > 0 and terms["summary"]["accepted_occurrences"] > 0
     assert (assets / "search-worker.js").read_bytes() == (
         explorer.SOURCE / "assets/gaps/search-worker.js"
@@ -39,6 +56,8 @@ def test_build(tmp_path):
 
 
 def test_fail_closed_on_bad_path_or_checksum():
+    with pytest.raises(ValueError, match="controls"):
+        explorer.project_runtime("browser.js", b"changed controls")
     manifest = json.loads((explorer.SOURCE / "assets/gaps/manifest.json").read_bytes())
     manifest["embedding"]["url"] = str(Path("..") / "untrusted.json")
     with pytest.raises(ValueError, match="Invalid or duplicate"):

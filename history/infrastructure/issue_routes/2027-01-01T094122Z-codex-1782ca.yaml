@@ -1,0 +1,20 @@
+history_version: 1
+target:
+  kind: infrastructure
+  slug: issue_routes
+  path: curation/issue_routes.tsv
+session:
+  id: 2027-01-01T094122Z-codex-1782ca
+  timestamp: '2027-01-01T09:41:22Z'
+  actors:
+  - type: ai_agent
+    name: codex
+    agent_tool: codex
+events:
+- type: EDIT
+  outcome: changed
+  summary: Route maintenance to the owning Mechs and assess research questions separately.
+  details: Checked the pinned explorer, native discussions and owner issues. Recorded 167 exact dispositions,
+    retired three local maintenance proposals, and separated automated candidates in reporting. Updated
+    curation and priority guidance. Raw history and source pins remain intact. Scientific review of the
+    remaining leads is ongoing.

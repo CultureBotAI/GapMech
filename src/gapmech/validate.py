@@ -51,6 +51,31 @@ def schema_errors(data: object, target_class: str = RECORD_CLASS, schema: Path =
     return [r.message for r in report.results if r.severity in (Severity.ERROR, Severity.FATAL)]
 
 
+_MAINTENANCE = re.compile(
+    r"\b(?:schema (?:has no|lacks|does not (?:have|support)|cannot (?:express|represent))|"
+    r"(?:add|create|encode|model|represent|map)\b.{0,80}\b(?:schema|ontology|graph field)|"
+    r"(?:what|which) (?:is the )?(?:curie|accession number|ontology (?:parent|term)|"
+    r"schema (?:slot|field|relation)|identifier|synonym spelling)\b|"
+    r"(?:fetch|download|retrieve) (?:the )?(?:pdf|full text|supplement)\b)",
+    re.I,
+)
+
+
+def research_errors(data: dict) -> list[str]:
+    """Catch obvious task-only proposals. Curators assess evidence, importance and feasibility."""
+    if data.get("status") not in ("PROPOSED", "REVIEWED"):
+        return []
+    sentences = [s for field in ("name", "description") if isinstance(data.get(field), str)
+                 for s in re.split(r"(?<=[.!?])\s+", " ".join(data[field].split()))]
+    questions = [s for s in sentences if s.endswith("?") and re.search(r"\w", s)]
+    if not questions:
+        return ["State the research question explicitly in the name or description, ending with '?'. "
+                "Track maintenance in an issue in the owning Mech."]
+    if all(_MAINTENANCE.search(q) for q in questions):
+        return ["Route the technical task to an owner issue. State any independent research question."]
+    return []
+
+
 def rule_errors(data: dict, path: Path | None = None) -> list[str]:
     """Rules the schema cannot express. Add domain rules here."""
     errors: list[str] = []
@@ -88,6 +113,7 @@ def rule_errors(data: dict, path: Path | None = None) -> list[str]:
                 errors.append(f"edge {node.get('name')!r} -> {target!r}: no node has that name")
 
     errors.extend(shapes.errors(data))  # points, boxes, lines and areas, found from the schema
+    errors.extend(research_errors(data))
 
     if data.get("status") == "REVIEWED":
         events = data.get("curation_history") or []

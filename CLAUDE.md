@@ -55,10 +55,14 @@ Quote counts from `just report` or a live command, never from prose.
 
 ## Rules that matter most
 
+- **Screen before drafting.** Apply the research question test and priority
+  guidance in `docs/CURATION.md`. Route technical work to an owner issue.
+  Preserve the empirical part of a mixed question.
+
 - **Never guess a CURIE.** Look it up with `just search-term` and
   `just term-info`. An unverified ontology term, PMID or accession is worse
-  than none. Leave `term` unset, keep `preferred_term`, and open a
-  `CURATION_TODO` discussion.
+  than none. Leave `term` unset, keep `preferred_term`, and track the lookup
+  in the owning repository.
 - **A label is the ontology's label.** `term.label` must match the ontology
   exactly. Put nuance in `preferred_term`, never in `label`.
 - **A snippet is a verbatim quote.** Fetch the source with

@@ -92,6 +92,6 @@ just validate-terms-offline data/knowledge_gaps/<stem>.yaml   # cache only
 
 ## Missing terms
 
-A missing term is a finding. Keep `preferred_term`, leave `term` out, and
-open a `CURATION_TODO` discussion naming the ontology and the concept. If it
-matters, draft a new-term request for the ontology's tracker and link it.
+Keep `preferred_term`, leave `term` out, and track the mapping in the owning
+Mech’s issue tracker. Name the ontology and concept. A missing ontology term
+alone cannot qualify as a research question.

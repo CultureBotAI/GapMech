@@ -81,8 +81,7 @@ snippet to appear in it verbatim.
 - **Unknown prefix.** The reference type is not supported by the validator.
   Use a PMID or DOI for the same work.
 
-## When no source exists
+## When a source cannot be verified
 
-Do not reach. Write the claim as a `KNOWLEDGE_GAP` discussion with
-`rationale` saying what evidence would settle it. Sketch a
-`proposed_experiments` entry if one is obvious.
+Withhold the claim and track retrieval or verification in the owning Mech.
+Apply [the research question test](../../../docs/CURATION.md) separately.

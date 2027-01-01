@@ -1,19 +1,21 @@
 # Claims and gaps
 
-On 2026-12-28, **1,230 discussions** were open or under discussion across **1,132 source records**. They included 1,222 knowledge gaps and 8 open questions. Of these, 8 were flagged as candidates. The wider harvest covered 4,091 discussions of all kinds.
+The 2026-12-28 snapshot contains **1,055 research leads across 995 source records** after the 2027-01-01 review. Of 1,230 open discussions originally labelled as gaps or questions, 167 concern [maintenance tracked by the owning Mechs](https://github.com/CultureBotAI/GapMech/blob/main/curation/issue_routes.tsv) and eight are automated candidates. The wider harvest covered 4,091 discussions of all kinds.
+
+Each lead still needs [scientific review](CURATION.md). A single question may occur in several records. The counts measure neither importance nor the number of distinct unanswered questions.
 
 The citation index dated 2026-12-22 identifies **565 distinct source claims**. Of the 48 verified PDFs, 23 have explicit links to 433 claims. Another 132 claims appear only in the citation queue. Scientific support needs a separate review.
 
 ## Where the questions are
 
-| Mech | Active discussions | Harvest coverage | Indexed claims |
+| Mech | Research leads | Harvest coverage | Indexed claims |
 |---|---:|---|---:|
-| CommunityMech | 595 | complete | 81 |
-| TraitMech | 577 | complete | — |
-| CellStructureMech | 24 | complete | — |
-| ProteinTraitsMech | 16 | complete | — |
+| CommunityMech | 519 | complete | 81 |
+| TraitMech | 507 | complete | — |
+| CellStructureMech | 19 | complete | — |
+| ProteinTraitsMech | 0 | complete | — |
 | NaturalProductMech | 10 | complete | — |
-| MediaIngredientMech | 8 | complete | — |
+| MediaIngredientMech | 0 | complete | — |
 | AIMech | 0 | partial | 85 |
 | AntibioticMech | 0 | complete | — |
 | AssayMech | 0 | complete | — |
@@ -29,8 +31,7 @@ A dash means the index has no coverage for that cell. The columns describe separ
 
 ## Changes in open discussions
 
-- Over the last day, 1,230 discussions stayed active at every observed checkpoint. No new openings or resolutions were observed between the endpoints.
-- Over the last week, 1,230 discussions stayed active at every observed checkpoint. No new openings or resolutions were observed between the endpoints.
+Applying the same review decisions to every checkpoint through December 28 leaves 1,055 leads active throughout the preceding day and week. Reclassifying maintenance did not resolve any scientific questions.
 
 ## Evidence and review priorities
 
@@ -48,7 +49,7 @@ One claim received a refuting citation. No claim in this sample received both su
 
 ## TraitMech by topic
 
-A separate count of 1,162 native records found 5,221 graph edge assertions. Every assertion has an evidence reference. 377 records contain both an assertion and an active gap or question. These revision-specific counts stay separate from the citation index.
+A separate count of 1,162 native records found 5,221 graph edge assertions. Every assertion has an evidence reference. 377 records contain both an assertion and a research lead. These revision-specific counts stay separate from the citation index.
 
 Graphs marked mechanistic account for 1,628 assertions, nonmechanistic graphs for 3,587 and graphs awaiting scope review for 6. Evidence direction was unspecified for 6,717 entries.
 
@@ -65,7 +66,7 @@ Graphs marked mechanistic account for 1,628 assertions, nonmechanistic graphs fo
 
 ## Cross-Mech review
 
-A text comparison flagged 0 pairs of open discussions and 10 pairs linking open discussions to resolved ones. Similar wording can suggest a connection. A curator must check whether the same answer would resolve both questions.
+Check the exact question and scope in both sources. A shared topic or a resolved identifier in another Mech cannot establish that two Mechs independently ask the same open question.
 
 ## Reading this snapshot
 

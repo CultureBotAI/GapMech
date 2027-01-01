@@ -1,8 +1,6 @@
 # The GapMech domain model
 
-This file is the design record for what GapMech knows. mechmaker
-wrote the skeleton. mechmaker's `design-mech-schema` skill fills it in, and every
-later schema change updates it. Sections marked TODO are not done.
+This file records what GapMech knows. Update it with each schema change.
 Where GapMech adapts mechmaker's
 [design decisions](https://monarch-initiative.github.io/mechmaker/design/), this file says how, and why.
 
@@ -19,11 +17,10 @@ has its first records.
 
 ## What a record is
 
-One record is one knowledge gap.
-
-TODO: Define a knowledge gap in two or three sentences. Say what counts
-as one and what does not. Name the nearest things that are *not* records
-here, and where they go instead (a field on a record, another Mech, nowhere).
+One record asks one unresolved research question. It identifies the scope,
+what the evidence supports and what remains uncertain. Send representation,
+source access and data maintenance tasks to the owning Mech’s issue tracker.
+Apply the [curation and priority guide](CURATION.md) before drafting.
 
 ## Identity
 
@@ -36,36 +33,41 @@ An id never changes when a record is renamed, and no two records share one.
 The filename stem is derived from `name`: lowercase, runs of non-alphanumerics
 become one underscore.
 
-TODO: State the granularity rule. When are two candidates one record, and
-when are they two? When is a subtype its own record?
+Two leads describe the same question when the same answer would resolve
+both under the same conditions. Split independent unknowns. Retain distinct
+source links and any narrower scope that changes the answer.
 
 ## Sections
 
-TODO: For each section of a record, give its purpose, its ontology, and one
-worked example. Start from the scaffold below and cut what the domain does
-not need.
+Use the name and description to ask the question, explain the evidence
+boundary and describe what could answer it. Add context only where relevant.
 
 | Section | Ontology | Purpose |
 |---|---|---|
-| `biological_processes` | GO under `GO:0008150`, checked with `ols:go` | TODO |
-| `chemical_entities` | CHEBI under `CHEBI:24431`, checked with `ols:chebi` | TODO |
-| `organisms` | NCBITaxon under `NCBITaxon:1`, checked with `ols:ncbitaxon` | TODO |
-| `mechanisms` | GO processes on nodes | Causal graph: how the knowledge gap works |
-| `evidence` | PMID, DOI | Record-level citations |
-| `discussions` | none | Open questions and knowledge gaps (mech_shared) |
-| `datasets` | accessions | Public datasets (mech_shared) |
+| `biological_processes` | GO under `GO:0008150` | Processes whose scope matters to the answer |
+| `chemical_entities` | CHEBI under `CHEBI:24431` | Entities compared in the question |
+| `organisms` | NCBITaxon under `NCBITaxon:1` | Taxa to which the evidence applies |
+| `mechanisms` | GO processes on nodes | Supported steps and their evidence boundaries |
+| `evidence` | PMID, DOI | Findings that support or challenge the premise |
+| `discussions` | shared discussion terms | Scientific reasoning about the question |
+| `datasets` | accessions | Relevant data and their scope |
 
 ## Sources
 
-TODO: What feeds curation: literature queries, databases, existing
-knowledge bases, ontologies. Each source goes in
-`curation/source_queue.tsv` with its license.
+Native discussions suggest leads. Cite the source revision, record and
+discussion, then check the literature for answers and contrary findings.
+Track source coverage and licences in `curation/source_queue.tsv`.
 
 ## Out of scope
 
-TODO: What this Mech will not record, and why.
+An absent field, missing evidence link, unavailable paper or ambiguous
+identifier describes a local limitation. Track that work in its repository.
+If completion leaves a scientific decision open, describe that uncertainty
+separately and state the evidence needed to settle it.
 
 ## Related Mechs
 
-TODO: Mechs whose records this one links to or overlaps with. See
-https://monarch-initiative.github.io/mechregistry/.
+The [Mech registry](https://monarch-initiative.github.io/mechregistry/) lists
+potential contributors. A subunit mapping in TraitMech and an assembly
+identifier in CellStructureMech are separate curation tasks. Neither
+establishes a shared research question.

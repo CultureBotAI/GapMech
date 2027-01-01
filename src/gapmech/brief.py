@@ -41,11 +41,11 @@ def render(report, public=False):
                 and g["last_attempt"][0] == g["run"], "Withhold partial or canary public summaries")
     lines = [
         "# Claims and gaps", "",
-        f"On {local_date(g['checked'])}, **{g['active']:,} discussions** were open or under discussion "
-        f"across **{g['records']:,} source records**. They included "
-        f"{g['by_kind'].get('KNOWLEDGE_GAP', 0):,} knowledge gaps and "
-        f"{g['by_kind'].get('OPEN_QUESTION', 0):,} open questions. "
-        f"Of these, {g['by_lane'].get('candidate', 0)} were flagged as candidates. "
+        f"On {local_date(g['checked'])}, **{g['active']:,} research leads** across "
+        f"**{g['records']:,} source records** remained for scientific review. "
+        f"From {g['native_count']:,} open discussions labelled as gaps or questions, "
+        f"we set aside {g['maintenance']:,} maintenance tasks tracked in owner issues "
+        f"and {g['candidates']:,} automated candidates. "
         f"The wider harvest covered {g['discussion_count']:,} discussions of all kinds.", "",
         f"The citation index dated {c['as_of']} identifies **{c['linked']:,} distinct source claims**. "
         f"Of the {c['works']:,} verified PDFs, {c['linked_works']:,} have explicit links to "
@@ -53,7 +53,7 @@ def render(report, public=False):
         f"Another {c['queued_only']:,} claims appear only in the citation queue. "
         "Scientific support needs a separate review.", "",
         "## Where the questions are", "",
-        "| Mech | Active discussions | Harvest coverage | Indexed claims |",
+        "| Mech | Research leads | Harvest coverage | Indexed claims |",
         "|---|---:|---|---:|",
     ]
     for name in sorted(g["coverage"].keys() | c["by_source"].keys(),
@@ -98,7 +98,7 @@ def render(report, public=False):
                   f"A separate count of {t['records']:,} native records found "
                   f"{sum(t['topics'].values()):,} graph edge assertions. "
                   f"{missing} "
-                  f"{t['co_located']:,} records contain both an assertion and an active gap or question. "
+                  f"{t['co_located']:,} records contain both an assertion and a research lead. "
                   "These revision-specific counts stay separate from the citation index.", "",
                   f"Graphs marked mechanistic account for {t['scope']['MECHANISTIC']:,} assertions, "
                   f"nonmechanistic graphs for {t['scope']['NONMECHANISTIC']:,} and graphs awaiting "
@@ -113,8 +113,8 @@ def render(report, public=False):
             lines += ["**One-record TraitMech canary.**", ""]
         top = sorted(g["by_source"].items(), key=lambda x: (-x[1], x[0]))
         lines += ["## Private follow-up", "",
-                  "Largest active discussion groups by volume", "",
-                  *(f"- {name} has {number:,} active discussions." for name, number in top[:3] if number),
+                  "Research leads by volume. Assess priority from evidence and consequences.", "",
+                  *(f"- {name} has {number:,} research leads." for name, number in top[:3] if number),
                   "",
                   "Start with claims that have refuting evidence. "
                   f"The saved ranking has {len(c['priorities'])} paper candidates with up to "
