@@ -9,6 +9,8 @@ from contextlib import closing
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
+from .gap_policy import disposition
+
 PACIFIC = ZoneInfo("America/Los_Angeles")
 HEX = re.compile("[a-f0-9]{64}")
 MECH = re.compile("[A-Za-z0-9]+Mech")
@@ -24,9 +26,13 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def active(row):
+def native_open(row):
     return bool(row and row["kind"] in {"KNOWLEDGE_GAP", "OPEN_QUESTION"}
                 and row["status"] in {"OPEN", "UNDER_DISCUSSION"})
+
+
+def active(row):
+    return native_open(row) and disposition(row) == "lead"
 
 
 def local_date(timestamp):
@@ -125,25 +131,31 @@ def read_harvest(path, screen=None):
                 rows[key] = item
         require(len(rows) == run["verified_items"], "Fleet count mismatch")
         windows = {label: movements(db, runs, rows, days) for label, days in (("day", 1), ("week", 7))}
-    opened = [r for r in rows.values() if active(r)]
+    native = [r for r in rows.values() if native_open(r)]
+    buckets = Counter(map(disposition, native))
+    opened = [r for r in native if active(r)]
     leads = None
     if screen:
         check = json.loads(screen.read_bytes())
         require(sha(screen.read_bytes())[:12] == screen.stem.split("-")[-1], "Screen digest mismatch")
         if (check["policy"] == run["policy"] and check["run"]["sources"] == run["sources"]
-                and check["queries"] == len(opened)):
+                and check["queries"] == len(native)):
             pairs = check["pairs"]
             for pair in pairs:
                 a, b = pair["left"], pair["right"]
-                require(a["mech"] != b["mech"] and active(a)
+                require(a["mech"] != b["mech"] and native_open(a)
                         and all(rows.get(r["discussion_key"]) == r for r in (a, b))
                         and ((pair["relationship"] == "open-resolved" and b["status"] == "RESOLVED")
-                             or (pair["relationship"] == "open-open" and active(b))), "Invalid lead")
-            leads = {"run": check["run"]["run_id"], "pairs": pairs}
+                             or (pair["relationship"] == "open-open" and native_open(b))), "Invalid lead")
+            leads = {"run": check["run"]["run_id"], "pairs": [
+                pair for pair in pairs if all(disposition(pair[k]) == "lead" for k in ("left", "right"))
+            ]}
     return {
         "checked": run["checked_at"], "run": run["id"], "policy": run["policy"], "last_attempt": latest,
         "outcome": run["outcome"], "coverage": coverage(run), "pins": pins, "discussion_count": len(rows),
         "retained_excluded": run["retained_items"], "active": len(opened), "by_source": counts,
+        "native_count": len(native), "maintenance": buckets["maintenance"],
+        "candidates": buckets["candidate"],
         "by_kind": Counter(r["kind"] for r in opened), "by_lane": Counter(r["lane"] for r in opened),
         "records": len({r["record_key"] for r in opened}), "changes": windows, "leads": leads,
     }, opened

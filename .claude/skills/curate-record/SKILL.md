@@ -10,8 +10,12 @@ description: >-
 
 # Curate one knowledge gap record
 
-A record is one knowledge gap. Read `docs/DOMAIN.md` first if you have
-not this session. It says what counts as a record and what does not.
+Read `docs/DOMAIN.md` and apply [the research question test](../../../docs/CURATION.md)
+before scaffolding. Say what uncertainty would survive perfect documentation.
+For maintenance, find or file the owner issue when authorized, verify it and
+stop before creating a record. For mixed cases, split off the task. Describe
+the remaining question, evidence boundary, significance and an informative
+observation where possible. Give a reason for priority and any trade-off.
 
 ## 1. Find or scaffold the record
 
@@ -46,8 +50,8 @@ just fetch-reference PMID:<n>
 ```
 
 Read what came back. If only the abstract is cached, you may quote only the
-abstract. A claim you cannot tie to fetched text is not written. It becomes a
-`KNOWLEDGE_GAP` discussion.
+abstract. Withhold unsupported claims. Track retrieval separately and check
+the evidence before concluding that a scientific question remains.
 
 ## 3. Write
 

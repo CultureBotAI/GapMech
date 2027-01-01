@@ -13,6 +13,7 @@ from zipfile import ZipFile
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from . import site
+from .gap_policy import load_routes, prompt_digest
 from .paths import PACKAGE_DIR, REPO_ROOT
 
 SOURCE = REPO_ROOT / "vendor" / "xmech"
@@ -60,6 +61,55 @@ def browser_html(files: dict[str, bytes]) -> str:
     return body
 
 
+def publish_shard(assets, entry, data, routes, seen=None):
+    """Preserve source IDs and evidence, moving reviewed tasks to All discussions."""
+    doc = json.loads(data)
+    rows = doc["items"] if seen is not None else doc["proposed_experiments"]["items"]
+    changed = False
+    for row in rows.values() if isinstance(rows, dict) else rows:
+        uid = row["id"]
+        route = routes.get(uid)
+        if not route:
+            continue
+        if (row["kind"] not in {"OPEN_QUESTION", "KNOWLEDGE_GAP"} or row["status"] != "OPEN"
+                or any(row[k] != route[k] for k in ("mech", "record_id"))
+                or prompt_digest(row["prompt"]) != route["prompt_sha256"]
+                or seen is not None and (uid in seen or row["discussion_id"] != route["discussion_id"])):
+            raise ValueError(f"Review stale or duplicate issue route for {uid}")
+        row["kind"] = "CURATION_TODO"
+        row["issue_url"] = route["issue"]
+        if seen is not None:
+            seen.add(uid)
+        changed = True
+    if changed:
+        data = json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode()
+        digest = hashlib.sha256(data).hexdigest()
+        entry["url"] = entry["url"].replace("." + entry["sha256"][:16] + ".", "." + digest[:16] + ".")
+        entry["sha256"] = digest
+    (assets / entry["url"]).write_bytes(data)
+
+
+def project_runtime(name, data):
+    """Adapt the verified pinned UI. Require review when the upstream controls change."""
+    if name not in {"search-core.js", "browser.js"}:
+        return data
+    replacements = [(b"'KNOWLEDGE_GAP', 'HUMAN_MODEL_MISMATCH'",
+                     b"'KNOWLEDGE_GAP', 'OPEN_QUESTION'", 1 if name == "search-core.js" else 2)]
+    if name == "browser.js":
+        replacements.append((b"KNOWLEDGE_GAP and HUMAN_MODEL_MISMATCH",
+                             b"KNOWLEDGE_GAP and OPEN_QUESTION", 1))
+        for marker, target in ((b"if (item.posed_date) meta.append", b"meta"),
+                               (b"if (source.record_url) sourceLinks.append", b"sourceLinks")):
+            link = (b"if (item.issue_url) " + target + b".append(document.createTextNode(' | '), "
+                    b"link('Owner issue', item.issue_url));\n    ")
+            replacements.append((marker, link + marker, 1))
+    for old, new, count in replacements:
+        if data.count(old) != count:
+            raise ValueError(f"Review research question controls in {name}")
+        data = data.replace(old, new)
+    return data
+
+
 def build(docs: Path, records: int, source: Path = SOURCE) -> None:
     """Build under the project prefix, without GitHub or an embedding service."""
     pin = json.loads((source / "pin.json").read_bytes())
@@ -70,13 +120,23 @@ def build(docs: Path, records: int, source: Path = SOURCE) -> None:
     if assets.exists():
         shutil.rmtree(assets)
     (assets / "data").mkdir(parents=True)
+    routes = load_routes()
+    indexed, detailed = set(), set()
     with ZipFile(source / "data.zip") as bundle:
         if sorted(bundle.namelist()) != sorted(expected):
             raise ValueError("Explorer archive does not match the manifest")
-        for name, digest in expected.items():
-            (assets / name).write_bytes(verify(bundle.read(name), digest, name))
-    for name in (*RUNTIME, "manifest.json"):
-        (assets / name).write_bytes(files["assets/gaps/" + name])
+        for key in ("terms", "embedding"):
+            name = manifest[key]["url"]
+            (assets / name).write_bytes(verify(bundle.read(name), expected[name], name))
+        for entry, seen in [(manifest["index"], indexed), (manifest["analytics"], None),
+                            *((entry, detailed) for entry in manifest["details"].values())]:
+            name = entry["url"]
+            publish_shard(assets, entry, verify(bundle.read(name), expected[name], name), routes, seen)
+    if indexed != routes.keys() or detailed != indexed:
+        raise ValueError("Reconcile issue routes against the pinned search and detail shards")
+    (assets / "manifest.json").write_text(json.dumps(manifest, sort_keys=True), encoding="utf-8")
+    for name in RUNTIME:
+        (assets / name).write_bytes(project_runtime(name, files["assets/gaps/" + name]))
 
     env = Environment(loader=FileSystemLoader(PACKAGE_DIR / "templates"),
                       autoescape=True, undefined=StrictUndefined)
@@ -86,6 +146,6 @@ def build(docs: Path, records: int, source: Path = SOURCE) -> None:
         browser=browser_html(files), revision=pin["revision"], records=records,
         date=" – ".join(day.isoformat() for day in sorted({dates[0], dates[-1]})),
         items=f'{manifest["counts"]["items"]:,}', sources=len(manifest["sources"]),
-        theme=settings["theme"], **site.colors(settings),
+        routed=len(routes), theme=settings["theme"], **site.colors(settings),
     )
     (docs / "index.html").write_text(html, encoding="utf-8")

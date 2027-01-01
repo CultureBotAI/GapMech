@@ -1,5 +1,10 @@
 # GapMech guide { #gapmech }
 
+Use the [research question guide](CURATION.md) to judge whether a lead is
+scientifically open, why it matters and what evidence could settle it.
+The explorer keeps maintenance under **All discussions** with links to
+owner issues. The default view excludes those tasks and automated candidates.
+
 GapMech provides the schema and tools for curating knowledge gaps across the
 X-Mech suite. The [gap explorer](index.html) searches discussions in a dated
 snapshot of individual Mechs. Open the [text embedding map](index.html#gap-map-title)

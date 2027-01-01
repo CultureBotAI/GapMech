@@ -2,6 +2,11 @@
 
 GapMech: knowledge gaps across the X-Mech suite.
 
+Start with the [research question guide](docs/CURATION.md). The default
+explorer view shows leads for scientific review. Follow the
+[maintenance register](curation/issue_routes.tsv) for schema, identifier and
+source tasks in the owning Mechs.
+
 The [GapMech explorer](https://culturebotai.github.io/GapMech/) searches a dated
 snapshot of discussions from across the Mechs. Explore the
 [text embedding map](https://culturebotai.github.io/GapMech/#gap-map-title),

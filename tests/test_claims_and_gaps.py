@@ -113,6 +113,18 @@ def test_partial_run(tmp_path):
         render({"gaps": gaps, "claims": {}}, public=True)
 
 
+def test_maintenance_does_not_count_as_movement(tmp_path, monkeypatch):
+    from gapmech import gap_policy
+
+    monkeypatch.setattr(gap_policy, "routed_keys", lambda: {("TestMech", k * 64) for k in "13"})
+    report, opened = read_harvest(database(tmp_path))
+    assert opened == []
+    assert report["native_count"] == report["maintenance"] == 1
+    assert report["active"] == report["by_source"]["TestMech"] == 0
+    assert report["changes"]["day"] == dict(baseline=1, new=0, opened_or_reclassified=0,
+                                            resolved=0, removed=1, other_exits=0, persistent=0)
+
+
 def test_public_projection(tmp_path):
     gaps, _ = read_harvest(database(tmp_path))
     claims = claim_summary(*indexes(tmp_path))
