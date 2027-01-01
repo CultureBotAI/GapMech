@@ -23,6 +23,10 @@ snippet to appear in it verbatim.
    just fetch-reference PMID:<n>
    ```
 
+   Check the content type. For `content_type: excerpt`, follow the
+   [excerpt check](../../../docs/CURATION.md#checking-a-cached-excerpt).
+   A repeat fetch can return the same fragment. Keep fresh lookups private
+   and check the wider source before using it for a new claim.
 3. Copy the snippet from the fetched text. `...` joins two exact spans.
    `[...]` marks an editorial note. Nothing else may differ.
 4. Add it with `just add-evidence`. `--at` names where it goes: `record` for

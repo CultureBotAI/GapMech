@@ -39,7 +39,8 @@ prioritizes. This example illustrates wording and makes no empirical claim.
    and indirect evidence, following [Robinson and colleagues](https://pubmed.ncbi.nlm.nih.gov/21937195/).
    A failed search or paywall only establishes a limit of this review.
 2. **Specify the unknown.** Name the subject, context, alternatives or comparator
-   and observable outcome where useful. Describe one observation, reanalysis or
+   and observable outcome where useful. Ask how outcomes differ without
+   assuming a benefit or ruling out a null result. Describe one observation, reanalysis or
    result that would change the answer. Say what would still be uncertain.
    If the evidence is too thin to distinguish research from missing paperwork,
    park the lead for review.
@@ -94,7 +95,9 @@ Only a human can approve it.
 2. Scaffold or open the record. `just new-record [--id ...] --name ... --apply`.
    Each slot the schema requires is a required flag (`just new-record --help`).
 3. Research. Fetch every source you cite: `just fetch-reference PMID:NNN`.
-   Read what came back.
+   Read what came back. A cache hit marked `content_type: excerpt` contains
+   only selected passages. Follow [the excerpt check](#checking-a-cached-excerpt)
+   before interpreting a new claim.
 4. Write. Terms through `just search-term` and `just term-info`. Quotes
    copied from the fetched text and added with `just add-evidence`, which
    checks each quote against its source before writing it.
@@ -139,6 +142,31 @@ evidence:
 - A term that is not under the enum root fails validation. That usually
   means the wrong term, not the wrong root.
 - Track missing terms in the owning Mech’s issue tracker.
+
+## Checking a cached excerpt
+
+Use an excerpt to check the cited words. Repeating a cache lookup may
+return those same words. Absence from an excerpt says nothing about the
+rest of the paper. Check the original study, relevant tables, version and
+corrections before changing a conclusion.
+
+Look up the verified identifier in the shared literature catalog and use
+its `get` command if necessary. For a fresh, permitted public lookup in
+the project environment, use a new private cache under the ignored
+`.temp/` directory. Run the following from the repository root with
+the project environment active.
+
+```sh
+mkdir -p .temp &&
+private_cache=$(mktemp -d .temp/source-review.XXXXXXXX) &&
+linkml-reference-validator lookup PMID:42513902 --cache-dir "$private_cache" --no-cache
+```
+
+Check the returned content type and identifier again. Keep the full lookup
+private. Validate any new quotation against that source, then regenerate
+the short public excerpt with provenance. Preserve the prior excerpt
+until the new one passes validation. When only a fragment is available,
+state that limitation and leave unsupported claims out.
 
 ## Status
 

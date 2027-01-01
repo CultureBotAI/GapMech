@@ -20,8 +20,8 @@ a question does not make it a research problem.
 
 A single discussion can contain two kinds of work. For example, checking
 which control a field study used is a [source correction](https://github.com/CultureBotAI/CommunityMech/issues/3026).
-How much yield benefit the microbial component adds beyond the coating
-alone is a [research question](research-priorities.md#1-wheat-yield-and-the-coating).
+Whether wheat yields differ with and without the microbial component of
+the same coating is a [research question](research-priorities.md#1-wheat-yield-and-the-coating).
 Keep them separate. Revisit the question if the correction settles it.
 
 ## What makes a question worth reporting?
@@ -55,7 +55,8 @@ or a requirement to satisfy every consideration.
    limit on the review.
 4. **Describe one uncertainty per record.** Ask a direct question. State
    the strongest supported finding, the remaining alternatives and why the
-   distinction matters. Link evidence to the claim it supports or challenges.
+   distinction matters. Leave room for an effect in either direction or
+   no detectable difference. Link evidence to the claim it supports or challenges.
    Combine questions only if the same answer would settle both in the same
    setting. Retain every independent source.
 5. **Review and revisit.** Ask a human curator to assess the evidence and

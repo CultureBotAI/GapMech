@@ -18,7 +18,7 @@ become a curated GapMech record.
 
 | Rank | Research question | Decision at stake |
 |---:|---|---|
-| 1 | How much wheat yield benefit comes from the microbial component of a seed coating? | What can be attributed to the microbes in field conditions |
+| 1 | How does wheat yield differ with and without the microbial component of the same seed coating? | What can be attributed to the microbes in field conditions |
 | 2 | How much CO₂ from carbonate-amended soil represents biological respiration? | Whether the observed difference supports a carbon turnover claim |
 | 3 | How much methane production in thawing peat comes from methylated substrates? | Which production pathways a methane budget must resolve |
 | 4 | Does seawater composition explain methane changes beyond total salinity? | Whether a coastal forecast can use salinity alone |
@@ -29,8 +29,8 @@ become a curated GapMech record.
 
 ## 1. Wheat yield and the coating
 
-**What would the microbial component add to field yield beyond the same
-coating without it?** The [wheat study, field Methods and Table 1](https://www.mdpi.com/2076-2607/14/7/1396)
+**How does field yield differ between wheat receiving the same seed coating
+with and without the microbial component?** The [wheat study, field Methods and Table 1](https://www.mdpi.com/2076-2607/14/7/1396)
 reports the following site means. NC is the untreated control, CC is the
 coating without the consortium, and BCC is the combined coating. The
 Methods identify NC as the comparator at both sites.
