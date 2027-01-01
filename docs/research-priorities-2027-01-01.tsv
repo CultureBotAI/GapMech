@@ -1,0 +1,17 @@
+priority	mech	record	discussion	decision
+1	CommunityMech	CommunityMech:000409	sasw_causal_scope_batch122	Check whether a microbial contribution to field yield can be isolated from the coating.
+2	CommunityMech	CommunityMech:000407	som_syncom_no_abiotic_carbonate_partition	Bound the carbonate contribution before interpreting total carbon dioxide as respiration.
+3	CommunityMech	CommunityMech:000254	mire_omics_flux_and_route_limits	Estimate the methane production share attributable to methylated substrates in bog and fen.
+4	CommunityMech	CommunityMech:000258	wetland_ion_and_gas_mediation	Distinguish ionic composition from overall salinity in coastal methane responses.
+5	CommunityMech	CommunityMech:000235	drought_iron_cross_assay_mediation	Test whether the reported iron association explains the field pattern beyond drought and host stage.
+6	CellStructureMech	cellstructuremech:glycolytic_body	metabolic_mechanism	Separate the contribution of compartmentalization from the broader hypoxic response.
+7	TraitMech	traitmech:000715	trail-memory-source-and-mechanism-limits	Determine when following an unvisited route helps navigation and when revisiting is necessary.
+8	NaturalProductMech	naturalproductmech:mibig-0dd7b68dcd	curator-compound3-proposed-structure	Check if the proposed structure is uniquely supported before transferring compound identity.
+next	CommunityMech	CommunityMech:000088	lbnl_brachypodium_persistence_and_mediation	Separate observations of persistence from explanations of plant recovery after drought.
+next	CommunityMech	CommunityMech:000245	avena_expression_to_coexistence_and_carbon	Split the coexistence question from persistence of carbon in soil.
+next	CommunityMech	CommunityMech:000255	wetland_causal_graph_scope_batch118	Check which transfers the fitted model can identify before interpreting individual pathways.
+next	CommunityMech	CommunityMech:000262	alaska_iron_carbon_flux	Reconcile oxygen context and carbon measurements before comparing sites.
+next	CellStructureMech	GO:0099079	reserve_function_not_proven	Distinguish loss of a visible actin body from evidence that its material is reused.
+next	CellStructureMech	cellstructuremech:quiescent_telomere_hypercluster	nuclear_position_conflict	Align cell states and position definitions across studies before calling this a disagreement.
+next	TraitMech	traitmech:000708	bet-hedging-evidence-and-mechanism-limits	Identify a specific environment and comparator for the long-term fitness question.
+next	TraitMech	traitmech:000711	unequal-aggregate-inheritance-mechanism-and-source-limits	Separate the partitioning observation from a claim of rejuvenation.

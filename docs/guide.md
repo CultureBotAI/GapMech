@@ -27,6 +27,9 @@ knowledge gap, and every record follows the same rules.
 
 ## Explore
 
+See the [ranked research questions](research-priorities.md) for the evidence
+behind each priority and the findings that could change the answer.
+
 | | |
 |---|---|
 | [Records](records/index.html) | Browse every knowledge gap record |
