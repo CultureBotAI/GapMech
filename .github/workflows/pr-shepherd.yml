@@ -75,7 +75,7 @@ jobs:
       # The action revision and uv runtime belong to claw's fleet pin contract.
       # Update them with just governed-workflow-pins; vendored copies are immutable.
       - name: Install uv
-        uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.13"
           version: "0.12.5"
@@ -112,7 +112,7 @@ jobs:
           echo "Using model: $model"
 
       - name: Assess stuck PRs
-        uses: anthropics/claude-code-action@0a8d3c9443bbff909ab973b6a17a340b913f229f # v1.0.221
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
