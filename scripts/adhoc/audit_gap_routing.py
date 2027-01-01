@@ -20,7 +20,7 @@ from zipfile import ZipFile
 
 import yaml
 
-from gapmech.gap_policy import discussion_key, load_routes, project
+from gapmech.gap_policy import discussion_key, load_routes, project, prompt_digest
 from gapmech.native_summary import native_open, read_harvest
 from gapmech.trait_summary import traits
 
@@ -47,7 +47,7 @@ def compare_prompts(export, public, repos):
                                       env=dict(os.environ, GIT_NO_LAZY_FETCH="1", GIT_ALLOW_PROTOCOL=""))
         record = yaml.load(raw, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
         item, = (d for d in record["discussions"] if d["discussion_id"] == source["discussion_id"])
-        if item["prompt"].split() != source["prompt"].split():
+        if prompt_digest(item["prompt"]) != routes[source["id"]]["prompt_sha256"]:
             changed.append((owner, source["discussion_id"]))
         checked[owner] += 1
     print("Compared prompts", checked, "changed", changed)
@@ -81,8 +81,9 @@ def recount(ledger, export, repo):
             if len(rows.get(source["mech"], [])) != source["items"]:
                 raise ValueError("Different historical population")
         native = [r for items in rows.values() for r in items if native_open(r)]
-        result = project(dict(rows=native, count=len(native)))
+        result = project(dict(rows=native, count=len(native), latest_fleet=historical))
         leads = result.pop("rows")
+        result.pop("latest_fleet")
         print("December 28 projection", result, "records", len({r["record_key"] for r in leads}),
               Counter(r["mech"] for r in leads))
         if repo:

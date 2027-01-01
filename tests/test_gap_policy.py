@@ -13,6 +13,9 @@ def test_technical_examples_and_mixed_mention():
     for description in (
         "The schema has no relation that says so.",
         "How should we represent a guidance relation in the schema?",
+        "Which relation is missing from the schema?",
+        "Which schema field should we add?",
+        "How should we correct the synonym?",
         "What is the ontology parent for phagotrophy?",
         "Which identifier names the complex?",
         "Can we retrieve the supplement?",
@@ -50,3 +53,8 @@ def test_project_exact_discussion_without_mutating_history():
     assert json.dumps(original) == snapshot
     with pytest.raises(ValueError):
         project(dict(original, count=4))
+    with pytest.raises(ValueError, match="raw"):
+        project(result)
+    for bad in (task, dict(other, status="RESOLVED"), dict(other, kind="CURATION_TODO")):
+        with pytest.raises(ValueError, match="discussion"):
+            project(dict(original, rows=[task, bad], count=2))

@@ -53,6 +53,9 @@ def schema_errors(data: object, target_class: str = RECORD_CLASS, schema: Path =
 
 _MAINTENANCE = re.compile(
     r"\b(?:schema (?:has no|lacks|does not (?:have|support)|cannot (?:express|represent))|"
+    r"(?:what|which) (?:schema )?(?:field|slot|predicate|relation(?:ship)?)\b"
+    r".{0,70}\b(?:schema|missing|add|encode|represent|use)\b|"
+    r"(?:fix|correct|change|update) (?:the )?(?:spelling|synonym|ontology parent)\b|"
     r"(?:add|create|encode|model|represent|map)\b.{0,80}\b(?:schema|ontology|graph field)|"
     r"(?:what|which) (?:is the )?(?:curie|accession number|ontology (?:parent|term)|"
     r"schema (?:slot|field|relation)|identifier|synonym spelling)\b|"

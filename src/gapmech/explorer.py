@@ -13,7 +13,7 @@ from zipfile import ZipFile
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from . import site
-from .gap_policy import load_routes
+from .gap_policy import load_routes, prompt_digest
 from .paths import PACKAGE_DIR, REPO_ROOT
 
 SOURCE = REPO_ROOT / "vendor" / "xmech"
@@ -73,6 +73,7 @@ def publish_shard(assets, entry, data, routes, seen=None):
             continue
         if (row["kind"] not in {"OPEN_QUESTION", "KNOWLEDGE_GAP"} or row["status"] != "OPEN"
                 or any(row[k] != route[k] for k in ("mech", "record_id"))
+                or prompt_digest(row["prompt"]) != route["prompt_sha256"]
                 or seen is not None and (uid in seen or row["discussion_id"] != route["discussion_id"])):
             raise ValueError(f"Review stale or duplicate issue route for {uid}")
         row["kind"] = "CURATION_TODO"

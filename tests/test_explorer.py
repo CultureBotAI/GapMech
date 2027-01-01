@@ -40,6 +40,10 @@ def test_build(tmp_path):
         explorer.verify((assets / name).read_bytes(), digest, name)
     routed = {r["id"]: r for r in index["items"] if r["id"] in routes}
     assert len(routed) == len(routes) == 167
+    example = next(iter(routed.values()))
+    rewritten = dict(example, kind="KNOWLEDGE_GAP", prompt="Does the effect persist in a different context?")
+    with pytest.raises(ValueError, match="stale"):
+        explorer.publish_shard(assets, {}, json.dumps({"items": [rewritten]}).encode(), routes, set())
     assert all(r["kind"] == "CURATION_TODO" and r["issue_url"] == routes[uid]["issue"]
                for uid, r in routed.items())
     assert {r["discussion_id"] for r in routed.values() if r["issue_url"].endswith("/3175")} == {

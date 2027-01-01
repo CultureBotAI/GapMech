@@ -1,6 +1,7 @@
 """2027-01-01 GapMech research review. Read the November public snapshot.
 Produce local owner checklists, then --register verified issue URLs as TSV.
 The selectors describe reviewed rows of this pin only. Never run on new inputs.
+Run with PYTHONPATH=src. Each verified URL is read from .temp/<group>.url.
 """
 import argparse
 import csv
@@ -8,6 +9,8 @@ import json
 import re
 from pathlib import Path
 from zipfile import ZipFile
+
+from gapmech.gap_policy import HEADER, prompt_digest
 
 PIN = "33c56cd4ba45f871e80cf3c4e12b19f9ab1cd662cc1d648185e80f2d0a75a864"
 # CommunityMech record suffix, with the start of the discussion ID where needed.
@@ -114,11 +117,11 @@ def main():
                 raise ValueError(url)
         else:
             url = prefix + str(ticket)
-        routes.append((mech, record, name, row["id"], reason, url))
+        routes.append((mech, record, name, row["id"], reason, url, prompt_digest(row["prompt"])))
     if args.register:
         with Path("curation/issue_routes.tsv").open("x", newline="") as output:
             writer = csv.writer(output, delimiter="\t", lineterminator="\n")
-            writer.writerow(("mech", "record_id", "discussion_id", "id", "reason", "issue"))
+            writer.writerow(HEADER)
             writer.writerows(sorted(routes))
     else:
         for group, lines in groups.items():
