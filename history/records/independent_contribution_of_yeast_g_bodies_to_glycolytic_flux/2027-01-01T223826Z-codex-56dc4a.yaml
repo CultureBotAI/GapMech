@@ -1,0 +1,20 @@
+history_version: 1
+target:
+  kind: record
+  slug: independent_contribution_of_yeast_g_bodies_to_glycolytic_flux
+  path: data/knowledge_gaps/independent_contribution_of_yeast_g_bodies_to_glycolytic_flux.yaml
+session:
+  id: 2027-01-01T223826Z-codex-56dc4a
+  timestamp: '2027-01-01T22:38:26Z'
+  actors:
+  - type: ai_agent
+    name: codex
+    model: gpt-6
+    agent_tool: codex
+events:
+- type: CREATE
+  outcome: changed
+  summary: Propose research question 6 from the January priority review.
+  details: Separate observed glucose consumption from an effect on flux attributable to compartmentalization.
+    Checked the pinned native discussion and validated the cited passages against PMID:32298230 and the
+    public excerpt cache.

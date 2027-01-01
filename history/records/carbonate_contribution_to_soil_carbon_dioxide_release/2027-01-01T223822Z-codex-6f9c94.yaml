@@ -1,0 +1,20 @@
+history_version: 1
+target:
+  kind: record
+  slug: carbonate_contribution_to_soil_carbon_dioxide_release
+  path: data/knowledge_gaps/carbonate_contribution_to_soil_carbon_dioxide_release.yaml
+session:
+  id: 2027-01-01T223822Z-codex-6f9c94
+  timestamp: '2027-01-01T22:38:22Z'
+  actors:
+  - type: ai_agent
+    name: codex
+    model: gpt-6
+    agent_tool: codex
+events:
+- type: CREATE
+  outcome: changed
+  summary: Propose research question 2 from the January priority review.
+  details: Keep the abiotic contribution explicit when interpreting a biological difference in respiration.
+    Checked the pinned native discussion and validated the cited passages against PMID:42218210 and the
+    public excerpt cache.

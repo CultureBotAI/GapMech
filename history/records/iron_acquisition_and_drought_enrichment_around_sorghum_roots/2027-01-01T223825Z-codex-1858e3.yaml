@@ -1,0 +1,20 @@
+history_version: 1
+target:
+  kind: record
+  slug: iron_acquisition_and_drought_enrichment_around_sorghum_roots
+  path: data/knowledge_gaps/iron_acquisition_and_drought_enrichment_around_sorghum_roots.yaml
+session:
+  id: 2027-01-01T223825Z-codex-1858e3
+  timestamp: '2027-01-01T22:38:25Z'
+  actors:
+  - type: ai_agent
+    name: codex
+    model: gpt-6
+    agent_tool: codex
+events:
+- type: CREATE
+  outcome: changed
+  summary: Propose research question 5 from the January priority review.
+  details: Keep the field association separate from a causal claim about iron acquisition. Checked the
+    pinned native discussion and validated the cited passages against PMID:34050180 and the public excerpt
+    cache.

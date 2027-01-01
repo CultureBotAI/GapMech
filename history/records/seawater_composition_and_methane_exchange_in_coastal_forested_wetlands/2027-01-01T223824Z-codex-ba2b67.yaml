@@ -1,0 +1,20 @@
+history_version: 1
+target:
+  kind: record
+  slug: seawater_composition_and_methane_exchange_in_coastal_forested_wetlands
+  path: data/knowledge_gaps/seawater_composition_and_methane_exchange_in_coastal_forested_wetlands.yaml
+session:
+  id: 2027-01-01T223824Z-codex-ba2b67
+  timestamp: '2027-01-01T22:38:24Z'
+  actors:
+  - type: ai_agent
+    name: codex
+    model: gpt-6
+    agent_tool: codex
+events:
+- type: CREATE
+  outcome: changed
+  summary: Propose research question 4 from the January priority review.
+  details: Distinguish the observed mixture contrast from a prediction at matched salinity. Checked the
+    pinned native discussion and validated the cited passages against PMID:38628812 and the public excerpt
+    cache.

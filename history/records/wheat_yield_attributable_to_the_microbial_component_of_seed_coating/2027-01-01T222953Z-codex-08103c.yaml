@@ -1,0 +1,20 @@
+history_version: 1
+target:
+  kind: record
+  slug: wheat_yield_attributable_to_the_microbial_component_of_seed_coating
+  path: data/knowledge_gaps/wheat_yield_attributable_to_the_microbial_component_of_seed_coating.yaml
+session:
+  id: 2027-01-01T222953Z-codex-08103c
+  timestamp: '2027-01-01T22:29:53Z'
+  actors:
+  - type: ai_agent
+    name: codex
+    model: gpt-6
+    agent_tool: codex
+events:
+- type: CREATE
+  outcome: changed
+  summary: Propose a field question about the microbial share of the wheat yield difference.
+  details: Checked field methods and Table 1 in PMID 42513902. The Hulunbuir control label requires source
+    review in CommunityMech issue 3026. Keep the effect of the coating and the additional microbial contribution
+    distinct. Both evidence excerpts validated.

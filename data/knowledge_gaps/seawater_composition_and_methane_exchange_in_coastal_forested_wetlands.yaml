@@ -1,0 +1,33 @@
+id: gapmech:cd2f5f68-4c83-4946-a945-84d7023d2b45
+name: Seawater composition and methane exchange in coastal forested wetlands
+description: At comparable salinity, does seawater composition improve predictions of net methane exchange in coastal forested wetland soils? The reported artificial seawater response leaves the role of co-varying ions uncertain.
+description_evidence:
+  - reference: PMID:38628812
+    reference_title: Disentangling the effects of sulfate and other seawater ions on microbial communities and greenhouse gas emissions in a coastal forested wetland.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: Greenhouse gas emissions and microbial richness and composition were altered by artificial seawater regardless of whether sulfate was present
+    explanation: The mixture contrast supports asking about composition. It does not distinguish the influence of individual ions at fixed salinity.
+status: PROPOSED
+notes: CommunityMech:000258, wetland_ion_and_gas_mediation. https://github.com/CultureBotAI/CommunityMech/blob/3c5def5c6714c19b3996a9dcbf2078b8fca8c7b7/kb/communities/Coastal_Forested_Wetland_Seawater_Ion_Microcosm_Community.yaml#L476. Compare prediction errors with and without composition in independent observations matched for wetland setting and salinity. This would inform forecasts under saltwater intrusion. If the ions always vary together, limit interpretation to the mixture.
+creation_date: '2027-01-01'
+updated_date: '2027-01-01'
+curation_history:
+  - timestamp: '2027-01-01T22:32:45+00:00'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: CREATE
+    description: Scaffolded with `just new-record`.
+  - timestamp: '2027-01-01T22:33:48+00:00'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Added evidence from PMID:38628812 to description.
+  - timestamp: '2027-01-01T22:38:00Z'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Proposed for human review. Distinguish the observed mixture contrast from a prediction at matched salinity.

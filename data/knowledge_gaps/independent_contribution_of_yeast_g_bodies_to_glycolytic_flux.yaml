@@ -1,0 +1,33 @@
+id: gapmech:bb0c5ca7-7759-437d-bb8d-f8b87e4df139
+name: Independent contribution of yeast G bodies to glycolytic flux
+description: Under low oxygen in yeast, does enzyme concentration in G bodies change glycolytic flux independently of the wider stress response? The reported correlation between G body formation and glucose consumption leaves that contribution uncertain.
+description_evidence:
+  - reference: PMID:32298230
+    reference_title: RNA promotes phase separation of glycolysis enzymes into yeast G bodies in hypoxia.
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: G body formation in yeast correlates with increased glucose consumption and cell survival
+    explanation: The association leaves the independent effect of physical organization on flux unresolved.
+status: PROPOSED
+notes: CellStructureMech, cellstructuremech:glycolytic_body, metabolic_mechanism. https://github.com/CultureBotAI/CellStructureMech/blob/7e278cdc19d4a31c731dcc4d8e042231f2930e3b/data/structures/ribonucleoprotein/glycolytic_body.yaml#L686. A flux difference attributable to organization at comparable enzyme abundance and growth state would support assigning the structure a metabolic function. Prefer that evidence over glucose consumption alone.
+creation_date: '2027-01-01'
+updated_date: '2027-01-01'
+curation_history:
+  - timestamp: '2027-01-01T22:32:50+00:00'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: CREATE
+    description: Scaffolded with `just new-record`.
+  - timestamp: '2027-01-01T22:33:54+00:00'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Added evidence from PMID:32298230 to description.
+  - timestamp: '2027-01-01T22:38:00Z'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Proposed for human review. Separate observed glucose consumption from an effect on flux attributable to compartmentalization.

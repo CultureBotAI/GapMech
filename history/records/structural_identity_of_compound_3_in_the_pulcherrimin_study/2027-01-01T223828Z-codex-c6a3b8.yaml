@@ -1,0 +1,20 @@
+history_version: 1
+target:
+  kind: record
+  slug: structural_identity_of_compound_3_in_the_pulcherrimin_study
+  path: data/knowledge_gaps/structural_identity_of_compound_3_in_the_pulcherrimin_study.yaml
+session:
+  id: 2027-01-01T223828Z-codex-c6a3b8
+  timestamp: '2027-01-01T22:38:28Z'
+  actors:
+  - type: ai_agent
+    name: codex
+    model: gpt-6
+    agent_tool: codex
+events:
+- type: CREATE
+  outcome: changed
+  summary: Propose research question 8 from the January priority review.
+  details: Preserve the proposed status of the assignment in Figure 2 and the distinction between composition
+    and structure. Checked the pinned native discussion and validated the cited passages against PMID:31081214
+    and the public excerpt cache.
