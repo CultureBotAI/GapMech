@@ -75,3 +75,40 @@ The private `.temp/january.tsv` carries one next action per discussion.
 The script uses editorial selections from the dated file. It cannot choose
 scientific priorities. If a question changed, read it again and prepare a
 new dated review before reusing a ranking.
+
+## Follow-up on disagreement flags
+
+The [dated register](disagreement-review-2027-01-01.tsv) records the
+editorial decision on each of the 56 flags. The discussion IDs are unique
+within this subset. The audit checks them against the full source identities
+in the archived January screen, its original queue and the public index.
+The [review summary](../docs/claims-and-gaps.md) explains the four decisions.
+Only the twelve verified owner routes remove discussions from the gap view.
+
+```sh
+PYTHONPATH=src python scripts/adhoc/check_disagreement_leads.py \
+  .temp/january.jsonl .temp/january.tsv \
+  --decisions curation/disagreement-review-2027-01-01.tsv
+```
+
+Use the original 1,055-lead screen for this historical audit. A new harvest
+needs its own review. Use `--passages` only in a private working directory.
+
+## Evidence behind the first eight proposals
+
+Review the source before drafting. Validate the quoted passages against
+the original validator cache before publishing a short excerpt. Keep the
+full lookups private. The dated helper reads only those exact originals,
+checks their hashes and extracts reviewed byte ranges independently of
+the proposed records. It uses the locked validator to write new entries
+marked `excerpt`. A different retrieval requires a new comparison.
+
+```sh
+python scripts/adhoc/priority_excerpts.py "$ORIGINALS"
+python scripts/adhoc/priority_excerpts.py "$ORIGINALS" --only PMID:42513902 --output .temp/one-excerpt
+```
+
+Validate both wheat passages with the new cache first. Then repeat without
+`--only` into a new directory and validate every quotation again. These
+extracts support reproducible quotation checks. Read the full sources to
+judge scientific interpretation or to add new evidence.

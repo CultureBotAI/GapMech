@@ -1,0 +1,57 @@
+discussion	action	reason
+copper_heap_resolved_flux_and_context	split	Abundance metadata in #1358 cannot establish the conditions sustaining the observed process.
+coscinodiscus_resource_transfer_and_mediation	split	Keep #1359 source discrepancies separate from the explanation of phase-specific responses.
+msc1_assay_and_network_limits	split	#1569 covers reporting issues. Resolving names and counts would leave persistence unexplained.
+duckweed_chemical_and_ecological_scope	split	Conflicting attribution of a reported activity leaves the cause of the observed plant benefit open.
+sihumix_expression_model_and_outcome	split	The direction reported in Results needs checking against Discussion. Neither establishes regulation.
+msc2_product_sharing_and_emergent_role	split	#1569 addresses reporting consistency. The proposed ecological explanation still needs evidence.
+jala_trait_and_defense_mediation	split	#1521 tracks identity. Correcting membership would leave individual contributions uncertain.
+pepper-syncom5-assay-and-mediator-boundaries	split	Identity and protocol notes do not resolve which observations explain the host response.
+crc_cogavage_and_metabolite_mediation	split	Separate definitions of ratios and wording from the limits on causal attribution.
+cable_biofilm_taxonomy_and_redox_sites	split	Check the stated significance independently of the proposed ecological interpretation.
+galdieria_oxygen_interventions_and_carbon_scope	split	#1606 tracks source context. The explanation for the observed trade-off needs separate review.
+infant_hmo_direct_flux_and_mediation	split	The assay timing discrepancy is distinct from evidence for direct transfer.
+wetup_viral_mortality_and_carbon_mediation	context	Richness summaries cover different time windows. Check attribution of carbon flux independently.
+rifle_genomic_candidates_not_ecological_mechanisms	split	Resolve the denominator inconsistency separately from evidence of ecological function.
+infant-ratios-versus-causal-physiology	split	The reported significance label requires verification. Cohort differences still limit interpretation.
+washington_experiment_model_and_mediator_limits	split	#1554 covers internal wording conflicts. The transferability of the model is a separate question.
+carboxidivorans_kluyveri_stage_controls_and_flux	context	Distinguish activity from growth before comparing the two reported endpoints.
+crucian_syncom_host_mediation	split	#1353 addresses units and metadata. Keep the uncertainty about host mediation separate.
+parachlorella-assay-and-mediator-boundaries	split	Reconcile fold changes separately from attribution of the observed productivity response.
+cwv2_biochar_mediation_and_condition_limits	split	Inconsistent units limit quantitative comparison. The condition dependence still needs explanation.
+chk0059_causal_mediation_and_source_consistency	split	Treatment captions need checking separately from the evidence for mediation.
+kefir_flavor_comparators_and_transfer	split	Align the groups being compared in the table and text. A comparison alone cannot establish transfer.
+caragana_forage_functional_and_source_discrepancies	split	Reconcile Table 2 with the abstract before crediting a treatment. A causal explanation remains open.
+kz_correction_and_transfer_verification	correction	#1541 tracks the correction. Verify its actual scope before evaluating which interpretations survive.
+genia_flux_mass_balance_and_intervention_scope	split	Conflicting analytical methods weaken quantitative claims. Separate measurement from model attribution.
+yarrowia_fraction_titer_and_competing_glucose_use	context	Fraction and total amount are different outcomes. Check the source version before comparing them.
+cyantraniliprole_t4_expressed_enzymes	split	#1371 tracks metadata. Correct conditions alone cannot establish the attribution in the discussion.
+fe2-abundance-versus-nitrogen-flux	split	Resolve sequencing terminology independently of the uncertainty about net nitrogen fate.
+ginseng_cl95_member_level_mechanisms	split	Check the source percentages separately from the question of attribution.
+c6-molecular-division-of-labor	split	A caption differs from the text. Clarification alone would leave individual contributions unknown.
+a22ed9_depletion_mechanisms_and_missing_stimulation	split	Resolve the control descriptions separately from evidence for competing explanations.
+crown_causal_scope_batch121	split	Verify provenance separately from the proposed causal interpretation of correlations.
+sc7_assay_separation_and_function	split	Check timing and statistical labels before comparing results. Composition and function remain distinct.
+mwf001_causal_extension_pending	split	#1574 tracks source discrepancies. The ecological explanation is still provisional.
+c5-molecular-division-of-labor	split	Reconcile the summary values separately from attribution of the community outcome.
+curator-dclcyb1-construct-reference	owner	Historical sample identification and mapping belong in NaturalProductMech #1304.
+curator-q43415-assay-reference	owner	An accession match needs documentary verification in NaturalProductMech #1304.
+zorya-subtype-effector-and-trigger-gap	split	Resolve the source wording discrepancy and keep subtype interpretations separate.
+zorya-type-iii-component-and-mechanism-scope	split	A naming discrepancy shared with another record does not settle the scope of its claim.
+nucleophagy-flux-exemplars-and-mechanism	context	The studies distinguish early morphology from completion of turnover. Check the readout before asserting a conflict.
+proteaphagy-context-exemplars-and-mechanisms	correction	Check the corrected figure and separate residual turnover from a claim of complete absence.
+aggrephagy-context-exemplars-and-mechanisms	context	Different reporters and settings can support different conclusions. Verify the residue label separately.
+fungal-rhizomorph-formation-and-function	split	The onset discrepancy is separate from whether observations of structure establish function.
+fungal-arbuscule-formation-and-function	split	Reconcile timing in the supplement separately from the question of nutrient exchange.
+lethal-algicidal-strains-and-mechanisms	owner	The request is to reconcile identifiers and curate representation in TraitMech #2216.
+replicative-aging-mechanism-and-example-limits	split	Correcting strain provenance would still leave the interpretation of aging markers uncertain.
+transcriptional-memory-evidence-limits	context	Different assays do not establish a replication conflict. Verify the figure attribution separately.
+habituation-evidence-and-mechanism-limits	owner	Culture history and version-specific locators belong in TraitMech #2216.
+kin-discrimination-evidence-and-mechanism-limits	owner	The requested table and figure checks belong in TraitMech #2216.
+nutritional-fungal-mycoparasitism-source-and-mechanism-limits	owner	The summary and source table need reconciliation in TraitMech #2216.
+fungal-nematophagy-source-and-mechanism-limits	owner	Conflicting source labels require attribution review in TraitMech #2216.
+nematode-attraction-source-and-mechanism-limits	owner	The caption and workbook discrepancy belongs in TraitMech #2216.
+reversible-nematode-paralysis-source-and-mechanism-limits	owner	Conflicting specimen identifiers belong in TraitMech #2216.
+nematode-egg-hatching-inhibition-source-and-mechanism-limits	owner	Check the reported counts and endpoint definitions in TraitMech #2216.
+fungal-nematode-egg-parasitism-evidence-limits	owner	Supplementary table arithmetic belongs in TraitMech #2216.
+bacterial-flagellar-internalization-provenance	owner	Source versions and figure locators belong in TraitMech #2216.

@@ -2,6 +2,11 @@
 
 *Evidence review · 1 January 2027*
 
+This report preserves the starting population. The [follow-up review of
+56 flags](claims-and-gaps.md#what-the-56-disagreement-flags-meant) removed
+12 further maintenance discussions and left 1,043 leads. All eight ranked
+questions remain in scope.
+
 **Start with wheat yield and soil carbon.** Both studies report a measurable
 difference that can be mistaken for the contribution of one component. The
 wheat question turns on which comparison was made. The soil question turns
