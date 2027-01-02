@@ -17,6 +17,11 @@ async function check() {
       await page.getByRole("searchbox").fill(name);
       const visible = page.locator("#records tbody tr:visible");
       assert.deepEqual(await visible.getByRole("link").allTextContents(), [name], `filter at ${width}px`);
+      await visible.getByRole("link").press("Enter");
+      await page.getByRole("heading", {name, exact: true}).waitFor();
+      await page.goBack();
+      assert.equal(await page.getByRole("searchbox").inputValue(), name);
+      assert.deepEqual(await visible.getByRole("link").allTextContents(), [name], `Back at ${width}px`);
       await page.close();
     }
   } finally {

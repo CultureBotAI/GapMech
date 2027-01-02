@@ -32,15 +32,18 @@
 <p id="none" class="muted" hidden>No record matches.</p>
 <script>
 const rows = [...document.querySelectorAll("#records tbody tr")];
-document.getElementById("filter").addEventListener("input", e => {
-  const q = e.target.value.toLowerCase();
+const filter = document.getElementById("filter");
+function filterRows() {
+  const q = filter.value.toLowerCase();
   let shown = 0;
   for (const row of rows) {
     row.hidden = !row.textContent.toLowerCase().includes(q);
     if (!row.hidden) shown++;
   }
   document.getElementById("none").hidden = shown > 0;
-});
+}
+filter.addEventListener("input", filterRows);
+window.addEventListener("pageshow", filterRows);
 for (const b of document.querySelectorAll("#records th button")) {
   b.addEventListener("click", () => {
     const i = +b.dataset.col, up = b.dataset.dir !== "up";
