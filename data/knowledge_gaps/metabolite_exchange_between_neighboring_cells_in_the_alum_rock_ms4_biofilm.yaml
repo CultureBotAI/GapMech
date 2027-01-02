@@ -1,0 +1,33 @@
+id: gapmech:b6b0765c-ade0-46ff-a368-90effeeeb0a9
+name: Metabolite exchange between neighboring cells in the Alum Rock MS4 biofilm
+description: Do the ultra-small cells on bacterial filaments in the MS4 biofilm at Alum Rock exchange metabolites with those filaments? The reported association places the cells together but leaves exchange uncertain.
+description_evidence:
+  - reference: PMID:38273328
+    reference_title: Autotrophic biofilms sustained by deeply sourced groundwater host diverse bacteria implicated in sulfur and hydrogen metabolism
+    supports: SUPPORT
+    evidence_source: FIELD_OBSERVATION
+    snippet: ultra-small cells were found associated with the surfaces of long filamentous bacteria ... we predict that some of these tiny episymbiotic cells are CPR bacteria
+    explanation: The Discussion reports the association in MS4. The authors qualify the proposed identity of the small cells. The observation establishes proximity and leaves the nature of the interaction open.
+status: PROPOSED
+notes: CommunityMech:000222, spring-unresolved-cell-identity-and-metabolic-coupling. https://github.com/CultureBotAI/CommunityMech/blob/3c5def5c6714c19b3996a9dcbf2078b8fca8c7b7/kb/communities/Sulfide_Spring_Autotrophic_CPR_Biofilm.yaml#L445. A shared habitat could account for proximity. Evidence tracing material between both observed partners would change how the spring community is represented. Neither a name for the small cells nor metabolic potential alone would establish a transfer. Keep its direction and any benefit to either partner open.
+creation_date: '2027-01-01'
+updated_date: '2027-01-01'
+curation_history:
+  - timestamp: '2027-01-02T03:00:36+00:00'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: CREATE
+    description: Scaffolded with `just new-record`.
+  - timestamp: '2027-01-02T03:01:00+00:00'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Added evidence from PMID:38273328 to description.
+  - timestamp: '2027-01-02T03:01:23Z'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Proposed for human review. Preserve the uncertainty about exchange independently of the taxonomic assignment.

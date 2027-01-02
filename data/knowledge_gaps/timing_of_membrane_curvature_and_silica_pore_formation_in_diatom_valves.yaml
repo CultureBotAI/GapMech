@@ -1,0 +1,33 @@
+id: gapmech:0508084e-283f-4f2e-8f17-85e90b55da87
+name: Timing of membrane curvature and silica pore formation in diatom valves
+description: In the diatom strain CCMP1335, does local membrane curvature precede the appearance of the corresponding pore outline in silica at the same site in a forming valve? The reported association between curvature and cribrum pore formation leaves their timing within a single cell uncertain.
+description_evidence:
+  - reference: PMID:39251596
+    reference_title: Intracellular morphogenesis of diatom silica is guided by local variations in membrane curvature
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: derived timeline of valve formation ... Membrane curvature is shown here to be associated with the formation of the cribrum pores
+    explanation: Aram et al. infer a timeline from observations at different stages in Figure 2 and describe a local association with pore formation. That comparison cannot measure a time difference at one site within a single cell.
+status: PROPOSED
+notes: TraitMech, traitmech:000691, diatom-frustule-production-exemplars-and-mechanisms. https://github.com/CultureBotAI/TraitMech/blob/f9a323c34de9b2d43494cbdb067bee7115fc5dbe/data/traits/physiology/diatom_frustule_production.yaml#L58. A consistent lead at a given location would strengthen the interpretation that the membrane guides pore shape. Simultaneous or later curvature would weaken the case for a pre-existing mold. Temporal precedence alone would leave causality open. Limit this comparison to pore outlines in this strain.
+creation_date: '2027-01-01'
+updated_date: '2027-01-01'
+curation_history:
+  - timestamp: '2027-01-02T03:00:40+00:00'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: CREATE
+    description: Scaffolded with `just new-record`.
+  - timestamp: '2027-01-02T03:01:12+00:00'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Added evidence from PMID:39251596 to description.
+  - timestamp: '2027-01-02T03:01:23Z'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Proposed for human review. Distinguish the order of events at a single site from the broader hypothesis that the membrane guides valve shape.

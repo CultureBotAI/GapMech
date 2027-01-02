@@ -1,0 +1,33 @@
+id: gapmech:1bba5367-46b4-43a7-be98-a78c56148432
+name: Recycling of prey carbon in Ochromonas BG-1
+description: What fraction of prey-derived carbon in Ochromonas BG-1 biomass was respired and then fixed again before incorporation? The study attributes most of the carbon to bacterial prey and identifies refixation as a possible route.
+description_evidence:
+  - reference: PMID:28524870
+    reference_title: Autotrophic and heterotrophic acquisition of carbon and nitrogen by a mixotrophic chrysophyte established through stable isotope analysis
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: 84–99% of the carbon were derived from HKB ... might have been derived from the respiration and then CO2 fixation of the bacterial biomass
+    explanation: Terrado et al. distinguish origin from route in the Discussion. HKB denotes the bacterial prey. The mass balance supports the origin estimate. The authors allow a contribution from respired carbon without assigning it a fraction.
+status: PROPOSED
+notes: TraitMech, traitmech:000628, phagotrophy-assimilation-mechanism-evidence. https://github.com/CultureBotAI/TraitMech/blob/f9a323c34de9b2d43494cbdb067bee7115fc5dbe/data/traits/physiology/phagotrophy.yaml#L84. Scope is the light-exposed BG-1 population in the study. The denominator is the carbon in algal biomass that originated in prey. A separate bound on the share that passed through carbon dioxide would change how a carbon budget partitions direct uptake and recycling. Carbon supplied as dissolved organic matter is a separate possibility. Subtracting the prey share from 100% cannot estimate refixation.
+creation_date: '2027-01-01'
+updated_date: '2027-01-01'
+curation_history:
+  - timestamp: '2027-01-02T02:56:41+00:00'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: CREATE
+    description: Scaffolded with `just new-record`.
+  - timestamp: '2027-01-02T02:56:52+00:00'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Added evidence from PMID:28524870 to description.
+  - timestamp: '2027-01-02T02:57:07Z'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Proposed for human review. Separate the reported prey contribution from the unknown fraction assimilated after respiration and refixation.
