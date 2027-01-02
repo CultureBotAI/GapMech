@@ -1,0 +1,20 @@
+history_version: 1
+target:
+  kind: infrastructure
+  slug: schema-type-pages
+  path: src/gapmech/docs.py
+session:
+  id: 2027-01-02T091905Z-codex-33a25b
+  timestamp: '2027-01-02T09:19:05Z'
+  actors:
+  - type: ai_agent
+    name: codex
+    model: gpt-6
+    agent_tool: codex
+events:
+- type: EDIT
+  outcome: changed
+  summary: Keep search settings out of generated type headings.
+  details: Split the joined metadata delimiter and heading after schema generation. The regression failed
+    on the previous output. All six documentation tests passed after the correction. Exactly 19 type pages
+    changed in the strict build, which still has one skip link and target on each of 153 pages.

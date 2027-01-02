@@ -3,6 +3,7 @@ import re
 from urllib.parse import urljoin
 from zipfile import ZipFile
 
+import pytest
 from bs4 import BeautifulSoup
 from mkdocs.commands.build import build
 from mkdocs.config import load_config
@@ -45,16 +46,28 @@ def test_date_or_datetime_links_to_its_linkml_reference(tmp_path):
     assert link["href"] == "https://linkml.io/linkml-model/latest/docs/DateOrDatetime/"
 
 
-def test_downloads_link_to_each_export_and_include_the_original_records(tmp_path, monkeypatch):
+@pytest.fixture
+def generated_docs(tmp_path, monkeypatch):
     monkeypatch.setattr(docs, "DOCS", tmp_path)
     monkeypatch.setattr(docs, "BUILD_DIR", tmp_path / "build")
     monkeypatch.setattr(docs.explorer, "build", lambda *_: None)
     docs.generate()
-    links = set(re.findall(r"\]\(exports/([^)]*)\)", (tmp_path / "downloads.md").read_text()))
+    return tmp_path
+
+
+def test_type_headings_do_not_print_search_settings(generated_docs):
+    types = generated_docs / "elements/types"
+    assert (types / "DateOrDatetime.md").is_file()
+    for page in types.glob("*.md"):
+        assert "\n---\n\n# Type: " in page.read_text(), page.name
+
+
+def test_downloads_link_to_each_export_and_include_the_original_records(generated_docs):
+    links = set(re.findall(r"\]\(exports/([^)]*)\)", (generated_docs / "downloads.md").read_text()))
     expected = {row["file"] for row in docs.export.downloads(docs.export.settings())}
     assert links == expected
-    assert all((tmp_path / "exports" / name).stat().st_size for name in links)
-    with ZipFile(tmp_path / "exports/gapmech-records.zip") as archive:
+    assert all((generated_docs / "exports" / name).stat().st_size for name in links)
+    with ZipFile(generated_docs / "exports/gapmech-records.zip") as archive:
         assert {p.rsplit("/", 1)[-1]: archive.read(p) for p in archive.namelist()} == {
             p.name: p.read_bytes() for p in docs.export.iter_records()
         }

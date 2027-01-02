@@ -102,6 +102,10 @@ def generate() -> None:
     DocGenerator(
         str(SCHEMA_PATH), example_directory=str(examples), subfolder_type_separation=True
     ).serialize(directory=str(elements))
+    # gen-doc joins the closing YAML delimiter to the type heading.
+    for page in (elements / "types").glob("*.md"):
+        text = page.read_text(encoding="utf-8")
+        page.write_text(text.replace("\n---# Type: ", "\n---\n\n# Type: ", 1), encoding="utf-8")
 
     diagram = ERDiagramGenerator(str(SCHEMA_PATH), structural=True).serialize()
     (DOCS / "structure.md").write_text(
