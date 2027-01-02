@@ -98,6 +98,9 @@ def project_runtime(name, data):
     if name == "browser.js":
         replacements.append((b"KNOWLEDGE_GAP and HUMAN_MODEL_MISMATCH",
                              b"KNOWLEDGE_GAP and OPEN_QUESTION", 1))
+        replacements.append((b"state.gap = id; if (update) historyState(false);",
+                             b"if (state.gap === id) update = false;\n    "
+                             b"state.gap = id; if (update) historyState(false);", 1))
         for marker, target in ((b"if (item.posed_date) meta.append", b"meta"),
                                (b"if (source.record_url) sourceLinks.append", b"sourceLinks")):
             link = (b"if (item.issue_url) " + target + b".append(document.createTextNode(' | '), "
