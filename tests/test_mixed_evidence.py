@@ -53,6 +53,9 @@ def test_library_receipt_is_verified_on_resume(tmp_path, monkeypatch):
 
 @pytest.mark.parametrize(("code", "result"), [
     (1, {"status": "missing"}),
+    (1, {"status": "missing", "verified_snapshot": "unknown"}),
+    (1, {"status": "missing", "verified_snapshot": {"node": ""}}),
+    (1, {"status": "missing", "verified_snapshot": {"node": "a" * 64, "peer": "x" * 64}}),
     (3, {"status": "pending"}),
     (4, {"status": "ambiguous"}),
     (1, {"status": "network_unavailable"}),
@@ -65,3 +68,20 @@ def test_lookup_never_records_uncertain_outcomes(tmp_path, monkeypatch, code, re
     with pytest.raises(ValueError):
         review.lookup("10.1234/test", tmp_path)
     assert not list(tmp_path.iterdir())
+
+
+def test_verified_miss_checked_again_on_resume(tmp_path, monkeypatch):
+    receipt = {"status": "missing", "verified_snapshot": {"node": "a" * 64}}
+
+    def fake(command, **kwargs):
+        return CompletedProcess(command, 1, b"", json.dumps(receipt).encode())
+
+    monkeypatch.setattr(review.subprocess, "run", fake)
+    review.lookup("10.1234/test", tmp_path)
+    path, = tmp_path.iterdir()
+    saved = json.loads(path.read_text())
+    assert saved["verified_snapshot"] == receipt["verified_snapshot"]
+    saved["verified_snapshot"]["node"] = "truncated"
+    path.write_text(json.dumps(saved))
+    with pytest.raises(ValueError, match="Unverified"):
+        review.lookup("10.1234/test", tmp_path)

@@ -31,8 +31,12 @@ def lookup(doi, folder):
         with Path(result["local_path"]).open("rb") as source:
             if hashlib.file_digest(source, "sha256").hexdigest() != result["object_sha256"]:
                 raise ValueError("Object digest mismatch")
-    elif result["status"] != "missing" or not result.get("verified_snapshot"):
-        raise ValueError("Unverified catalog result")
+    else:
+        heads = result.get("verified_snapshot")
+        if (result["status"] != "missing" or not isinstance(heads, dict) or not heads
+                or not all(node.strip() and isinstance(digest, str) and re.fullmatch("[0-9a-f]{64}", digest)
+                           for node, digest in heads.items())):
+            raise ValueError("Unverified catalog result")
     if not dest.exists():
         with dest.open("x") as output:
             json.dump(result, output, sort_keys=True)
