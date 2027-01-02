@@ -1,11 +1,20 @@
 // Verify the GapMech tree rollout, 2026-12-15. Inputs: built site and test fixture.
-// Outputs: checks for the published zero-record view and a real rendered fixture link.
+// Outputs: checks for the published tree and a real rendered fixture link.
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 const { chromium } = require("playwright");
+
+async function checkSkip(page) {
+  const address = page.url();
+  const skip = page.getByRole("link", {name: "Skip to main content", exact: true});
+  assert.equal(await skip.count(), 1);
+  await skip.press("Enter");
+  assert.equal(page.url(), address, "Skipping navigation must preserve the tree selection");
+  assert.equal(await page.locator("main:focus").count(), 1);
+}
 
 async function check() {
   const root = path.resolve(__dirname, "../..");
@@ -36,20 +45,27 @@ async function check() {
     }
     await page.goto("http://native.test/records/index.html");
     await page.getByRole("link", {name: "Curation status tree"}).click();
-    assert.match(await page.locator("main").innerText(), /0 curated records/);
-    assert.equal(await page.getByRole("link", {name: "X-Mech knowledge-gap browser"}).getAttribute("href"),
-      "https://culturebotai.github.io/knowledge-gaps/");
+    if (await page.locator("#gap-records").count()) {
+      await page.locator(".mt-category").first().click();
+      await page.locator(".mt-record").first().waitFor();
+      await checkSkip(page);
+    } else {
+      assert.match(await page.locator("main").innerText(), /0 curated records/);
+      assert.equal(await page.getByRole("link", {name: "X-Mech knowledge-gap browser"}).getAttribute("href"),
+        "https://culturebotai.github.io/knowledge-gaps/");
+    }
     await page.goto("http://fixture.test/records/tree.html");
     await page.locator(".mt-category").first().click();
     await page.locator(".mt-record").first().click();
     assert.equal(await page.locator(".mt-primary-id").innerText(), "gapmech:example");
+    await checkSkip(page);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.getByRole("link", {name: "Open full record"}).click();
     assert.equal(await page.locator("h1").innerText(), "Example knowledge gap");
     await page.goBack();
     await page.getByRole("link", {name: "Open full record"}).waitFor();
     assert.equal(await page.locator(".mt-primary-id").innerText(), "gapmech:example");
-    console.log("Empty native view and populated curation status → record → Back passed at 320 px.");
+    console.log("Native tree and fixture curation status → record → Back passed at 320 px.");
   } finally {
     try {
       if (browser) await browser.close();

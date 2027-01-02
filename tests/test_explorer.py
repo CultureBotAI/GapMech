@@ -29,6 +29,8 @@ def test_build(tmp_path):
     home = (tmp_path / "index.html").read_text()
     assert "Curated records (7)" in home
     assert 'href="claims-and-gaps/"' in home
+    assert home.index('href="#content"') < home.index("<nav")
+    assert '<main id="content" tabindex="-1">' in home
     assert 'href="records/tree.html"' in home and 'href="guide/"' in home
     assert 'class="gap-static-coverage"' in home
     assert "data-worker=\"explorer/search-worker.js\"" in home

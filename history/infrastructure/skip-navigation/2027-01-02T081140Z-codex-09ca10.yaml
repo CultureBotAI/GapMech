@@ -1,0 +1,20 @@
+history_version: 1
+target:
+  kind: infrastructure
+  slug: skip-navigation
+  path: src/gapmech/templates/browser.html
+session:
+  id: 2027-01-02T081140Z-codex-09ca10
+  timestamp: '2027-01-02T08:11:40Z'
+  actors:
+  - type: ai_agent
+    name: codex
+    model: gpt-6
+    agent_tool: codex
+events:
+- type: EDIT
+  outcome: changed
+  summary: Let keyboard users bypass navigation and keep the selected tree view.
+  details: Added a shared skip link on record pages, the list and the status tree. Made the explorer target
+    focusable and covered the missing-page fallback. Checked keyboard focus with and without JavaScript
+    at 390 and 1280 pixels. The knowledge gap records are unchanged.

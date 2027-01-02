@@ -45,6 +45,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from jinja2.utils import urlize
 from markupsafe import Markup, escape
 
 from . import shapes, site
@@ -150,6 +151,8 @@ def scalar(v, key: str = "") -> Markup:
     if isinstance(v, bool):
         return Markup("yes" if v else "no")
     text = str(v)
+    if key == "notes":
+        return Markup(urlize(text))
     if URL.match(text):
         return link(text, text)
     if key in ID_KEYS and CURIE.match(text) and curie_url(text):

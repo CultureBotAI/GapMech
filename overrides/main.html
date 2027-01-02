@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block extrahead %}{{ super() }}<style>.md-top[hidden] { display: none; }</style>{% endblock %}
+{# Material skips to the first heading. Pages such as 404 have no table of contents. #}
+{% set needs_skip = page.toc | first is undefined %}
+{% block header -%}
+  {% if needs_skip %}<a class="md-skip" href="#main-content">Skip to main content</a>{% endif %}
+  {{- super() -}}
+{%- endblock %}
+{% block container -%}
+  {% if needs_skip %}<div id="main-content" class="md-content" tabindex="-1">{% endif %}
+  {{- super() -}}
+  {% if needs_skip %}</div>{% endif %}
+{%- endblock %}

@@ -1,4 +1,5 @@
 {% include "palette.css" %}
+{% include "skip.css" %}
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; }
 header { background: var(--primary); color: var(--on-primary); padding: 14px 16px 18px; }
@@ -102,7 +103,7 @@ footer { color: var(--muted); font-size: .85rem; margin: 2.5rem auto 2rem; }
   /* Tables stack: one block per row, each cell under its column's name. */
   .table-wrap { background: none; border: 0; overflow: visible; }
   table.data thead { display: none; }
-  table.data, table.data tbody, table.data tr, table.data td { display: block; width: 100%; }
+  table.data, table.data tbody, table.data tr:not([hidden]), table.data td { display: block; width: 100%; }
   table.data tr { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
     padding: .4rem .7rem; margin-bottom: .6rem; }
   table.data tbody tr:hover { background: var(--card); }

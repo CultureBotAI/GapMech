@@ -37,6 +37,9 @@ theme:
     - navigation.top
     - search.suggest
 
+hooks:
+  - scripts/schema_uri_display.py
+
 plugins:
   - search
 

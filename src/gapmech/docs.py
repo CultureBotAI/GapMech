@@ -102,6 +102,10 @@ def generate() -> None:
     DocGenerator(
         str(SCHEMA_PATH), example_directory=str(examples), subfolder_type_separation=True
     ).serialize(directory=str(elements))
+    # gen-doc joins the closing YAML delimiter to the type heading.
+    for page in (elements / "types").glob("*.md"):
+        text = page.read_text(encoding="utf-8")
+        page.write_text(text.replace("\n---# Type: ", "\n---\n\n# Type: ", 1), encoding="utf-8")
 
     diagram = ERDiagramGenerator(str(SCHEMA_PATH), structural=True).serialize()
     (DOCS / "structure.md").write_text(
@@ -160,28 +164,20 @@ def generate() -> None:
 
 
 def downloads_page() -> str:
-    """The Downloads page: each file the export writes, in the formats conf/export.yaml names."""
+    """Build the linked files with the same checked exporter as the CLI."""
     cfg = export.settings()
-    files = export.downloads(cfg)
-    released = export.publishes_releases()
-    if released:
-        intro = (f"Each [release]({REPO_URL}/releases) of {MECH_NAME} attaches these files, written from "
-                 "the records by `just export` and each read back before it ships. The links are to the "
-                 "latest release; before the first one, they lead nowhere.")
-    else:
-        intro = (f"`just export` writes these files from the records into `build/export/`. No release "
-                 f"of {MECH_NAME} attaches them, so run it in a copy of the repository.")
-    def cell(file: str) -> str:
-        return f"[`{file}`]({export.release_url(file)})" if released else f"`{file}`"
-
-    rows = "\n".join(f"| {cell(d['file'])} | {d['label']} | {d['description']} |" for d in files) \
-        or "| none | | `conf/export.yaml` names no format. |"
+    _, problems = export.export(cfg, out_dir=DOCS / "exports")
+    if problems:
+        raise ValueError("Download checks failed: " + "; ".join(problems))
+    rows = [
+        f"| [{d['label']}](exports/{d['file']}) | {d['description']} |"
+        for d in export.downloads(cfg)
+    ]
     return (
-        f"# Downloads\n\n{intro}\n\n"
-        f"The curated records themselves are YAML files in the [repository]({REPO_URL}). The schema is "
-        f"[{SLUG}.yaml](schema/{SLUG}.yaml), with its imports merged.\n\n"
-        f"| File | What it is | What it holds |\n|---|---|---|\n{rows}\n\n"
-        f"The formats are chosen in `conf/export.yaml`; this page follows it.\n"
+        "# Downloads\n\nDownload the curated records in any of the formats below. "
+        f"Browse the [individual YAML files]({REPO_URL}/tree/main/data/knowledge_gaps) "
+        f"or download the [LinkML schema](schema/{SLUG}.yaml).\n\n"
+        "| Format | Contents |\n|---|---|\n" + "\n".join(rows) + "\n"
     )
 
 

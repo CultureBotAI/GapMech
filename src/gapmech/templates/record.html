@@ -1,17 +1,13 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ record.data.name }} | {{ site.title }}</title>
-<link rel="stylesheet" href="../style.css">
+{% extends "browser.html" %}
+{% set root = "../" %}
+{% block title %}{{ record.data.name }} | {{ site.title }}{% endblock %}
+{% block head %}
 {%- if body.map %}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 {%- endif %}
-</head>
-<body>
-<header>
+{% endblock %}
+{% block header %}
 <nav><a href="../index.html">{{ site.title }}</a></nav>
 <h1>{{ record.data.name }}</h1>
 <p class="meta">
@@ -20,8 +16,8 @@
 {%- if record.data.status %} {{ record.data.status | badge("status") }}{% endif %}
 {%- if record.data.record_term %} <span class="grounded">{{ record.data.record_term | term }}</span>{% endif %}
 </p>
-</header>
-<main>
+{% endblock %}
+{% block content %}
 {%- if record.data.description %}
 <p class="lead">{{ record.data.description }}</p>
 {%- if body.description_evidence %}
@@ -107,7 +103,7 @@
 {{ s.html }}
 </section>
 {%- endfor %}
-</main>
+{% endblock %}
+{% block footer %}
 <footer><p>{{ site.footer }}</p><p><a href="{{ repo_url }}">Repository</a></p></footer>
-</body>
-</html>
+{% endblock %}
