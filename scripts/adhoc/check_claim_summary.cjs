@@ -38,6 +38,10 @@ async function check() {
         assert((await page.locator("h1").count()) > 0);
         await page.goBack();
       }
+      await page.goto(home + "404.html");
+      const top = page.locator('button[data-md-component="top"][hidden]');
+      assert.equal(await top.count(), 1);
+      assert.equal(await top.isVisible(), false, "An inactive Back to top must stay outside the Tab order");
       console.log(width, "summary, tables, local links and viewport passed");
       await page.close();
     }
