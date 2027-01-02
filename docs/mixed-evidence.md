@@ -18,11 +18,16 @@ attention first.
 | Narrow the question | [4](#4-iron-removal), [5](#5-yeast-lipid-breakdown) | A field comparison or a quantitative fraction would add information beyond the existing result |
 | Hold | [1](#1-soil-carbon), [2](#2-root-colonization), [8](#8-stalk-contraction) | Full methods, linked data or comparability could settle the apparent gap |
 
-These are editorial decisions. None changes the registry or establishes
-that a question is open throughout the literature. The review covers the
-specific papers and passages below, with targeted checks for related work.
-The sections distinguish what each study reports from what a later reader
-could reasonably infer.
+**Three questions now await human review.** Each `PROPOSED` record links
+the uncertainty to a specific observation and its original Mech discussion.
+The review covers the papers below and selected related work. A question
+left open by a study may have an answer elsewhere.
+
+| Draft | GapMech record | Original discussion | License for quoted passages |
+|---|---|---|---|
+| 3 | [How much prey carbon was fixed again after respiration?](records/records/recycling_of_prey_carbon_in_ochromonas_bg_1.html) | [TraitMech 628](https://github.com/CultureBotAI/TraitMech/blob/f9a323c34de9b2d43494cbdb067bee7115fc5dbe/data/traits/physiology/phagotrophy.yaml#L84) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| 6 | [Do neighboring cells in the MS4 biofilm exchange metabolites?](records/records/metabolite_exchange_between_neighboring_cells_in_the_alum_rock_ms4_biofilm.html) | [CommunityMech 222](https://github.com/CultureBotAI/CommunityMech/blob/3c5def5c6714c19b3996a9dcbf2078b8fca8c7b7/kb/communities/Sulfide_Spring_Autotrophic_CPR_Biofilm.yaml#L445) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| 7 | [Does membrane curvature precede the silica pore outline?](records/records/timing_of_membrane_curvature_and_silica_pore_formation_in_diatom_valves.html) | [TraitMech 691](https://github.com/CultureBotAI/TraitMech/blob/f9a323c34de9b2d43494cbdb067bee7115fc5dbe/data/traits/physiology/diatom_frustule_production.yaml#L58) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 ## 1. Soil carbon
 
