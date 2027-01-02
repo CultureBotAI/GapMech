@@ -1,0 +1,20 @@
+history_version: 1
+target:
+  kind: record
+  slug: recycling_of_prey_carbon_in_ochromonas_bg_1
+  path: data/knowledge_gaps/recycling_of_prey_carbon_in_ochromonas_bg_1.yaml
+session:
+  id: 2027-01-02T030309Z-codex-8ad03f
+  timestamp: '2027-01-02T03:03:09Z'
+  actors:
+  - type: ai_agent
+    name: codex
+    model: gpt-6
+    agent_tool: codex
+events:
+- type: CREATE
+  outcome: changed
+  summary: Propose Recycling of prey carbon in Ochromonas BG-1
+  details: Proposed for human review. Separate the reported prey contribution from the unknown fraction
+    assimilated after respiration and refixation. Checked the primary source (PMID 28524870), the original
+    discussion and the short validator excerpt. The question awaits human review.

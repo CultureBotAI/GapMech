@@ -1,0 +1,20 @@
+history_version: 1
+target:
+  kind: record
+  slug: metabolite_exchange_between_neighboring_cells_in_the_alum_rock_ms4_biofilm
+  path: data/knowledge_gaps/metabolite_exchange_between_neighboring_cells_in_the_alum_rock_ms4_biofilm.yaml
+session:
+  id: 2027-01-02T030313Z-codex-e2f146
+  timestamp: '2027-01-02T03:03:13Z'
+  actors:
+  - type: ai_agent
+    name: codex
+    model: gpt-6
+    agent_tool: codex
+events:
+- type: CREATE
+  outcome: changed
+  summary: Propose Metabolite exchange between neighboring cells in the Alum Rock MS4 biofilm
+  details: Proposed for human review. Preserve the uncertainty about exchange independently of the taxonomic
+    assignment. Checked the primary source (PMID 38273328), the original discussion and the short validator
+    excerpt. The question awaits human review.

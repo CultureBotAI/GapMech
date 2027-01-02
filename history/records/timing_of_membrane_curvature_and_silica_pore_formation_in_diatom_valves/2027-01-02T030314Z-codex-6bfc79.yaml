@@ -1,0 +1,20 @@
+history_version: 1
+target:
+  kind: record
+  slug: timing_of_membrane_curvature_and_silica_pore_formation_in_diatom_valves
+  path: data/knowledge_gaps/timing_of_membrane_curvature_and_silica_pore_formation_in_diatom_valves.yaml
+session:
+  id: 2027-01-02T030314Z-codex-6bfc79
+  timestamp: '2027-01-02T03:03:14Z'
+  actors:
+  - type: ai_agent
+    name: codex
+    model: gpt-6
+    agent_tool: codex
+events:
+- type: CREATE
+  outcome: changed
+  summary: Propose Timing of membrane curvature and silica pore formation in diatom valves
+  details: Proposed for human review. Distinguish the order of events at a single site from the broader
+    hypothesis that the membrane guides valve shape. Checked the primary source (PMID 39251596), the original
+    discussion and the short validator excerpt. The question awaits human review.
