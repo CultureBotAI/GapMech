@@ -52,7 +52,14 @@ def test_build(tmp_path):
     for name, digest in explorer.shards(manifest).items():
         explorer.verify((assets / name).read_bytes(), digest, name)
     routed = {r["id"]: r for r in index["items"] if r["id"] in routes}
-    assert len(routed) == len(routes) == 179
+    assert len(routed) == len(routes) == 203
+    with Path("curation/curation-review-2027-01-01.tsv").open(encoding="utf-8") as stream:
+        reviewed = list(csv.DictReader(stream, delimiter="\t"))
+    archived = {r["id"] for r in reviewed if r["coverage"] == "archive"}
+    assert len(archived) == 345
+    assert {r["id"] for r in reviewed} & {r["id"] for r in index["items"]} == archived
+    assert archived & routed.keys() == {r["id"] for r in reviewed
+                                        if r["coverage"] == "archive" and r["action"] == "owner"}
     assert sum(r["issue_url"].endswith("/NaturalProductMech/issues/1304") for r in routed.values()) == 2
     assert sum(r["issue_url"].endswith("/TraitMech/issues/2216") for r in routed.values()) == 10
     example = next(iter(routed.values()))

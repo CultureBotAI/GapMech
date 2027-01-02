@@ -1,0 +1,21 @@
+history_version: 1
+target:
+  kind: report
+  slug: review-curation-flags
+  path: docs/claims-and-gaps.md
+session:
+  id: 2027-01-02T004709Z-codex-a3824e
+  timestamp: '2027-01-02T00:47:09Z'
+  actors:
+  - type: ai_agent
+    name: codex
+    model: gpt-6
+    agent_tool: codex
+events:
+- type: EDIT
+  outcome: changed
+  summary: Review 348 flagged discussions and route 26 maintenance tasks to owner issues
+  details: Checked discussion identities, source wording and owner issues. Retained 101 leads for evidence
+    review and 221 for separation of scientific and documentation questions. Recounted the December 28
+    snapshot and partial January 1 harvest, including two newer TraitMech annotations outside the explorer
+    archive.
