@@ -1,6 +1,6 @@
 # Claims and gaps
 
-The 2026-12-28 snapshot contains **1,043 research leads across 986 source records** after both January 1 reviews. Of 1,230 open discussions originally labelled as gaps or questions, 179 concern [maintenance tracked by the owning Mechs](https://github.com/CultureBotAI/GapMech/blob/main/curation/issue_routes.tsv) and eight are automated candidates. The wider harvest covered 4,091 discussions of all kinds.
+The 2026-12-28 snapshot contains **1,017 research leads across 966 source records** after the January 1 reviews. Of 1,230 open discussions originally labelled as gaps or questions, 205 concern maintenance and eight are automated candidates. The wider harvest covered 4,091 discussions of all kinds.
 
 Each lead still needs [scientific review](CURATION.md). A single question may occur in several records. The counts measure neither importance nor the number of distinct unanswered questions.
 
@@ -10,11 +10,11 @@ The citation index dated 2026-12-22 identifies **565 distinct source claims**. O
 
 | Mech | Research leads | Harvest coverage | Indexed claims |
 |---|---:|---|---:|
-| CommunityMech | 519 | complete | 81 |
-| TraitMech | 497 | complete | — |
+| CommunityMech | 518 | complete | 81 |
+| TraitMech | 475 | complete | — |
 | CellStructureMech | 19 | complete | — |
 | ProteinTraitsMech | 0 | complete | — |
-| NaturalProductMech | 8 | complete | — |
+| NaturalProductMech | 5 | complete | — |
 | MediaIngredientMech | 0 | complete | — |
 | AIMech | 0 | partial | 85 |
 | AntibioticMech | 0 | complete | — |
@@ -31,7 +31,44 @@ A dash means the index has no coverage for that cell. The columns describe separ
 
 ## Changes in open discussions
 
-Applying the same review decisions to every checkpoint through December 28 leaves 1,043 leads active throughout the preceding day and week. Reclassifying maintenance did not resolve any scientific questions.
+Applying the same review decisions to every checkpoint through December 28 leaves 1,017 leads active throughout the preceding day and week. Reclassifying maintenance did not resolve any scientific questions.
+
+## Review of 348 possible curation tasks
+
+The deciding question was **what would remain uncertain if the source record
+were perfectly documented?** A missing relation or an uncited annotation is a
+task for the source Mech. An uncertainty about what happens in the system can
+survive that repair.
+
+The [discussion decisions](https://github.com/CultureBotAI/GapMech/blob/main/curation/curation-review-2027-01-01.tsv)
+cover 236 TraitMech, 107 CommunityMech, three NaturalProductMech and two
+CellStructureMech discussions. The review used the source prompts and rationales.
+It did not establish that the literature leaves every retained question open.
+
+| Decision | Count | Follow-up |
+|---|---:|---|
+| Route to owner | 26 | Verify [one source attribution](https://github.com/CultureBotAI/CommunityMech/issues/1509), [three assay identities](https://github.com/CultureBotAI/NaturalProductMech/issues/1305), [seven mappings or annotations](https://github.com/CultureBotAI/TraitMech/issues/2218) and [15 source checks](https://github.com/CultureBotAI/TraitMech/issues/2219) |
+| Split before proposing | 221 | Keep the lead. Separate the empirical uncertainty from annotation, reporting or source work before drafting a question |
+| Retain for evidence review | 101 | Check the interpretation, scope, membership or mechanism against the evidence |
+
+For example, [CommunityMech #3032](https://github.com/CultureBotAI/CommunityMech/issues/3032)
+tracks a taxon label and a missing data citation. Correcting them would still
+leave a question about which organisms were present in the final community.
+On TraitMech records 000731 through 000734 the source already separates
+provenance from mechanism. Only the provenance discussions moved to the issue.
+
+Two CommunityMech rationales mentioned the schema. One asked about the
+direction of transfer, the other about feedback on the donor. Adding a
+relation would answer neither question. In cases like these, state the
+observable uncertainty first and check which measurements the source
+actually reports before proposing a gap.
+
+The January 1 partial harvest contains 1,214 open discussions. Removing
+189 maintenance tasks and separating eight automated candidates leaves
+1,017 leads. The earlier [public explorer](index.html) has 991 leads and
+[203 routed discussions](https://github.com/CultureBotAI/GapMech/blob/main/curation/issue_routes.tsv).
+Two [newer TraitMech tasks](https://github.com/CultureBotAI/GapMech/blob/main/curation/daily_issue_routes.tsv)
+appear only in the harvests. These snapshots overlap and should never be added.
 
 ## What the 56 disagreement flags meant
 
@@ -83,7 +120,7 @@ One claim received a refuting citation. No claim in this sample received both su
 
 ## TraitMech by topic
 
-A separate count of 1,162 native records found 5,221 graph edge assertions. Every assertion has an evidence reference. 377 records contain both an assertion and a research lead. These revision-specific counts stay separate from the citation index.
+A separate count of 1,162 native records found 5,221 graph edge assertions. Every assertion has an evidence reference. 370 records contain both an assertion and a research lead. These revision-specific counts stay separate from the citation index.
 
 Graphs marked mechanistic account for 1,628 assertions, nonmechanistic graphs for 3,587 and graphs awaiting scope review for 6. Evidence direction was unspecified for 6,717 entries.
 

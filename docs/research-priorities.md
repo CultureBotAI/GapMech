@@ -4,8 +4,10 @@
 
 This report preserves the starting population. The [follow-up review of
 56 flags](claims-and-gaps.md#what-the-56-disagreement-flags-meant) removed
-12 further maintenance discussions and left 1,043 leads. All eight ranked
-questions remain in scope.
+12 further maintenance discussions and left 1,043 leads. The
+[review of 348 possible curation tasks](claims-and-gaps.md#review-of-348-possible-curation-tasks)
+routed another 26 to the owning Mechs, leaving **1,017 leads**. All eight
+ranked questions and the next eight selections remain in scope.
 
 **Start with wheat yield and soil carbon.** Both studies report a measurable
 difference that can be mistaken for the contribution of one component. The

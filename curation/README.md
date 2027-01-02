@@ -7,8 +7,14 @@ The [maintenance register](issue_routes.tsv) lists public discussions retired
 from the gap set, with one verified owner issue for each. The explorer checks
 the public ID, Mech, record, discussion and normalized question digest against
 its immutable source pin. Compute the digest with `gap_policy.prompt_digest`.
-The local summary uses the same IDs to filter the daily harvest. Check the
-native wording after updates because the metadata key does not encode text.
+The local summary also reads the [daily register](daily_issue_routes.tsv)
+for reviewed discussions absent from the archive. Verify the record identifier,
+repository path and discussion together. For these newer routes the summary
+also checks the harvested record key against the owner and path before
+excluding the discussion. If a refresh brings a daily route into
+the archive, the build stops for reconciliation. Check the prompt, then move
+the reviewed route into the archive register without the extra path column.
+Check native wording after updates because the metadata key does not encode text.
 The raw ledger and the historical vendor snapshot retain their original labels.
 For a local JSON export of the raw gap list, run
 `PYTHONPATH=src python -m gapmech.gap_policy < native.json` inside this checkout.
@@ -93,6 +99,32 @@ PYTHONPATH=src python scripts/adhoc/check_disagreement_leads.py \
 
 Use the original 1,055-lead screen for this historical audit. A new harvest
 needs its own review. Use `--passages` only in a private working directory.
+
+## January 1 review of 348 possible curation tasks
+
+The [decisions](curation-review-2027-01-01.tsv) apply to individual discussions.
+Only `owner` removes one from the gap view. For `split`, isolate the empirical
+question from the documentation task before proposing it. A ticket on a mixed
+entry covers only the documentation. For `retain`, review the evidence for the
+named uncertainty. A dash indicates no ticket assigned in this pass.
+
+Reproduce the historical review from the same private screen, ordered queue
+and source heads. The helper checks input hashes before applying the decisions.
+Run without `--out` first. Keep `--inspect` output private.
+
+```sh
+PYTHONPATH=src python scripts/adhoc/review_curation_flags.py \
+  .temp/january.jsonl .temp/january.tsv PATH_TO_MECHS
+```
+
+To verify issue references, give `--receipts` a private folder with the
+CommunityMech issue exports `1509.json` and `3032.json` (url and body), plus
+the URL and body pairs (`.url` and `.md`) for `historical-identity` (1305),
+`term-mappings` (2218) and `trait-docs` (2219). Use `--only 110 --out .temp/one`
+to check a single discussion, then `--out .temp/full` for a fresh comparison.
+The 24 lines of `append.tsv` are already in the archive register. Compare the
+remaining two tables directly to the tracked files. Never apply historical
+row numbers to a different queue.
 
 ## Evidence behind the first eight proposals
 

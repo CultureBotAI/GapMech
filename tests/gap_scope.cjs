@@ -7,10 +7,18 @@ const rows = require(path.join(assets, manifest.index.url)).items;
 const core = require(path.join(assets, "search-core.js"));
 const index = core.prepare(rows);
 const leads = core.search(index, {}).all;
-assert.equal(leads.length, 1015);
+assert.equal(leads.length, 991);
 assert.ok(leads.every(row => !row.issue_url && row.lane !== "candidate"));
 assert.ok(leads.some(row => row.kind === "OPEN_QUESTION"));
-assert.equal(core.search(index, {view: "all"}).all.filter(row => row.issue_url).length, 179);
+const linked = core.search(index, {view: "all"}).all.filter(row => row.issue_url);
+assert.equal(linked.length, 203);
+assert.ok(leads.some(row => row.discussion_id === "benzene_mfc_bioanode_species_resolution"));
+for (const suffix of ["731", "732", "733", "734"]) {
+    const record = "traitmech:000" + suffix;
+    assert.ok(leads.some(r => r.record_id === record && r.discussion_id.endsWith("-mechanism")));
+    assert.ok(linked.some(r => r.record_id === record && r.discussion_id.endsWith("-provenance")
+        && r.issue_url.endsWith("/TraitMech/issues/2219")));
+}
 assert.ok(!leads.some(row => row.discussion_id === "curator-q43415-assay-reference"));
 assert.ok(leads.some(row => row.discussion_id === "nucleophagy-flux-exemplars-and-mechanism"));
 assert.equal(core.search(index, {view: "candidates"}).all.length, 8);

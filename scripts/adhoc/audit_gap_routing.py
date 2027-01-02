@@ -20,7 +20,7 @@ from zipfile import ZipFile
 
 import yaml
 
-from gapmech.gap_policy import discussion_key, load_routes, project, prompt_digest
+from gapmech.gap_policy import discussion_key, load_harvest_routes, project, prompt_digest
 from gapmech.native_summary import native_open, read_harvest
 from gapmech.trait_summary import traits
 
@@ -31,15 +31,16 @@ def digest(parts):
 
 def compare_prompts(export, public, repos):
     pins = {s["mech"]: s.get("revision") for s in export["latest_fleet"]["sources"]}
-    routes = load_routes()
+    routes = load_harvest_routes()
+    daily = {discussion_key(uid): row for uid, row in routes.items() if "source_path" in row}
     checked = Counter()
     changed = []
     for row in export["rows"]:
-        source = public.get(row["discussion_key"])
+        source = public.get(row["discussion_key"]) or daily.get(row["discussion_key"])
         if not source or source["id"] not in routes:
             continue
         owner = source["mech"]
-        path = source["source_url"].split("/", 7)[7]
+        path = source.get("source_path") or source["source_url"].split("/", 7)[7]
         pin = pins[owner]
         if not pin or len(pin) != 40 or not all(c in "0123456789abcdef" for c in pin):
             raise ValueError("Invalid source pin")
@@ -47,6 +48,10 @@ def compare_prompts(export, public, repos):
                                       env=dict(os.environ, GIT_NO_LAZY_FETCH="1", GIT_ALLOW_PROTOCOL=""))
         record = yaml.load(raw, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
         item, = (d for d in record["discussions"] if d["discussion_id"] == source["discussion_id"])
+        if "source_path" in source and (record["identifier"] != source["record_id"]
+                                        or row["mech"] != owner or item["kind"] != row["kind"]
+                                        or item["status"] != row["status"]):
+            raise ValueError("Review daily-only discussion identity or state")
         if prompt_digest(item["prompt"]) != routes[source["id"]]["prompt_sha256"]:
             changed.append((owner, source["discussion_id"]))
         checked[owner] += 1

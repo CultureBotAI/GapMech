@@ -13,7 +13,7 @@ from zipfile import ZipFile
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from . import site
-from .gap_policy import load_routes, prompt_digest
+from .gap_policy import load_harvest_routes, prompt_digest
 from .paths import PACKAGE_DIR, REPO_ROOT
 
 SOURCE = REPO_ROOT / "vendor" / "xmech"
@@ -120,7 +120,8 @@ def build(docs: Path, records: int, source: Path = SOURCE) -> None:
     if assets.exists():
         shutil.rmtree(assets)
     (assets / "data").mkdir(parents=True)
-    routes = load_routes()
+    routes = load_harvest_routes()
+    archived = {uid for uid, route in routes.items() if "source_path" not in route}
     indexed, detailed = set(), set()
     with ZipFile(source / "data.zip") as bundle:
         if sorted(bundle.namelist()) != sorted(expected):
@@ -132,7 +133,7 @@ def build(docs: Path, records: int, source: Path = SOURCE) -> None:
                             *((entry, detailed) for entry in manifest["details"].values())]:
             name = entry["url"]
             publish_shard(assets, entry, verify(bundle.read(name), expected[name], name), routes, seen)
-    if indexed != routes.keys() or detailed != indexed:
+    if indexed != archived or detailed != indexed:
         raise ValueError("Reconcile issue routes against the pinned search and detail shards")
     (assets / "manifest.json").write_text(json.dumps(manifest, sort_keys=True), encoding="utf-8")
     for name in RUNTIME:
@@ -146,6 +147,6 @@ def build(docs: Path, records: int, source: Path = SOURCE) -> None:
         browser=browser_html(files), revision=pin["revision"], records=records,
         date=" – ".join(day.isoformat() for day in sorted({dates[0], dates[-1]})),
         items=f'{manifest["counts"]["items"]:,}', sources=len(manifest["sources"]),
-        routed=len(routes), theme=settings["theme"], **site.colors(settings),
+        routed=len(indexed), theme=settings["theme"], **site.colors(settings),
     )
     (docs / "index.html").write_text(html, encoding="utf-8")
