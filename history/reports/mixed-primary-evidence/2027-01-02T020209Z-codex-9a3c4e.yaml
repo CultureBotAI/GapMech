@@ -1,0 +1,20 @@
+history_version: 1
+target:
+  kind: report
+  slug: mixed-primary-evidence
+  path: docs/mixed-evidence.md
+session:
+  id: 2027-01-02T020209Z-codex-9a3c4e
+  timestamp: '2027-01-02T02:02:09Z'
+  actors:
+  - type: ai_agent
+    name: codex
+    model: gpt-6
+    agent_tool: codex
+events:
+- type: CREATE
+  outcome: changed
+  summary: Review primary evidence for the first eight mixed drafts
+  details: Checked eleven DOI and PMID pairs. Compared study endpoints with the eight questions and documented
+    access limits. Recommend three drafts for curator review, narrow two and hold three. The original
+    rank numbers, records and maintenance decisions stay intact.

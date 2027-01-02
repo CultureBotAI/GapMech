@@ -2,7 +2,12 @@
 
 *Editorial review · 1 January 2027*
 
-**Start with soil carbon and root colonization.** In both cases a reader
+The [primary literature review](mixed-evidence.md) revisits these drafts.
+It moves prey carbon, the spring biofilm and diatom valve timing to the
+front of the queue for curator review. The original order below records
+where the review began.
+
+**The original priorities were soil carbon and root colonization.** In both cases a reader
 could interpret a reported quantity as evidence for a different process.
 Correcting a citation or adding a name to a roster would leave that
 distinction unresolved.
