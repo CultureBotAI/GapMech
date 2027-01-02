@@ -195,3 +195,36 @@ Validate both wheat passages with the new cache first. Then repeat without
 `--only` into a new directory and validate every quotation again. These
 extracts support reproducible quotation checks. Read the full sources to
 judge scientific interpretation or to add new evidence.
+
+## Evidence behind mixed drafts 3, 6 and 7
+
+Use the original Europe PMC fullTextXML files in a private directory.
+The helper verifies each file's SHA-256, identifiers and license before
+reading the article. A different export requires fresh review. The excerpt
+positions count characters in the extracted text. The helper never reads
+the proposed records. It uses the locked validator's XML extractor for
+drafts 3 and 7. For draft 6 it reads paragraphs outside tables directly
+from JATS and checks both passages against the original XML.
+
+| Draft | PMID | File |
+|---|---|---|
+| 3 | 28524870 | PMC5563956.xml |
+| 6 | 38273328 | PMC10811913.xml |
+| 7 | 39251596 | PMC11385223.xml |
+
+Check draft 3 first in the project environment. Use a new private output
+directory under `.temp` for each check.
+
+```sh
+helper=scripts/adhoc/mixed_excerpts.py
+python "$helper" "$ORIGINALS" 28524870
+python "$helper" "$ORIGINALS" 28524870 --out .temp/check-28524870
+cmp .temp/check-28524870/excerpt/PMID_28524870.md references_cache/PMID_28524870.md
+linkml-reference-validator validate data data/knowledge_gaps/recycling_of_prey_carbon_in_ochromonas_bg_1.yaml \
+  --target-class KnowledgeGap --schema src/gapmech/schema/gapmech.yaml --cache-dir .temp/check-28524870/full
+```
+
+Confirm one quotation checked and none skipped. Read the surrounding
+discussion before repeating for drafts 6 and 7 with the corresponding
+record and PMID. Keep the XML, reading copy and full cache private.
+Only the short, attributed excerpts belong in `references_cache`.
