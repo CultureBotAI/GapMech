@@ -1,0 +1,20 @@
+history_version: 1
+target:
+  kind: report
+  slug: research-gap-vision
+  path: docs/research-gap-vision.md
+session:
+  id: 2027-01-01T223852Z-codex-ee92f4
+  timestamp: '2027-01-01T22:38:52Z'
+  actors:
+  - type: ai_agent
+    name: codex
+    model: gpt-6
+    agent_tool: codex
+events:
+- type: CREATE
+  outcome: changed
+  summary: Record the initial research vision and review the 56 disagreement flags.
+  details: Reconciled the frozen public snapshot and the January 1 screen. Routed twelve verified technical
+    discussions to NaturalProductMech issue 1304 and TraitMech issue 2216. Recounted current and historical
+    views and documented the evidence excerpt workflow. The 44 remaining discussions need individual assessment.

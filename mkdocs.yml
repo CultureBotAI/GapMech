@@ -58,6 +58,7 @@ markdown_extensions:
 nav:
   - Gap explorer: index.html
   - Claims and gaps: claims-and-gaps.md
+  - Initial plan and vision: research-gap-vision.md
   - Research priorities: research-priorities.md
   - Guide: guide.md
   - The domain: DOMAIN.md

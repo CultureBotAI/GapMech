@@ -1,5 +1,8 @@
 # GapMech guide { #gapmech }
 
+The [initial plan and vision](research-gap-vision.md) explains which
+questions belong in GapMech and how to choose priorities.
+
 Use the [research question guide](CURATION.md) to judge whether a lead is
 scientifically open, why it matters and what evidence could settle it.
 The explorer keeps maintenance under **All discussions** with links to

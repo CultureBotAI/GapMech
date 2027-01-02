@@ -68,7 +68,7 @@ def recount(ledger, export, repo):
         runs = db.execute("SELECT id, policy, outcome, summary FROM runs JOIN run_policies ON id=run_id "
                           "WHERE stage='fleet' AND id>=21 "
                           "ORDER BY id").fetchall()
-        if ([r[0] for r in runs] != list(range(21, 32)) or latest["run"] != 31
+        if ([r[0] for r in runs] != list(range(21, latest["run"] + 1)) or latest["run"] not in (31, 32)
                 or any(p != latest["policy"] or (i <= 30 and outcome != "success")
                        or sum(json.loads(body)["changes"].values()) for i, p, outcome, body in runs)
                 or db.execute("SELECT count(*) FROM changes WHERE run_id>21").fetchone()[0]):

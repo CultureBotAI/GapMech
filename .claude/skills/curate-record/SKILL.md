@@ -49,7 +49,10 @@ Gather sources before writing. For each source you intend to cite:
 just fetch-reference PMID:<n>
 ```
 
-Read what came back. If only the abstract is cached, you may quote only the
+Read what came back. For `content_type: excerpt`, follow the
+[excerpt check](../../../docs/CURATION.md#checking-a-cached-excerpt).
+Look up the full source separately before drawing new conclusions.
+If only the abstract is cached, you may quote only the
 abstract. Withhold unsupported claims. Track retrieval separately and check
 the evidence before concluding that a scientific question remains.
 

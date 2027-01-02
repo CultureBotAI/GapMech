@@ -1,5 +1,6 @@
 """The GapMech homepage uses a checked, self-contained discussion snapshot."""
 
+import csv
 import json
 import shutil
 import subprocess
@@ -9,6 +10,18 @@ import pytest
 
 from gapmech import explorer
 from gapmech.gap_policy import load_routes
+
+
+def test_disagreement_review():
+    with Path("curation/disagreement-review-2027-01-01.tsv").open(encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream, delimiter="\t"))
+    assert len(rows) == len({r["discussion"] for r in rows}) == 56
+    assert all(r["reason"].strip() and r["action"] in {"owner", "split", "context", "correction"}
+               for r in rows)
+    routed = {r["discussion_id"] for r in load_routes().values()
+              if r["issue"].endswith(("/NaturalProductMech/issues/1304", "/TraitMech/issues/2216"))}
+    assert {r["discussion"] for r in rows if r["action"] == "owner"} == routed
+    assert len(routed) == 12
 
 
 def test_build(tmp_path):
@@ -39,7 +52,9 @@ def test_build(tmp_path):
     for name, digest in explorer.shards(manifest).items():
         explorer.verify((assets / name).read_bytes(), digest, name)
     routed = {r["id"]: r for r in index["items"] if r["id"] in routes}
-    assert len(routed) == len(routes) == 167
+    assert len(routed) == len(routes) == 179
+    assert sum(r["issue_url"].endswith("/NaturalProductMech/issues/1304") for r in routed.values()) == 2
+    assert sum(r["issue_url"].endswith("/TraitMech/issues/2216") for r in routed.values()) == 10
     example = next(iter(routed.values()))
     rewritten = dict(example, kind="KNOWLEDGE_GAP", prompt="Does the effect persist in a different context?")
     with pytest.raises(ValueError, match="stale"):
