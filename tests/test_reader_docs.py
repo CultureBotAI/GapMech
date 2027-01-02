@@ -28,11 +28,21 @@ def test_schema_identifiers_remain_readable_without_dead_navigation(tmp_path):
     namespace = "https://w3id.org/CultureBotAI/gapmech"
     term = namespace + "/slot/readouts"
     linkml = "https://w3id.org/linkml/String"
-    text = f"# Schema\n\nURI: [gapmech:slot/readouts]({term})\n\n* from schema: {namespace}\n\n[LinkML]({linkml})"
+    text = (f"# Schema\n\nURI: [gapmech:slot/readouts]({term})\n\n"
+            f"* from schema: {namespace}\n\n[LinkML]({linkml})")
     site = build_fixture(tmp_path, text)
     page = BeautifulSoup((site / "elements/index.html").read_text(), "html.parser").article
-    assert {tag["href"] for tag in page.select("a[href]") if tag["href"].startswith("https://w3id.org/")} == {linkml}
+    assert {tag["href"] for tag in page.select('a[href^="https://w3id.org/"]')} == {linkml}
     assert term in page.get_text() and namespace in page.get_text()
+
+
+def test_date_or_datetime_links_to_its_linkml_reference(tmp_path):
+    uri = "https://w3id.org/linkml/DateOrDatetime"
+    site = build_fixture(tmp_path, f"# Type\n\n[linkml:DateOrDatetime]({uri})")
+    link = BeautifulSoup((site / "elements/index.html").read_text(), "html.parser").find(
+        "a", string="linkml:DateOrDatetime"
+    )
+    assert link["href"] == "https://linkml.io/linkml-model/latest/docs/DateOrDatetime/"
 
 
 def test_downloads_link_to_each_export_and_include_the_original_records(tmp_path, monkeypatch):
