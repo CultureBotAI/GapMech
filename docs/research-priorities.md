@@ -9,6 +9,9 @@ This report preserves the starting population. The [follow-up review of
 routed another 26 to the owning Mechs, leaving **1,017 leads**. All eight
 ranked questions and the next eight selections remain in scope.
 
+The [mixed discussion review](mixed-review.md) gives a separate reading order
+for the 221 leads that combine a scientific question with documentation work.
+
 **Start with wheat yield and soil carbon.** Both studies report a measurable
 difference that can be mistaken for the contribution of one component. The
 wheat question turns on which comparison was made. The soil question turns
