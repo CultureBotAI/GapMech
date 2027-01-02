@@ -1,0 +1,2 @@
+.skip { position: absolute; top: -5rem; background: var(--card); padding: .6rem; }
+.skip:focus { top: .25rem; z-index: 2; }

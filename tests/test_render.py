@@ -16,6 +16,17 @@ def schema(monkeypatch):
     monkeypatch.setattr(render, "schema_info", lambda: (slots, values))
 
 
+def test_browser_pages_skip_navigation(monkeypatch):
+    example = Path(__file__).parent / "data" / "example_record.yaml"
+    monkeypatch.setattr(render, "iter_records", lambda: [example])
+    pages = render.build()
+    for name in ("index.html", "tree.html", "records/example_record.html"):
+        html = pages[render.PAGES_DIR / name]
+        link = 'href="#content">Skip to main content</a>'
+        assert html.count(link) == 1 and html.index(link) < html.index("<nav")
+        assert html.count('<main id="content" tabindex="-1">') == 1
+
+
 def test_empty_index_explains_where_to_find_gaps(monkeypatch):
     monkeypatch.setattr(render, "iter_records", lambda: [])
     index = render.build()[render.PAGES_DIR / "index.html"]

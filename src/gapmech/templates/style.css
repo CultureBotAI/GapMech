@@ -1,4 +1,5 @@
 {% include "palette.css" %}
+{% include "skip.css" %}
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; }
 header { background: var(--primary); color: var(--on-primary); padding: 14px 16px 18px; }
