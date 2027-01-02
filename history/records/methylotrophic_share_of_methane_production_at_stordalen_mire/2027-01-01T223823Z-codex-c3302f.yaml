@@ -1,0 +1,19 @@
+history_version: 1
+target:
+  kind: record
+  slug: methylotrophic_share_of_methane_production_at_stordalen_mire
+  path: data/knowledge_gaps/methylotrophic_share_of_methane_production_at_stordalen_mire.yaml
+session:
+  id: 2027-01-01T223823Z-codex-c3302f
+  timestamp: '2027-01-01T22:38:23Z'
+  actors:
+  - type: ai_agent
+    name: codex
+    model: gpt-6
+    agent_tool: codex
+events:
+- type: CREATE
+  outcome: changed
+  summary: Propose research question 3 from the January priority review.
+  details: Distinguish detected expression from the share of gross methane production. Checked the pinned
+    native discussion and validated the cited passages against PMID:38063415 and the public excerpt cache.

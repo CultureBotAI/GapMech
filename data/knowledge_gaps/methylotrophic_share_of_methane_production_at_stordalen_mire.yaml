@@ -1,0 +1,45 @@
+id: gapmech:0565e3b1-6f93-4a85-9858-515219b2f1ad
+name: Methylotrophic share of methane production at Stordalen Mire
+description: Does the fraction of gross methane production from methylated substrates differ between bog and fen at Stordalen Mire at comparable depths and seasons? Evidence of methylotrophic gene expression leaves the production share uncertain.
+description_evidence:
+  - reference: PMID:38063415
+    reference_title: 'Methylotrophy in the Mire: direct and indirect routes for methane production in thawing permafrost.'
+    supports: SUPPORT
+    evidence_source: FIELD_OBSERVATION
+    snippet: methylotrophic methanogens were found in both bog and fen habitats
+    explanation: The two habitats share a pathway candidate. Presence cannot determine its quantitative contribution to gross production.
+  - reference: PMID:38063415
+    reference_title: 'Methylotrophy in the Mire: direct and indirect routes for methane production in thawing permafrost.'
+    supports: SUPPORT
+    evidence_source: FIELD_OBSERVATION
+    snippet: 27% of the transcriptionally active methanogens expressed methylotrophic genes
+    explanation: The denominator is active methanogens. It does not measure the fraction of methane produced by this route.
+status: PROPOSED
+notes: CommunityMech:000254, mire_omics_flux_and_route_limits. https://github.com/CultureBotAI/CommunityMech/blob/3c5def5c6714c19b3996a9dcbf2078b8fca8c7b7/kb/communities/Stordalen_Mire_Methylotrophic_Methanogenesis_Community.yaml#L417. Independent estimates of pathway contributions with uncertainty by habitat would test whether a methane budget can use one fraction. Keep gross production distinct from net surface exchange.
+creation_date: '2027-01-01'
+updated_date: '2027-01-01'
+curation_history:
+  - timestamp: '2027-01-01T22:32:43+00:00'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: CREATE
+    description: Scaffolded with `just new-record`.
+  - timestamp: '2027-01-01T22:33:43+00:00'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Added evidence from PMID:38063415 to description.
+  - timestamp: '2027-01-01T22:33:46+00:00'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Added evidence from PMID:38063415 to description.
+  - timestamp: '2027-01-01T22:38:00Z'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Proposed for human review. Distinguish detected expression from the share of gross methane production.

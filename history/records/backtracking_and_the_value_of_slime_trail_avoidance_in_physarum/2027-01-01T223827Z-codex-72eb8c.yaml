@@ -1,0 +1,20 @@
+history_version: 1
+target:
+  kind: record
+  slug: backtracking_and_the_value_of_slime_trail_avoidance_in_physarum
+  path: data/knowledge_gaps/backtracking_and_the_value_of_slime_trail_avoidance_in_physarum.yaml
+session:
+  id: 2027-01-01T223827Z-codex-72eb8c
+  timestamp: '2027-01-01T22:38:27Z'
+  actors:
+  - type: ai_agent
+    name: codex
+    model: gpt-6
+    agent_tool: codex
+events:
+- type: CREATE
+  outcome: changed
+  summary: Propose research question 7 from the January priority review.
+  details: Separate the reported navigation outcome from the hypothesis about mandatory backtracking.
+    Checked the pinned native discussion and validated the cited passages against DOI:10.1088/1361-6463/aa87df
+    and the public excerpt cache.

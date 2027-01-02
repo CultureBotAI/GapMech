@@ -1,0 +1,45 @@
+id: gapmech:2064d755-860b-4c60-b3c3-0b7f7593a123
+name: Structural identity of compound 3 in the pulcherrimin study
+description: Which molecular connectivity and stereochemistry are supported for compound 3 in the Metschnikowia pulcherrima study indexed as PMID 31081214? The proposed structure and reported molecular formula leave the uniqueness of the assignment open.
+description_evidence:
+  - reference: PMID:31081214
+    reference_title: Snf2 controls pulcherriminic acid biosynthesis and antifungal activity of the biocontrol yeast Metschnikowia pulcherrima.
+    supports: SUPPORT
+    evidence_source: OTHER
+    snippet: 3, 259.165 m/z ... C12H22N2O4
+    explanation: The Figure 2 assignment constrains composition. Multiple arrangements can share that composition.
+  - reference: PMID:31081214
+    reference_title: Snf2 controls pulcherriminic acid biosynthesis and antifungal activity of the biocontrol yeast Metschnikowia pulcherrima.
+    supports: SUPPORT
+    evidence_source: OTHER
+    snippet: Proposed structures for 1 cyclo(Leu‐Leu)‐derived metabolites
+    explanation: The caption explicitly presents the structures as proposals. This permits asking whether the evidence distinguishes alternatives.
+status: PROPOSED
+notes: NaturalProductMech, naturalproductmech:mibig-0dd7b68dcd, curator-compound3-proposed-structure. https://github.com/CultureBotAI/NaturalProductMech/blob/aab2ed3f1a8438a2dcd3f26a46fc130c79441815/data/natural_products/amino_acids_and_peptides/compound-3.yaml#L85. Independent structural observations distinguishing arrangements of the same material could justify transferring a unique identity to other records. A second database repeating the proposed structure would add no independent evidence.
+creation_date: '2027-01-01'
+updated_date: '2027-01-01'
+curation_history:
+  - timestamp: '2027-01-01T22:32:54+00:00'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: CREATE
+    description: Scaffolded with `just new-record`.
+  - timestamp: '2027-01-01T22:33:58+00:00'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Added evidence from PMID:31081214 to description.
+  - timestamp: '2027-01-01T22:34:00+00:00'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Added evidence from PMID:31081214 to description.
+  - timestamp: '2027-01-01T22:38:00Z'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Proposed for human review. Preserve the proposed status of the assignment in Figure 2 and the distinction between composition and structure.

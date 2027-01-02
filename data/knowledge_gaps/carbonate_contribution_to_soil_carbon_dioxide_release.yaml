@@ -1,0 +1,33 @@
+id: gapmech:c313cdec-b0b0-4403-bde6-757baaba8d8f
+name: Carbonate contribution to soil carbon dioxide release
+description: Does the direction of the difference in biological respiration between mineral treatments persist after accounting for carbonate-derived carbon dioxide? In the soil microcosms, the measured release could include an abiotic component.
+description_evidence:
+  - reference: PMID:42218210
+    reference_title: Interactive roles of mineralogy, microbial community composition and litter quality in regulating organic matter turnover.
+    supports: SUPPORT
+    evidence_source: IN_VITRO
+    snippet: Abiotic CO₂ release from CaCO₃ was not separated experimentally
+    explanation: The study reports an unresolved inorganic contribution. The direction of a biological difference depends on how that contribution differs between treatments.
+status: PROPOSED
+notes: CommunityMech:000407, som_syncom_no_abiotic_carbonate_partition. https://github.com/CultureBotAI/CommunityMech/blob/3c5def5c6714c19b3996a9dcbf2078b8fca8c7b7/kb/communities/Microhabitat_Mineral_Fungal_Bacterial_SOM_SynCom.yaml#L317. This affects whether the comparison can support an organic matter turnover claim. Bound the difference in carbonate contributions across treatments. If the adjusted range spans zero, the direction remains uncertain.
+creation_date: '2027-01-01'
+updated_date: '2027-01-01'
+curation_history:
+  - timestamp: '2027-01-01T22:32:40+00:00'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: CREATE
+    description: Scaffolded with `just new-record`.
+  - timestamp: '2027-01-01T22:33:41+00:00'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Added evidence from PMID:42218210 to description.
+  - timestamp: '2027-01-01T22:38:00Z'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Proposed for human review. Keep the abiotic contribution explicit when interpreting a biological difference in respiration.

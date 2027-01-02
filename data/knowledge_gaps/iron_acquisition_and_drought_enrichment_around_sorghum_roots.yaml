@@ -1,0 +1,33 @@
+id: gapmech:1276ddd9-2a82-47e1-aee9-c988bfac6132
+name: Iron acquisition and drought enrichment around sorghum roots
+description: Does microbial iron acquisition help explain enrichment around drought-stressed sorghum roots after accounting for plant stage and water status? The reported association between bacterial iron functions and drought enrichment leaves a host-mediated explanation open.
+description_evidence:
+  - reference: PMID:34050180
+    reference_title: Genome-resolved metagenomics reveals role of iron metabolism in drought-induced rhizosphere microbiome dynamics.
+    supports: SUPPORT
+    evidence_source: FIELD_OBSERVATION
+    snippet: bacterial iron transport and metabolism functionality is highly correlated with drought enrichment
+    explanation: The authors describe an association. Plant state or a shared drought response could underlie the pattern.
+status: PROPOSED
+notes: CommunityMech:000235, drought_iron_cross_assay_mediation. https://github.com/CultureBotAI/CommunityMech/blob/3c5def5c6714c19b3996a9dcbf2078b8fca8c7b7/kb/communities/Drought_Rhizosphere_Iron_Actinobacteria_Community.yaml#L258. A consistent association within comparable sorghum field stages would justify closer scrutiny of the mechanism. Disappearance would weaken that interpretation. Field correlation alone cannot establish mediation or its direction.
+creation_date: '2027-01-01'
+updated_date: '2027-01-01'
+curation_history:
+  - timestamp: '2027-01-01T22:32:48+00:00'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: CREATE
+    description: Scaffolded with `just new-record`.
+  - timestamp: '2027-01-01T22:33:50+00:00'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Added evidence from PMID:34050180 to description.
+  - timestamp: '2027-01-01T22:38:00Z'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Proposed for human review. Keep the field association separate from a causal claim about iron acquisition.

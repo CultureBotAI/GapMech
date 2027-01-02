@@ -1,0 +1,33 @@
+id: gapmech:f84eed07-7e38-4542-b752-ab512cb72888
+name: Backtracking and the value of slime trail avoidance in Physarum
+description: Does the need to backtrack predict when avoiding old slime trails ceases to improve goal attainment in Physarum polycephalum? A reported loss of navigational advantage in a complex layout leaves the role of revisiting unresolved.
+description_evidence:
+  - reference: DOI:10.1088/1361-6463/aa87df
+    reference_title: Hänsel, Gretel and the slime mould—how an external spatial memory aids navigation in complex environments
+    supports: SUPPORT
+    evidence_source: MODEL_ORGANISM
+    snippet: in a complex bounded environment, the extracellular slime provides no advantage
+    explanation: This is a reported outcome in one type of layout. Whether backtracking explains the difference is a separate interpretation.
+status: PROPOSED
+notes: TraitMech, traitmech:000715, trail-memory-source-and-mechanism-limits. https://github.com/CultureBotAI/TraitMech/blob/f9a323c34de9b2d43494cbdb067bee7115fc5dbe/data/traits/physiology/extracellular_trail_based_spatial_memory.yaml#L83. Compare goal attainment across routes with different backtracking requirements at similar organism size. This would constrain navigation models. Treat explored area and time among successes as different outcomes. The published statistical inconsistency warrants separate source review.
+creation_date: '2027-01-01'
+updated_date: '2027-01-01'
+curation_history:
+  - timestamp: '2027-01-01T22:32:52+00:00'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: CREATE
+    description: Scaffolded with `just new-record`.
+  - timestamp: '2027-01-01T22:33:56+00:00'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Added evidence from DOI:10.1088/1361-6463/aa87df to description.
+  - timestamp: '2027-01-01T22:38:00Z'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Proposed for human review. Separate the reported navigation outcome from the hypothesis about mandatory backtracking.

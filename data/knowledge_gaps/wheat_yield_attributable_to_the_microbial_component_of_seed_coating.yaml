@@ -1,0 +1,51 @@
+id: gapmech:2e91491f-59be-4b68-8dc7-6defe4ee97da
+name: Wheat yield attributable to the microbial component of seed coating
+description: How does grain yield differ between drought-stressed field wheat receiving the same seed coating with and without the SynCom-SASW01 microbial component? The field methods and the Hulunbuir control label disagree, leaving the direction and size of any microbial contribution uncertain.
+description_evidence:
+  - reference: PMID:42513902
+    reference_title: Regulatory Mechanisms of Microbial Consortium Inoculant SynCom-SASW01 in Modulating Rhizosphere-Endophytic Interactions and Enhancing Drought Resistance in Wheat.
+    supports: SUPPORT
+    evidence_source: FIELD_OBSERVATION
+    snippet: NC (control) and BCC (SynCom-SASW01 biological coating)
+    explanation: The field methods name these two groups. A control without coating would leave the separate contribution of microbes unidentified.
+  - reference: PMID:42513902
+    reference_title: Regulatory Mechanisms of Microbial Consortium Inoculant SynCom-SASW01 in Modulating Rhizosphere-Endophytic Interactions and Enhancing Drought Resistance in Wheat.
+    supports: SUPPORT
+    evidence_source: FIELD_OBSERVATION
+    snippet: Hulunbuir ... | CC | ... 4627.50 ± 308.91 b
+    explanation: Table 1 labels this control CC. The quoted yield identifies the row. The label is inconsistent with the field methods.
+status: PROPOSED
+notes: CommunityMech:000409, sasw_causal_scope_batch122. https://github.com/CultureBotAI/CommunityMech/blob/3c5def5c6714c19b3996a9dcbf2078b8fca8c7b7/kb/communities/Wheat_SynCom_SASW01_Drought_Inoculant.yaml#L318. First priority for interpreting field yield. A confirmed coating-only comparison with uncertainty by site would distinguish an incremental benefit from the combined treatment effect. Keep the sites separate pending https://github.com/CultureBotAI/CommunityMech/issues/3026. Resolving the label alone may still leave that comparison unavailable.
+creation_date: '2027-01-01'
+updated_date: '2027-01-01'
+curation_history:
+  - timestamp: '2027-01-01T22:29:19+00:00'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: CREATE
+    description: Scaffolded with `just new-record`.
+  - timestamp: '2027-01-01T22:29:28+00:00'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Added evidence from PMID:42513902 to description.
+  - timestamp: '2027-01-01T22:29:30+00:00'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Added evidence from PMID:42513902 to description.
+  - timestamp: '2027-01-01T22:29:45Z'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Proposed for human review after checking the field control discrepancy.
+  - timestamp: '2027-01-01T22:42:13Z'
+    curator: codex
+    llm_assisted: true
+    model: gpt-6
+    action: EDIT
+    description: Rephrased the comparison to allow either direction or no detectable difference after issue 49.
