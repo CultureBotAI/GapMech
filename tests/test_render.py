@@ -93,6 +93,14 @@ def test_scalars_link_badge_and_escape():
     assert "&lt;script&gt;" in render.card({"preferred_term": "<script>x</script>"})
 
 
+def test_record_note_links_its_source_line_and_preserves_the_sentence():
+    url = "https://github.com/example/catalogue/blob/main/data/entry.yaml#L83"
+    note = f"Existing source: {url}. Compare <both> observations."
+    assert render.value(note, "notes") == (
+        f'Existing source: <a href="{url}">{url}</a>. Compare &lt;both&gt; observations.'
+    )
+
+
 def test_long_references_are_shortened():
     ref = "url:https://raw.githubusercontent.com/org/repo/" + "a" * 40 + "/README.md"
     text = render.ref_text(ref)
