@@ -116,7 +116,7 @@ def test_partial_run(tmp_path):
 def test_maintenance_does_not_count_as_movement(tmp_path, monkeypatch):
     from gapmech import gap_policy
 
-    monkeypatch.setattr(gap_policy, "routed_keys", lambda: {("TestMech", k * 64) for k in "13"})
+    monkeypatch.setattr(gap_policy, "routed_keys", lambda: {("TestMech", k * 64): None for k in "13"})
     report, opened = read_harvest(database(tmp_path))
     assert opened == []
     assert report["native_count"] == report["maintenance"] == 1

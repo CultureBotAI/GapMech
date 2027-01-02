@@ -1,6 +1,7 @@
 """Exercise safe, owner-scoped maintenance routing without touching the live harvest."""
 
 import csv
+import hashlib
 import json
 from collections import Counter
 from pathlib import Path
@@ -81,9 +82,25 @@ def test_separate_maintenance_from_research_in_all_348_flags():
             assert r["id"] not in routes
     tasks = [dict(mech=r["mech"], discussion_key=discussion_key(r["id"]), lane="recorded",
                   kind="KNOWLEDGE_GAP", status="OPEN") for r in reviewed]
+    for task, r in zip(tasks, reviewed, strict=True):
+        if r["coverage"] == "daily" and r["action"] == "owner":
+            parts = ["GapMech.record.v1", r["mech"], routes[r["id"]]["source_path"]]
+            raw = json.dumps(parts, separators=(",", ":")).encode()
+            task["record_key"] = hashlib.sha256(raw).hexdigest()
     result = project(dict(rows=tasks, count=len(tasks), latest_fleet={}))
     assert result["maintenance"] == 26
     assert result["rows"] == [task for task, r in zip(tasks, reviewed, strict=True) if r["action"] != "owner"]
+
+
+def test_daily_route_rejects_an_unrelated_or_missing_record():
+    uid = next(iter(load_routes(DAILY_REGISTER, daily_only=True)))
+    task = dict(mech="TraitMech", discussion_key=discussion_key(uid), lane="recorded",
+                kind="KNOWLEDGE_GAP", status="OPEN")
+    for invalid in (task, dict(task, record_key="a" * 64)):
+        with pytest.raises(ValueError, match="record key"):
+            project(dict(rows=[invalid], count=1, latest_fleet={}))
+        with pytest.raises(ValueError, match="record key"):
+            active(invalid)
 
 
 def test_project_exact_discussion_without_mutating_history():

@@ -73,12 +73,25 @@ def discussion_key(public_id):
 
 @cache
 def routed_keys():
-    return {(row["mech"], discussion_key(uid)) for uid, row in load_harvest_routes().items()}
+    """Map each discussion to its expected record key where the path is registered."""
+    keys = {}
+    for uid, route in load_harvest_routes().items():
+        expected = None
+        if "source_path" in route:
+            parts = ["GapMech.record.v1", route["mech"], route["source_path"]]
+            raw = json.dumps(parts, ensure_ascii=False, separators=(",", ":")).encode()
+            expected = hashlib.sha256(raw).hexdigest()
+        keys[route["mech"], discussion_key(uid)] = expected
+    return keys
 
 
 def disposition(row):
     """Source labels are leads. The harvest carries identities only, never question text."""
-    if (row["mech"], row["discussion_key"]) in routed_keys():
+    key = row["mech"], row["discussion_key"]
+    routes = routed_keys()
+    if key in routes:
+        if routes[key] is not None and routes[key] != row.get("record_key"):
+            raise ValueError("Unexpected daily record key for a routed discussion")
         return "maintenance"
     if row["lane"] == "candidate":
         return "candidate"

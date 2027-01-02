@@ -9,7 +9,9 @@ the public ID, Mech, record, discussion and normalized question digest against
 its immutable source pin. Compute the digest with `gap_policy.prompt_digest`.
 The local summary also reads the [daily register](daily_issue_routes.tsv)
 for reviewed discussions absent from the archive. Verify the record identifier,
-repository path and discussion together. If a refresh brings a daily route into
+repository path and discussion together. For these newer routes the summary
+also checks the harvested record key against the owner and path before
+excluding the discussion. If a refresh brings a daily route into
 the archive, the build stops for reconciliation. Check the prompt, then move
 the reviewed route into the archive register without the extra path column.
 Check native wording after updates because the metadata key does not encode text.
