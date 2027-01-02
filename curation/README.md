@@ -212,16 +212,30 @@ from JATS and checks both passages against the original XML.
 | 6 | 38273328 | PMC10811913.xml |
 | 7 | 39251596 | PMC11385223.xml |
 
-Check draft 3 first in the project environment. Use a new private output
-directory under `.temp` for each check.
+Check draft 3 first in the project environment from the checkout root.
+Set `ORIGINALS` to the directory of private XML files. This step only
+needs the helper and the source index. Stop on any error.
 
 ```sh
-helper=scripts/adhoc/mixed_excerpts.py
-python "$helper" "$ORIGINALS" 28524870
-python "$helper" "$ORIGINALS" 28524870 --out .temp/check-28524870
-cmp .temp/check-28524870/excerpt/PMID_28524870.md references_cache/PMID_28524870.md
+mkdir -p .temp &&
+stage=$(mktemp -d .temp/mixed-28524870.XXXXXXXX) &&
+helper=scripts/adhoc/mixed_excerpts.py &&
+python "$helper" "$ORIGINALS" 28524870 &&
+python "$helper" "$ORIGINALS" 28524870 --out "$stage/check" &&
+test -s "$stage/check/article.txt" &&
+test -s "$stage/check/full/PMID_28524870.md" &&
+test -s "$stage/check/excerpt/PMID_28524870.md"
+```
+
+Inspect both passages in the reading copy. The comparison below requires
+the [proposals](https://github.com/CultureBotAI/GapMech/pull/56) as well.
+On a helper-only checkout, stop here. In a checkout with the proposals,
+run the extraction above, then use the same shell and directory.
+
+```sh
+cmp "$stage/check/excerpt/PMID_28524870.md" references_cache/PMID_28524870.md &&
 linkml-reference-validator validate data data/knowledge_gaps/recycling_of_prey_carbon_in_ochromonas_bg_1.yaml \
-  --target-class KnowledgeGap --schema src/gapmech/schema/gapmech.yaml --cache-dir .temp/check-28524870/full
+  --target-class KnowledgeGap --schema src/gapmech/schema/gapmech.yaml --cache-dir "$stage/check/full"
 ```
 
 Confirm one quotation checked and none skipped. Read the surrounding
