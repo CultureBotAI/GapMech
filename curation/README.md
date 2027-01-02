@@ -151,6 +151,32 @@ Check any changed or missing discussion against the current source before
 carrying its priority forward. A fixed identifier does not guarantee that
 the scientific uncertainty is unchanged.
 
+### Primary review of the eight mixed drafts
+
+The [review](../docs/mixed-evidence.md) keeps the original draft numbers.
+The [source index](../docs/mixed-sources-2027-01-01.tsv) links those numbers
+to the DOI and PMID pairs checked in Europe PMC. Match a claim to the
+specific passage or figure before proposing a record. A study limitation
+alone cannot establish that the wider literature leaves a question open.
+
+For a PDF availability check, first inspect `literature status` and the
+catalog for versions. Run from this worktree with the project interpreter.
+Use a fresh private output folder for each new snapshot. An interrupted
+run can reuse its own folder. A saved miss describes the earlier check
+and must be refreshed for a later review.
+
+```sh
+sources=docs/mixed-sources-2027-01-01.tsv
+python scripts/adhoc/check_mixed_sources.py "$sources"
+python scripts/adhoc/check_mixed_sources.py "$sources" --only 10.1038/s41564-021-00941-9 --out .temp/receipts
+# Verify the single receipt and any returned object before proceeding.
+python scripts/adhoc/check_mixed_sources.py "$sources" --out .temp/receipts
+```
+
+The helper stops on unresolved requests or ambiguity. Follow the shared
+library workflow to select a version explicitly. Keep receipts and source
+material private. PDF availability is independent of the evidence decision.
+
 ## Evidence behind the first eight proposals
 
 Review the source before drafting. Validate the quoted passages against

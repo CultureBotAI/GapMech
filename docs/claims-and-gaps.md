@@ -54,6 +54,8 @@ It did not establish that the literature leaves every retained question open.
 The [rewrite queue](mixed-review.md) ranks eight of the 221 mixed discussions
 for evidence review, drafts twelve more questions and identifies what to
 check first for each remaining discussion.
+The [primary literature review](mixed-evidence.md) explains which three
+drafts to take to a curator and why five need a narrower scope or further checks.
 
 For example, [CommunityMech #3032](https://github.com/CultureBotAI/CommunityMech/issues/3032)
 tracks a taxon label and a missing data citation. Correcting them would still
