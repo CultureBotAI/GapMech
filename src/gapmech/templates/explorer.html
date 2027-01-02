@@ -57,8 +57,7 @@
     :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
     .scope { margin: .5rem 0 1.4rem; color: var(--muted); }
     .scope strong { color: var(--fg); }
-    .skip { position: absolute; top: -5rem; background: var(--card); padding: .6rem; }
-    .skip:focus { top: .25rem; z-index: 2; }
+    {% include "skip.css" %}
     summary { cursor: pointer; }
     footer { border-top: 1px solid var(--line); padding: 1rem 0 3rem; margin-top: 2rem; overflow-wrap: anywhere; }
     @media (max-width: 36rem) {
@@ -83,7 +82,7 @@
     </nav>
   </div>
 </header>
-<main id="content">
+<main id="content" tabindex="-1">
   <h1>Knowledge gaps across the Mechs</h1>
   <p class="scope">The default view shows questions for scientific review.
     <a href="https://github.com/CultureBotAI/GapMech/blob/main/curation/issue_routes.tsv">{{ routed }} maintenance tasks</a>

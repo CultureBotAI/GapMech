@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ site.title }}{% endblock %}</title>
+<link rel="stylesheet" href="{{ root|default('') }}style.css">
+{% block head %}{% endblock -%}
+</head>
+<body>
+<a class="skip" href="#content">Skip to main content</a>
+<header>
+{% block header %}{% endblock %}
+</header>
+<main id="content" tabindex="-1">
+{% block content %}{% endblock %}
+</main>
+{% block footer %}{% endblock -%}
+</body>
+</html>

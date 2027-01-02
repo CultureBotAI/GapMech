@@ -1,19 +1,11 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ site.title }}</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header>
+{% extends "browser.html" %}
+{% block header %}
 <nav aria-label="GapMech"><a href="../index.html">Gap explorer</a> · <a href="../guide/">Guide</a> · <a href="tree.html">Curation status tree</a> · <a href="{{ repo_url }}">Repository</a>{% if has_query %} · <a href="query.html">Query the records</a>{% endif %}</nav>
 <h1>{{ site.title }}</h1>
 <p class="meta">{{ records | length }} {{ record_noun }} record{{ "" if records | length == 1 else "s" }}
 {%- for s, n in statuses %} · {{ s | badge("status") }} {{ n }}{% endfor %}</p>
-</header>
-<main>
+{% endblock %}
+{% block content %}
 {% if records %}
 <input id="filter" type="search" placeholder="Filter {{ record_noun }} records" aria-label="Filter">
 <div class="table-wrap">
@@ -58,7 +50,7 @@ for (const b of document.querySelectorAll("#records th button")) {
 and <a href="../#gap-terms-title">Mech terms</a> here, or visit the original
 <a href="https://culturebotai.github.io/knowledge-gaps/">X-Mech knowledge-gap browser</a>.</p>
 {% endif %}
-</main>
+{% endblock %}
+{% block footer %}
 <footer><p>{{ site.footer }}</p></footer>
-</body>
-</html>
+{% endblock %}
