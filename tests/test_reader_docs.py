@@ -1,5 +1,7 @@
 """Exercise the reader-facing documentation against the real schema and theme."""
+import re
 from urllib.parse import urljoin
+from zipfile import ZipFile
 
 from bs4 import BeautifulSoup
 from mkdocs.commands.build import build
@@ -31,6 +33,21 @@ def test_schema_identifiers_remain_readable_without_dead_navigation(tmp_path):
     page = BeautifulSoup((site / "elements/index.html").read_text(), "html.parser").article
     assert {tag["href"] for tag in page.select("a[href]") if tag["href"].startswith("https://w3id.org/")} == {linkml}
     assert term in page.get_text() and namespace in page.get_text()
+
+
+def test_downloads_link_to_each_export_and_include_the_original_records(tmp_path, monkeypatch):
+    monkeypatch.setattr(docs, "DOCS", tmp_path)
+    monkeypatch.setattr(docs, "BUILD_DIR", tmp_path / "build")
+    monkeypatch.setattr(docs.explorer, "build", lambda *_: None)
+    docs.generate()
+    links = set(re.findall(r"\]\(exports/([^)]*)\)", (tmp_path / "downloads.md").read_text()))
+    expected = {row["file"] for row in docs.export.downloads(docs.export.settings())}
+    assert links == expected
+    assert all((tmp_path / "exports" / name).stat().st_size for name in links)
+    with ZipFile(tmp_path / "exports/gapmech-records.zip") as archive:
+        assert {p.rsplit("/", 1)[-1]: archive.read(p) for p in archive.namelist()} == {
+            p.name: p.read_bytes() for p in docs.export.iter_records()
+        }
 
 
 def test_missing_address_offers_a_visible_route_to_the_explorer(tmp_path):
