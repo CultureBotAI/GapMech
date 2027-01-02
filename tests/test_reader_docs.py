@@ -50,6 +50,13 @@ def test_downloads_link_to_each_export_and_include_the_original_records(tmp_path
         }
 
 
+def test_download_links_are_named_by_format(tmp_path, monkeypatch):
+    monkeypatch.setattr(docs, "DOCS", tmp_path)
+    page = docs.downloads_page()
+    for row in docs.export.downloads(docs.export.settings()):
+        assert f"[{row['label']}](exports/{row['file']})" in page
+
+
 def test_missing_address_offers_a_visible_route_to_the_explorer(tmp_path):
     site = build_fixture(tmp_path)
     body = BeautifulSoup((site / "404.html").read_text(), "html.parser")

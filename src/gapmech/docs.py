@@ -166,14 +166,14 @@ def downloads_page() -> str:
     if problems:
         raise ValueError("Download checks failed: " + "; ".join(problems))
     rows = [
-        f"| [`{d['file']}`](exports/{d['file']}) | {d['label']} | {d['description']} |"
+        f"| [{d['label']}](exports/{d['file']}) | {d['description']} |"
         for d in export.downloads(cfg)
     ]
     return (
         "# Downloads\n\nDownload the curated records in any of the formats below. "
         f"Browse the [individual YAML files]({REPO_URL}/tree/main/data/knowledge_gaps) "
         f"or download the [LinkML schema](schema/{SLUG}.yaml).\n\n"
-        "| File | Format | Contents |\n|---|---|---|\n" + "\n".join(rows) + "\n"
+        "| Format | Contents |\n|---|---|\n" + "\n".join(rows) + "\n"
     )
 
 
