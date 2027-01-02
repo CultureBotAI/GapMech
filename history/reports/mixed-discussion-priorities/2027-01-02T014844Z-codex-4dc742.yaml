@@ -1,0 +1,20 @@
+history_version: 1
+target:
+  kind: report
+  slug: mixed-discussion-priorities
+  path: docs/mixed-review.md
+session:
+  id: 2027-01-02T014844Z-codex-4dc742
+  timestamp: '2027-01-02T01:48:44Z'
+  actors:
+  - type: ai_agent
+    name: codex
+    model: gpt-6
+    agent_tool: codex
+events:
+- type: CREATE
+  outcome: changed
+  summary: Prioritize 221 mixed discussions for research question review
+  details: Checked exact discussion identities and source text against the January 1 pins and fetched
+    owner branches. Drafted eight questions for first review and twelve for further narrowing. Assigned
+    57 evidence checks and 144 annotation checks. No registry promotion or change to maintenance routes.

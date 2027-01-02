@@ -126,6 +126,31 @@ The 24 lines of `append.tsv` are already in the archive register. Compare the
 remaining two tables directly to the tracked files. Never apply historical
 row numbers to a different queue.
 
+### Reading order for the 221 mixed discussions
+
+The [draft questions](../docs/mixed-review.md) link to the exact discussions
+in the [review queue](../docs/mixed-review-2027-01-01.tsv). Only the first
+eight have numerical ranks. Within each subsequent group the order is by
+record ID. These are editorial assignments for the January review. They do
+not change the maintenance routes, native labels or GapMech records.
+
+To verify the queue, use local CommunityMech and TraitMech checkouts with
+current `origin/main` refs. From the GapMech root in its project environment,
+run the plan, compare one row against the source line, then check all rows.
+The helper reads committed snapshots and writes only new output paths.
+
+```sh
+mkdir -p .temp
+python -m scripts.adhoc.prioritize_mixed "$MECHS"
+python -m scripts.adhoc.prioritize_mixed "$MECHS" --only CommunityMech:000362 --out .temp/one.tsv
+python -m scripts.adhoc.prioritize_mixed "$MECHS" --out .temp/mixed-review-2027-01-01.tsv
+diff docs/mixed-review-2027-01-01.tsv .temp/mixed-review-2027-01-01.tsv
+```
+
+Check any changed or missing discussion against the current source before
+carrying its priority forward. A fixed identifier does not guarantee that
+the scientific uncertainty is unchanged.
+
 ## Evidence behind the first eight proposals
 
 Review the source before drafting. Validate the quoted passages against

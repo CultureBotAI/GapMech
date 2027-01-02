@@ -51,6 +51,10 @@ It did not establish that the literature leaves every retained question open.
 | Split before proposing | 221 | Keep the lead. Separate the empirical uncertainty from annotation, reporting or source work before drafting a question |
 | Retain for evidence review | 101 | Check the interpretation, scope, membership or mechanism against the evidence |
 
+The [rewrite queue](mixed-review.md) ranks eight of the 221 mixed discussions
+for evidence review, drafts twelve more questions and identifies what to
+check first for each remaining discussion.
+
 For example, [CommunityMech #3032](https://github.com/CultureBotAI/CommunityMech/issues/3032)
 tracks a taxon label and a missing data citation. Correcting them would still
 leave a question about which organisms were present in the final community.
